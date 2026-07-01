@@ -31,7 +31,7 @@
   --content-max: 760px;
 
   --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "Helvetica Neue", Arial, sans-serif;
+    "Helvetica Neue", Arial, "Noto Sans Khmer", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Menlo", monospace;
 
   color-scheme: light;
@@ -547,4 +547,45 @@ a:hover {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ============================================================
+   i18n — Khmer typography + language switcher
+   ============================================================ */
+
+/* Khmer script needs a touch more line-height and letter breathing. */
+:root[lang="km"] body {
+  line-height: 1.75;
+}
+
+:root[lang="km"] .hero__title,
+:root[lang="km"] .doc__title,
+:root[lang="km"] .doc__body h2 {
+  line-height: 1.4;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-width: 40px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.lang-toggle__current {
+  color: var(--text);
+}
+
+.lang-toggle__next {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.lang-toggle__next::before {
+  content: "/";
+  margin-right: 4px;
+  color: var(--border-strong);
 }

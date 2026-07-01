@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Sun, Moon } from '@phosphor-icons/react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Sun03Icon, Moon02Icon } from '@hugeicons/core-free-icons'
+import { ui, useLang } from '../i18n'
 
 type Theme = 'light' | 'dark'
 
@@ -11,6 +13,7 @@ function getInitialTheme(): Theme {
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
+  const { lang } = useLang()
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -18,15 +21,20 @@ export default function ThemeToggle() {
   }, [theme])
 
   const next = theme === 'dark' ? 'light' : 'dark'
+  const label = next === 'light' ? ui[lang].switchToLight : ui[lang].switchToDark
 
   return (
     <button
       type="button"
       className="icon-btn"
-      aria-label={`Switch to ${next} theme`}
+      aria-label={label}
       onClick={() => setTheme(next)}
     >
-      {theme === 'dark' ? <Sun size={18} weight="bold" /> : <Moon size={18} weight="bold" />}
+      {theme === 'dark' ? (
+        <HugeiconsIcon icon={Sun03Icon} size={18} strokeWidth={2} />
+      ) : (
+        <HugeiconsIcon icon={Moon02Icon} size={18} strokeWidth={2} />
+      )}
     </button>
   )
 }

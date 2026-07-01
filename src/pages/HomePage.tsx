@@ -1,35 +1,42 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight } from '@phosphor-icons/react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowRight01Icon } from '@hugeicons/core-free-icons'
 import { docsByCategory } from '../content'
+import { pick, ui, useLang } from '../i18n'
 
 export default function HomePage() {
   const groups = docsByCategory()
+  const { lang } = useLang()
+  const t = ui[lang]
 
   return (
     <>
       <section className="hero">
-        <p className="eyebrow">Documentation</p>
-        <h1 className="hero__title">Animated icons and design tools, documented.</h1>
-        <p className="hero__lede">
-          Practical guides for Iconly, IcoMoon, Taste Skill, and Its Hover,
-          organized by category. Pick a topic below to get started.
-        </p>
+        <p className="eyebrow">{t.eyebrow}</p>
+        <h1 className="hero__title">{t.heroTitle}</h1>
+        <p className="hero__lede">{t.heroLede}</p>
       </section>
 
       {groups.map(({ category, docs }) => (
         <section key={category.id} className="cat">
           <div className="cat__head">
-            <h2 className="cat__title">{category.title}</h2>
+            <h2 className="cat__title">{pick(category.title, lang)}</h2>
             <span className="cat__count">
-              {docs.length} {docs.length === 1 ? 'doc' : 'docs'}
+              {docs.length} {docs.length === 1 ? t.doc : t.docs}
             </span>
           </div>
           <div className="doc-grid">
             {docs.map((doc) => (
               <Link key={doc.id} to={`/docs/${doc.slug}`} className="doc-card">
-                <span className="doc-card__title">{doc.title}</span>
+                <span className="doc-card__title">{pick(doc.title, lang)}</span>
                 <span className="doc-card__more">
-                  Read <ArrowRight size={13} weight="bold" aria-hidden="true" />
+                  {t.read}{' '}
+                  <HugeiconsIcon
+                    icon={ArrowRight01Icon}
+                    size={13}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
                 </span>
               </Link>
             ))}

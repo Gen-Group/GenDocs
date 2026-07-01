@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
-import { List, X } from '@phosphor-icons/react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Menu01Icon, Cancel01Icon } from '@hugeicons/core-free-icons'
 import ThemeToggle from './ThemeToggle'
+import LanguageToggle from './LanguageToggle'
+import { ui, useLang } from '../i18n'
 
 interface HeaderProps {
   navOpen: boolean
@@ -9,17 +12,24 @@ interface HeaderProps {
 }
 
 export default function Header({ navOpen, onToggleNav, navId }: HeaderProps) {
+  const { lang } = useLang()
+  const t = ui[lang]
+
   return (
     <header className="header">
       <button
         type="button"
         className="icon-btn header__menu"
-        aria-label={navOpen ? 'Close navigation' : 'Open navigation'}
+        aria-label={navOpen ? t.closeNav : t.openNav}
         aria-expanded={navOpen}
         aria-controls={navId}
         onClick={onToggleNav}
       >
-        {navOpen ? <X size={18} weight="bold" /> : <List size={18} weight="bold" />}
+        {navOpen ? (
+          <HugeiconsIcon icon={Cancel01Icon} size={18} strokeWidth={2} />
+        ) : (
+          <HugeiconsIcon icon={Menu01Icon} size={18} strokeWidth={2} />
+        )}
       </button>
 
       <Link to="/" className="header__brand">
@@ -28,6 +38,7 @@ export default function Header({ navOpen, onToggleNav, navId }: HeaderProps) {
       </Link>
 
       <div className="header__spacer" />
+      <LanguageToggle />
       <ThemeToggle />
     </header>
   )

@@ -1,14 +1,24 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft } from '@phosphor-icons/react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { ArrowLeft01Icon } from '@hugeicons/core-free-icons'
+import { ui, useLang } from '../i18n'
 
 export default function NotFoundPage() {
+  const { lang } = useLang()
+  const t = ui[lang]
+
   return (
     <div className="page-center">
-      <h1>Page not found</h1>
-      <p>The document you are looking for does not exist or has moved.</p>
+      <h1>{t.notFoundTitle}</h1>
+      <p>{t.notFoundBody}</p>
       <Link to="/" className="btn">
-        <ArrowLeft size={16} weight="bold" aria-hidden="true" />
-        Back to home
+        <HugeiconsIcon
+          icon={ArrowLeft01Icon}
+          size={16}
+          strokeWidth={2}
+          aria-hidden="true"
+        />
+        {t.backHome}
       </Link>
     </div>
   )
