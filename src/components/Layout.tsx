@@ -2,20 +2,42 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import Header from './Header'
 import Sidebar from './Sidebar'
+import { ui, useLang } from '../i18n'
 
 const NAV_ID = 'primary-nav'
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [navOpen, setNavOpen] = useState(false)
   const location = useLocation()
+  const { lang } = useLang()
 
   // Close the mobile drawer whenever the route changes.
   useEffect(() => {
     setNavOpen(false)
   }, [location.pathname])
 
+  useEffect(() => {
+    if (!navOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setNavOpen(false)
+    }
+
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [navOpen])
+
   return (
     <div className="layout">
+      <a href="#main-content" className="skip-link">
+        {ui[lang].skipToContent}
+      </a>
       <Header
         navOpen={navOpen}
         onToggleNav={() => setNavOpen((v) => !v)}
@@ -30,7 +52,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             onClick={() => setNavOpen(false)}
           />
         )}
-        <main className="layout__main">
+        <main className="layout__main" id="main-content" tabIndex={-1}>
           <div className="content" key={location.pathname}>
             {children}
           </div>

@@ -18,6 +18,9 @@ export default function ThemeToggle() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('gendocs-theme', theme)
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#111617' : '#f6f7f4')
   }, [theme])
 
   const next = theme === 'dark' ? 'light' : 'dark'
@@ -31,9 +34,19 @@ export default function ThemeToggle() {
       onClick={() => setTheme(next)}
     >
       {theme === 'dark' ? (
-        <HugeiconsIcon icon={Sun03Icon} size={18} strokeWidth={2} />
+        <HugeiconsIcon
+          icon={Sun03Icon}
+          size={18}
+          strokeWidth={2}
+          aria-hidden="true"
+        />
       ) : (
-        <HugeiconsIcon icon={Moon02Icon} size={18} strokeWidth={2} />
+        <HugeiconsIcon
+          icon={Moon02Icon}
+          size={18}
+          strokeWidth={2}
+          aria-hidden="true"
+        />
       )}
     </button>
   )

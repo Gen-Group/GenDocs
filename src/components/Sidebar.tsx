@@ -1,6 +1,10 @@
+import { useMemo, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons'
+import {
+  ArrowUpRight01Icon,
+  Search01Icon,
+} from '@hugeicons/core-free-icons'
 import { docsByCategory, links } from '../content'
 import { pick, ui, useLang } from '../i18n'
 
@@ -12,6 +16,21 @@ interface SidebarProps {
 export default function Sidebar({ open, id }: SidebarProps) {
   const groups = docsByCategory()
   const { lang } = useLang()
+  const [query, setQuery] = useState('')
+  const normalizedQuery = query.trim().toLocaleLowerCase()
+  const filteredGroups = useMemo(
+    () =>
+      groups
+        .map((group) => ({
+          ...group,
+          docs: group.docs.filter((doc) =>
+            pick(doc.title, lang).toLocaleLowerCase().includes(normalizedQuery),
+          ),
+        }))
+        .filter((group) => group.docs.length > 0),
+    [groups, lang, normalizedQuery],
+  )
+  const t = ui[lang]
 
   return (
     <nav
@@ -19,7 +38,23 @@ export default function Sidebar({ open, id }: SidebarProps) {
       className={open ? 'sidebar sidebar--open' : 'sidebar'}
       aria-label={ui[lang].navAriaLabel}
     >
-      {groups.map(({ category, docs }) => (
+      <label className="sidebar__search">
+        <HugeiconsIcon
+          icon={Search01Icon}
+          size={16}
+          strokeWidth={2}
+          aria-hidden="true"
+        />
+        <span className="sr-only">{t.searchDocs}</span>
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t.searchDocs}
+        />
+      </label>
+
+      {filteredGroups.map(({ category, docs }) => (
         <section key={category.id} className="sidebar__group">
           <h2 className="sidebar__heading">{pick(category.title, lang)}</h2>
           <ul className="sidebar__list">
@@ -40,6 +75,12 @@ export default function Sidebar({ open, id }: SidebarProps) {
           </ul>
         </section>
       ))}
+
+      {filteredGroups.length === 0 && (
+        <p className="sidebar__empty" role="status">
+          {t.noSearchResults}
+        </p>
+      )}
 
       <section className="sidebar__group">
         <h2 className="sidebar__heading">{ui[lang].links}</h2>

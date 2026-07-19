@@ -1,7 +1,8 @@
 import type { Doc } from './types'
 
 /**
- * The 4 documents, sourced from the GenDocs reference document.
+ * The 12 documents, sourced from the GenDocs reference document and linked
+ * project documentation.
  * Bodies are real React content (JSX), provided per language, so they render
  * rich markup without a Markdown pipeline. Code, URLs and library names are
  * kept in their original form in both languages.
@@ -1020,6 +1021,5007 @@ export default function Example() {
                   rel="noopener noreferrer"
                 >
                   GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+    },
+  },
+  {
+    id: 'doc-5',
+    slug: 'amicro-react-transitions',
+    title: {
+      en: 'Amicro - React Micro-interactions',
+      km: 'Amicro - Micro-interactions សម្រាប់ React',
+    },
+    categoryId: 'react-design',
+    body: {
+      en: (
+        <>
+          <p className="doc__lede">
+            Amicro is an open-source gallery of copy-ready micro-interactions
+            for React. It provides live previews for animated buttons and UI
+            states, with source code built around Tailwind CSS, Motion, and
+            Lucide React icons.
+          </p>
+
+          <h2>1. Browse and preview an interaction</h2>
+          <ol>
+            <li>
+              Open the{' '}
+              <a
+                href="https://amicro.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Amicro component gallery
+              </a>
+              .
+            </li>
+            <li>
+              Browse the available interactions, such as morph, rotate, pulse,
+              shake, ring, sparkle, and color morph.
+            </li>
+            <li>
+              Hover over or press a preview to see how it responds before you
+              add it to your project.
+            </li>
+            <li>Use the component's copy action to copy its React source.</li>
+          </ol>
+
+          <h2>2. Prepare your React project</h2>
+          <p>
+            The generated components use Motion for animation, Lucide React for
+            icons, and Tailwind CSS utility classes for styling. Install the
+            runtime dependencies:
+          </p>
+          <pre>
+            <code>npm install motion lucide-react</code>
+          </pre>
+          <p>
+            Make sure Tailwind CSS is already configured in your React, Vite, or
+            Next.js project. Without Tailwind, the component will render but its
+            generated utility classes will not be styled.
+          </p>
+
+          <h2>3. Add the copied component</h2>
+          <p>
+            Create a component file such as{' '}
+            <code>src/components/PreviewButton.tsx</code>, paste the copied
+            source, and then import it into your page:
+          </p>
+          <pre>
+            <code>{`import PreviewButton from './components/PreviewButton'
+
+export default function App() {
+  return <PreviewButton />
+}`}</code>
+          </pre>
+          <p>
+            If you use Next.js App Router and the component contains{' '}
+            <code>useState</code> or event handlers, add{' '}
+            <code>&quot;use client&quot;</code> at the top of the component file.
+          </p>
+
+          <h2>4. Check the Motion import</h2>
+          <p>
+            Current Motion projects use <code>motion/react</code>. If copied
+            code imports from <code>framer-motion</code>, update the import:
+          </p>
+          <pre>
+            <code>{`// Replace this:
+import { motion, AnimatePresence } from 'framer-motion'
+
+// With this:
+import { motion, AnimatePresence } from 'motion/react'`}</code>
+          </pre>
+
+          <h2>5. Customize the component</h2>
+          <ul>
+            <li>Change the button label and Lucide icon imports.</li>
+            <li>
+              Adjust Tailwind classes for color, spacing, size, borders, and
+              light or dark themes.
+            </li>
+            <li>
+              Tune Motion values such as <code>scale</code>,{' '}
+              <code>rotate</code>, spring stiffness, or transition duration.
+            </li>
+            <li>
+              Replace demo state with your real action, such as submit, copy,
+              download, or theme switching.
+            </li>
+          </ul>
+
+          <h2>Accessibility</h2>
+          <ul>
+            <li>Keep clickable controls as semantic <code>button</code> elements.</li>
+            <li>
+              Add an <code>aria-label</code> when a control shows only an icon.
+            </li>
+            <li>
+              Preserve visible keyboard focus styles and do not make important
+              feedback available only on hover.
+            </li>
+            <li>
+              Respect reduced-motion preferences when adding larger or repeated
+              animations.
+            </li>
+          </ul>
+
+          <h2>Troubleshooting</h2>
+          <ul>
+            <li>
+              <strong>Module not found:</strong> install <code>motion</code> and{' '}
+              <code>lucide-react</code>, then restart the development server.
+            </li>
+            <li>
+              <strong>No styling:</strong> confirm Tailwind scans the folder
+              containing the copied component.
+            </li>
+            <li>
+              <strong>No animation in Next.js:</strong> mark the component as a
+              client component with <code>&quot;use client&quot;</code>.
+            </li>
+            <li>
+              <strong>Wrong colors:</strong> replace Amicro's dark-theme utility
+              classes with classes from your own design system.
+            </li>
+          </ul>
+
+          <h2>Run the Amicro gallery locally</h2>
+          <pre>
+            <code>{`git clone https://github.com/Subhan-code/Amicro--Micro-transitions-.git
+cd Amicro--Micro-transitions-
+npm install
+npm run dev`}</code>
+          </pre>
+          <p>To create a production build, run <code>npm run build</code>.</p>
+
+          <div className="doc__refs">
+            <h2>Resources</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://amicro.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Amicro Component Gallery
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Subhan-code/Amicro--Micro-transitions-"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Amicro on GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://motion.dev/docs/react-quick-start"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Motion for React Quick Start
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://lucide.dev/guide/packages/lucide-react"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Lucide React Guide
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+      km: (
+        <>
+          <p className="doc__lede">
+            Amicro គឺជាបណ្ណាល័យប្រភពបើកចំហដែលប្រមូលផ្តុំ micro-interactions
+            សម្រាប់ React ដែលអាចចម្លងយកទៅប្រើបាន។ វាផ្តល់ live preview
+            សម្រាប់ប៊ូតុងចលនា និង UI states ដោយកូដប្រភពប្រើ Tailwind CSS,
+            Motion និងរូបតំណាង Lucide React។
+          </p>
+
+          <h2>១. រកមើល និងសាកល្បង interaction</h2>
+          <ol>
+            <li>
+              បើក{' '}
+              <a
+                href="https://amicro.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Amicro component gallery
+              </a>
+              ។
+            </li>
+            <li>
+              រកមើល interactions ដូចជា morph, rotate, pulse, shake, ring,
+              sparkle និង color morph។
+            </li>
+            <li>
+              ដាក់ cursor ពីលើ ឬចុចលើ preview ដើម្បីមើលឥរិយាបថរបស់វា
+              មុនពេលបន្ថែមទៅក្នុងគម្រោង។
+            </li>
+            <li>ប្រើ copy action របស់ component ដើម្បីចម្លងកូដ React។</li>
+          </ol>
+
+          <h2>២. រៀបចំគម្រោង React</h2>
+          <p>
+            Components ដែលបានបង្កើតប្រើ Motion សម្រាប់ចលនា, Lucide React
+            សម្រាប់រូបតំណាង និង Tailwind CSS utility classes សម្រាប់រចនាប័ទ្ម។
+            ដំឡើង runtime dependencies៖
+          </p>
+          <pre>
+            <code>npm install motion lucide-react</code>
+          </pre>
+          <p>
+            ត្រូវប្រាកដថាបានរៀបចំ Tailwind CSS រួចហើយនៅក្នុងគម្រោង React,
+            Vite ឬ Next.js។ បើគ្មាន Tailwind component អាចបង្ហាញបាន
+            ប៉ុន្តែ utility classes ដែលបានចម្លងនឹងមិនមានរចនាប័ទ្មទេ។
+          </p>
+
+          <h2>៣. បន្ថែម component ដែលបានចម្លង</h2>
+          <p>
+            បង្កើតឯកសារ component ដូចជា{' '}
+            <code>src/components/PreviewButton.tsx</code> បិទភ្ជាប់កូដដែលបានចម្លង
+            ហើយនាំចូលវាទៅក្នុង page របស់អ្នក៖
+          </p>
+          <pre>
+            <code>{`import PreviewButton from './components/PreviewButton'
+
+export default function App() {
+  return <PreviewButton />
+}`}</code>
+          </pre>
+          <p>
+            បើអ្នកប្រើ Next.js App Router ហើយ component មាន{' '}
+            <code>useState</code> ឬ event handlers សូមបន្ថែម{' '}
+            <code>&quot;use client&quot;</code> នៅផ្នែកខាងលើនៃឯកសារ component។
+          </p>
+
+          <h2>៤. ពិនិត្យ Motion import</h2>
+          <p>
+            គម្រោង Motion បច្ចុប្បន្នប្រើ <code>motion/react</code>។ បើកូដដែលបាន
+            ចម្លង import ពី <code>framer-motion</code> សូមកែ import៖
+          </p>
+          <pre>
+            <code>{`// ជំនួសកូដនេះ៖
+import { motion, AnimatePresence } from 'framer-motion'
+
+// ដោយកូដនេះ៖
+import { motion, AnimatePresence } from 'motion/react'`}</code>
+          </pre>
+
+          <h2>៥. កែសម្រួល component</h2>
+          <ul>
+            <li>ប្តូរអត្ថបទប៊ូតុង និង Lucide icon imports។</li>
+            <li>
+              កែ Tailwind classes សម្រាប់ពណ៌ គម្លាត ទំហំ border និង light ឬ
+              dark theme។
+            </li>
+            <li>
+              កែតម្លៃ Motion ដូចជា <code>scale</code>, <code>rotate</code>,
+              spring stiffness ឬ transition duration។
+            </li>
+            <li>
+              ជំនួស demo state ដោយ action ពិតប្រាកដ ដូចជា submit, copy,
+              download ឬប្តូរ theme។
+            </li>
+          </ul>
+
+          <h2>Accessibility</h2>
+          <ul>
+            <li>
+              រក្សា clickable controls ជា <code>button</code> elements ត្រឹមត្រូវ។
+            </li>
+            <li>
+              បន្ថែម <code>aria-label</code> នៅពេល control បង្ហាញតែរូបតំណាង។
+            </li>
+            <li>
+              រក្សា keyboard focus styles ឱ្យមើលឃើញ និងកុំដាក់ feedback
+              សំខាន់ៗឱ្យបង្ហាញតែពេល hover។
+            </li>
+            <li>
+              គោរព reduced-motion preferences នៅពេលបន្ថែមចលនាធំ ឬចលនាដដែលៗ។
+            </li>
+          </ul>
+
+          <h2>ដោះស្រាយបញ្ហា</h2>
+          <ul>
+            <li>
+              <strong>Module not found៖</strong> ដំឡើង <code>motion</code> និង{' '}
+              <code>lucide-react</code> រួចចាប់ផ្តើម development server ឡើងវិញ។
+            </li>
+            <li>
+              <strong>គ្មានរចនាប័ទ្ម៖</strong> ពិនិត្យថា Tailwind scan folder
+              ដែលមាន component ដែលបានចម្លង។
+            </li>
+            <li>
+              <strong>គ្មានចលនាក្នុង Next.js៖</strong> កំណត់ component ជា
+              client component ដោយប្រើ <code>&quot;use client&quot;</code>។
+            </li>
+            <li>
+              <strong>ពណ៌មិនត្រឹមត្រូវ៖</strong> ជំនួស dark-theme utility classes
+              របស់ Amicro ដោយ classes ពី design system របស់អ្នក។
+            </li>
+          </ul>
+
+          <h2>ដំណើរការ Amicro gallery នៅលើម៉ាស៊ីន</h2>
+          <pre>
+            <code>{`git clone https://github.com/Subhan-code/Amicro--Micro-transitions-.git
+cd Amicro--Micro-transitions-
+npm install
+npm run dev`}</code>
+          </pre>
+          <p>
+            ដើម្បីបង្កើត production build សូមរត់ <code>npm run build</code>។
+          </p>
+
+          <div className="doc__refs">
+            <h2>ធនធាន</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://amicro.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Amicro Component Gallery
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Subhan-code/Amicro--Micro-transitions-"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Amicro នៅលើ GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://motion.dev/docs/react-quick-start"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Motion for React Quick Start
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://lucide.dev/guide/packages/lucide-react"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Lucide React Guide
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+    },
+  },
+  {
+    id: 'doc-6',
+    slug: 'mole-windows',
+    title: {
+      en: 'Mole for Windows - Safe Usage Guide',
+      km: 'Mole សម្រាប់ Windows - មគ្គុទេសក៍ប្រើប្រាស់ដោយសុវត្ថិភាព',
+    },
+    categoryId: 'system-utilities',
+    body: {
+      en: (
+        <>
+          <p className="doc__lede">
+            The experimental Windows branch of Mole is a PowerShell toolkit for
+            Windows 10 and 11. It can clean temporary files and caches,
+            uninstall applications and their leftovers, optimize system
+            services, analyze disk usage, monitor system health, and remove old
+            project build artifacts.
+          </p>
+
+          <div className="doc__note">
+            <strong>Important safety warning:</strong> The maintainers state
+            that the Windows version is not mature and should not be used on a
+            critical computer or one containing important data. File deletion
+            is permanent. Back up important files and preview every cleanup
+            before confirming it.
+          </div>
+
+          <h2>Requirements</h2>
+          <ul>
+            <li>Windows 10 or Windows 11.</li>
+            <li>PowerShell 5.1 or later.</li>
+            <li>
+              Git, which is required for installation from the Windows source
+              channel and for <code>mo update</code>.
+            </li>
+            <li>
+              Go 1.24 or later is optional. It is needed only when the{' '}
+              <code>analyze</code> and <code>status</code> tools must be built
+              locally.
+            </li>
+          </ul>
+
+          <h2>Quick installation</h2>
+          <p>
+            Open PowerShell and run the official one-line installer. It clones
+            the <code>windows</code> branch into{' '}
+            <code>$env:LOCALAPPDATA\Mole</code> and adds Mole to your user PATH:
+          </p>
+          <pre>
+            <code>iwr -useb https://raw.githubusercontent.com/tw93/Mole/windows/quick-install.ps1 | iex</code>
+          </pre>
+          <p>
+            This command downloads and immediately executes a remote script. If
+            you want to inspect the source before running it, use the manual
+            installation below.
+          </p>
+
+          <h2>Manual review-first installation</h2>
+          <pre>
+            <code>{`$installDir = "$env:LOCALAPPDATA\\Mole"
+git clone --branch windows https://github.com/tw93/Mole.git $installDir
+cd $installDir
+
+powershell -ExecutionPolicy Bypass -File .\\install.ps1 -InstallDir $installDir -AddToPath`}</code>
+          </pre>
+          <p>To also create a Start Menu shortcut, run:</p>
+          <pre>
+            <code>powershell -ExecutionPolicy Bypass -File .\install.ps1 -InstallDir $installDir -AddToPath -CreateShortcut</code>
+          </pre>
+
+          <h2>Verify the installation</h2>
+          <pre>
+            <code>{`mo --version
+mo --help`}</code>
+          </pre>
+          <p>
+            If PowerShell cannot find <code>mo</code>, open a new PowerShell
+            window so it reloads the updated user PATH. You can also use the
+            longer <code>mole</code> command.
+          </p>
+
+          <h2>Start with safe previews</h2>
+          <p>
+            Do not begin with a real cleanup. Preview the planned actions and
+            inspect the paths and risk levels first:
+          </p>
+          <pre>
+            <code>{`mo clean --dry-run
+mo clean --dry-run --debug
+mo optimize --dry-run`}</code>
+          </pre>
+          <p>
+            Run <code>mo clean</code> or <code>mo optimize</code> only after the
+            preview contains no files, folders, or settings that you need.
+          </p>
+
+          <h2>Main commands</h2>
+          <ul>
+            <li>
+              <code>mo</code> opens the interactive menu.
+            </li>
+            <li>
+              <code>mo clean</code> removes temporary files, application caches,
+              browser caches, logs, and other detected leftovers.
+            </li>
+            <li>
+              <code>mo uninstall</code> removes selected applications and
+              related AppData, preferences, logs, registry entries, extensions,
+              and plugins.
+            </li>
+            <li>
+              <code>mo optimize</code> refreshes Windows caches and selected
+              services.
+            </li>
+            <li>
+              <code>mo analyze</code> opens the interactive disk usage explorer.
+            </li>
+            <li>
+              <code>mo status</code> opens the live CPU, memory, disk, network,
+              and process dashboard.
+            </li>
+            <li>
+              <code>mo purge</code> finds removable project artifacts such as{' '}
+              <code>node_modules</code>, <code>target</code>, <code>build</code>,
+              and <code>dist</code> folders.
+            </li>
+            <li>
+              <code>mo update</code> pulls the latest code from the{' '}
+              <code>windows</code> branch.
+            </li>
+          </ul>
+
+          <h2>Protect paths and configure project scanning</h2>
+          <pre>
+            <code>{`mo clean --whitelist
+mo purge --paths`}</code>
+          </pre>
+          <p>Mole stores its Windows configuration under:</p>
+          <pre>
+            <code>{`~\\.config\\mole\\
+~\\.config\\mole\\whitelist.txt
+~\\.config\\mole\\purge_paths.txt
+~\\.cache\\mole\\`}</code>
+          </pre>
+
+          <h2>Update or remove Mole</h2>
+          <pre>
+            <code>{`mo update
+mo remove`}</code>
+          </pre>
+          <p>
+            If the <code>mo</code> command is unavailable, uninstall from the
+            cloned folder with:
+          </p>
+          <pre>
+            <code>powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall</code>
+          </pre>
+
+          <h2>Current Windows limitations</h2>
+          <ul>
+            <li>The Windows branch uses a Git source channel, not Homebrew.</li>
+            <li>
+              PowerShell command completion and a dedicated installer-file
+              cleanup command are not implemented yet.
+            </li>
+            <li>
+              <code>mo update --nightly</code> and{' '}
+              <code>mo optimize --whitelist</code> are not available on Windows.
+            </li>
+            <li>
+              The Windows <code>status</code> and <code>analyze</code> interfaces
+              currently provide fewer device-specific details than the macOS
+              version.
+            </li>
+          </ul>
+
+          <h2>Troubleshooting</h2>
+          <ul>
+            <li>
+              <strong>Git is missing:</strong> install Git for Windows, reopen
+              PowerShell, and run the installer again.
+            </li>
+            <li>
+              <strong>Analyze or status is unavailable:</strong> Mole first
+              tries a matching Windows prerelease binary. Install Go 1.24 or
+              later if it must build these tools locally.
+            </li>
+            <li>
+              <strong>Unexpected cleanup targets:</strong> cancel the operation,
+              add protected paths with <code>mo clean --whitelist</code>, then
+              repeat the dry run.
+            </li>
+          </ul>
+
+          <div className="doc__refs">
+            <h2>Resources</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/tw93/Mole/tree/windows"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Mole Windows Branch
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/tw93/Mole/blob/windows/quick-install.ps1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Quick Installer Source
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/tw93/Mole/blob/windows/install.ps1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Manual Installer Source
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+      km: (
+        <>
+          <p className="doc__lede">
+            សាខា Windows សាកល្បងរបស់ Mole គឺជាឧបករណ៍ PowerShell សម្រាប់ Windows
+            10 និង 11។ វាអាចសម្អាតឯកសារបណ្តោះអាសន្ន និង cache, លុបកម្មវិធី
+            និងឯកសារដែលនៅសល់, កែលម្អសេវាប្រព័ន្ធ, វិភាគការប្រើប្រាស់ disk,
+            ត្រួតពិនិត្យសុខភាពប្រព័ន្ធ និងលុប project build artifacts ចាស់ៗ។
+          </p>
+
+          <div className="doc__note">
+            <strong>ការព្រមានសុវត្ថិភាពសំខាន់៖</strong> អ្នកថែទាំបានបញ្ជាក់ថា
+            កំណែ Windows មិនទាន់ពេញលេញ ហើយមិនគួរប្រើលើកុំព្យូទ័រសំខាន់
+            ឬកុំព្យូទ័រដែលមានទិន្នន័យសំខាន់ទេ។ ការលុបឯកសារគឺអចិន្ត្រៃយ៍។
+            សូម backup ឯកសារសំខាន់ៗ និងមើល preview រាល់ការសម្អាតមុនពេលបញ្ជាក់។
+          </div>
+
+          <h2>តម្រូវការ</h2>
+          <ul>
+            <li>Windows 10 ឬ Windows 11។</li>
+            <li>PowerShell 5.1 ឬថ្មីជាងនេះ។</li>
+            <li>
+              Git ដែលត្រូវការសម្រាប់ដំឡើងពី Windows source channel និងសម្រាប់{' '}
+              <code>mo update</code>។
+            </li>
+            <li>
+              Go 1.24 ឬថ្មីជាងនេះគឺជាជម្រើស។ វាត្រូវការតែនៅពេលត្រូវ build{' '}
+              <code>analyze</code> និង <code>status</code> នៅលើម៉ាស៊ីនប៉ុណ្ណោះ។
+            </li>
+          </ul>
+
+          <h2>ដំឡើងរហ័ស</h2>
+          <p>
+            បើក PowerShell ហើយរត់ installer ផ្លូវការមួយបន្ទាត់។ វា clone សាខា{' '}
+            <code>windows</code> ទៅក្នុង <code>$env:LOCALAPPDATA\Mole</code>{' '}
+            ហើយបន្ថែម Mole ទៅ user PATH៖
+          </p>
+          <pre>
+            <code>iwr -useb https://raw.githubusercontent.com/tw93/Mole/windows/quick-install.ps1 | iex</code>
+          </pre>
+          <p>
+            ពាក្យបញ្ជានេះទាញយក និងរត់ remote script ភ្លាមៗ។ បើអ្នកចង់ពិនិត្យ
+            source មុនពេលរត់ សូមប្រើការដំឡើងដោយដៃខាងក្រោម។
+          </p>
+
+          <h2>ដំឡើងដោយដៃបន្ទាប់ពីពិនិត្យ source</h2>
+          <pre>
+            <code>{`$installDir = "$env:LOCALAPPDATA\\Mole"
+git clone --branch windows https://github.com/tw93/Mole.git $installDir
+cd $installDir
+
+powershell -ExecutionPolicy Bypass -File .\\install.ps1 -InstallDir $installDir -AddToPath`}</code>
+          </pre>
+          <p>ដើម្បីបង្កើត Start Menu shortcut ផងដែរ សូមរត់៖</p>
+          <pre>
+            <code>powershell -ExecutionPolicy Bypass -File .\install.ps1 -InstallDir $installDir -AddToPath -CreateShortcut</code>
+          </pre>
+
+          <h2>ផ្ទៀងផ្ទាត់ការដំឡើង</h2>
+          <pre>
+            <code>{`mo --version
+mo --help`}</code>
+          </pre>
+          <p>
+            បើ PowerShell រកមិនឃើញ <code>mo</code> សូមបើក PowerShell window ថ្មី
+            ដើម្បីឱ្យវាផ្ទុក user PATH ដែលបានកែប្រែ។ អ្នកក៏អាចប្រើពាក្យបញ្ជា{' '}
+            <code>mole</code> បានដែរ។
+          </p>
+
+          <h2>ចាប់ផ្តើមដោយ preview សុវត្ថិភាព</h2>
+          <p>
+            កុំចាប់ផ្តើមដោយការសម្អាតពិតប្រាកដ។ សូមមើលសកម្មភាពដែលបានគ្រោងទុក
+            និងពិនិត្យ paths និងកម្រិតហានិភ័យជាមុន៖
+          </p>
+          <pre>
+            <code>{`mo clean --dry-run
+mo clean --dry-run --debug
+mo optimize --dry-run`}</code>
+          </pre>
+          <p>
+            រត់ <code>mo clean</code> ឬ <code>mo optimize</code> តែបន្ទាប់ពី preview
+            មិនមានឯកសារ folder ឬ settings ដែលអ្នកត្រូវការទេ។
+          </p>
+
+          <h2>ពាក្យបញ្ជាសំខាន់ៗ</h2>
+          <ul>
+            <li>
+              <code>mo</code> បើក interactive menu។
+            </li>
+            <li>
+              <code>mo clean</code> លុបឯកសារបណ្តោះអាសន្ន application caches,
+              browser caches, logs និងឯកសារដែលនៅសល់ផ្សេងទៀត។
+            </li>
+            <li>
+              <code>mo uninstall</code> លុបកម្មវិធីដែលបានជ្រើសរើស និង AppData,
+              preferences, logs, registry entries, extensions និង plugins
+              ដែលពាក់ព័ន្ធ។
+            </li>
+            <li>
+              <code>mo optimize</code> refresh Windows caches និងសេវាប្រព័ន្ធ
+              ដែលបានជ្រើសរើស។
+            </li>
+            <li>
+              <code>mo analyze</code> បើក disk usage explorer។
+            </li>
+            <li>
+              <code>mo status</code> បើក dashboard ផ្ទាល់សម្រាប់ CPU, memory,
+              disk, network និង processes។
+            </li>
+            <li>
+              <code>mo purge</code> ស្វែងរក project artifacts ដែលអាចលុបបាន ដូចជា{' '}
+              <code>node_modules</code>, <code>target</code>, <code>build</code> និង{' '}
+              <code>dist</code> folders។
+            </li>
+            <li>
+              <code>mo update</code> ទាញកូដថ្មីបំផុតពីសាខា <code>windows</code>។
+            </li>
+          </ul>
+
+          <h2>ការពារ paths និងកំណត់ project scanning</h2>
+          <pre>
+            <code>{`mo clean --whitelist
+mo purge --paths`}</code>
+          </pre>
+          <p>Mole រក្សា Windows configuration នៅក្នុង៖</p>
+          <pre>
+            <code>{`~\\.config\\mole\\
+~\\.config\\mole\\whitelist.txt
+~\\.config\\mole\\purge_paths.txt
+~\\.cache\\mole\\`}</code>
+          </pre>
+
+          <h2>Update ឬលុប Mole</h2>
+          <pre>
+            <code>{`mo update
+mo remove`}</code>
+          </pre>
+          <p>
+            បើពាក្យបញ្ជា <code>mo</code> មិនដំណើរការ សូម uninstall ពី cloned
+            folder ដោយប្រើ៖
+          </p>
+          <pre>
+            <code>powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall</code>
+          </pre>
+
+          <h2>ដែនកំណត់ Windows បច្ចុប្បន្ន</h2>
+          <ul>
+            <li>សាខា Windows ប្រើ Git source channel មិនមែន Homebrew ទេ។</li>
+            <li>
+              PowerShell command completion និងពាក្យបញ្ជាសម្អាត installer files
+              ដាច់ដោយឡែកមិនទាន់មានទេ។
+            </li>
+            <li>
+              <code>mo update --nightly</code> និង{' '}
+              <code>mo optimize --whitelist</code> មិនទាន់មាននៅលើ Windows ទេ។
+            </li>
+            <li>
+              <code>status</code> និង <code>analyze</code> លើ Windows បច្ចុប្បន្ន
+              បង្ហាញព័ត៌មានជាក់លាក់អំពីឧបករណ៍តិចជាងកំណែ macOS។
+            </li>
+          </ul>
+
+          <h2>ដោះស្រាយបញ្ហា</h2>
+          <ul>
+            <li>
+              <strong>មិនមាន Git៖</strong> ដំឡើង Git for Windows បើក PowerShell
+              ឡើងវិញ ហើយរត់ installer ម្តងទៀត។
+            </li>
+            <li>
+              <strong>Analyze ឬ status មិនដំណើរការ៖</strong> Mole នឹងព្យាយាម
+              ប្រើ Windows prerelease binary ដែលត្រូវគ្នាជាមុន។ ដំឡើង Go 1.24
+              ឬថ្មីជាងនេះ បើវាត្រូវ build tools ទាំងនេះនៅលើម៉ាស៊ីន។
+            </li>
+            <li>
+              <strong>មាន cleanup targets មិនរំពឹងទុក៖</strong> បោះបង់សកម្មភាព
+              បន្ថែម protected paths ដោយប្រើ <code>mo clean --whitelist</code>{' '}
+              ហើយរត់ dry run ម្តងទៀត។
+            </li>
+          </ul>
+
+          <div className="doc__refs">
+            <h2>ធនធាន</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/tw93/Mole/tree/windows"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Mole Windows Branch
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/tw93/Mole/blob/windows/quick-install.ps1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Quick Installer Source
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/tw93/Mole/blob/windows/install.ps1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Manual Installer Source
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+    },
+  },
+  {
+    id: 'doc-7',
+    slug: 'openspec-sdd-guide',
+    title: {
+      en: 'OpenSpec - Spec-Driven Development Guide',
+      km: 'OpenSpec - មគ្គុទេសក៍ Spec-Driven Development',
+    },
+    categoryId: 'development-tools',
+    body: {
+      en: (
+        <>
+          <p className="doc__lede">
+            OpenSpec adds a lightweight specification workflow to AI-assisted
+            development. You and your coding assistant agree on requirements,
+            scenarios, technical design, and tasks before implementation. It
+            works with new and existing projects and supports many coding
+            assistants, including Codex.
+          </p>
+
+          <h2>Requirements</h2>
+          <ul>
+            <li>Node.js 20.19.0 or later.</li>
+            <li>An existing or new project directory.</li>
+            <li>A supported AI coding assistant.</li>
+          </ul>
+
+          <h2>Install and initialize</h2>
+          <p>Install the latest OpenSpec CLI globally:</p>
+          <pre>
+            <code>npm install -g @fission-ai/openspec@latest</code>
+          </pre>
+          <p>Then initialize OpenSpec from your project root:</p>
+          <pre>
+            <code>{`cd your-project
+openspec init`}</code>
+          </pre>
+          <p>
+            The initializer lets you select your AI tools and workflow profile.
+            For a non-interactive Codex setup using the default core profile:
+          </p>
+          <pre>
+            <code>openspec init --tools codex --profile core</code>
+          </pre>
+
+          <div className="doc__note">
+            <strong>Commands run in two different places:</strong>{' '}
+            <code>openspec ...</code> commands run in your terminal.{' '}
+            <code>/opsx:...</code> commands run inside a supported AI
+            assistant's chat. They are not terminal commands.
+          </div>
+
+          <h2>Codex uses generated skills</h2>
+          <p>
+            Codex is a skills-only OpenSpec integration. Initialization creates{' '}
+            <code>.codex/skills/openspec-*/SKILL.md</code> files instead of
+            custom command files. Invoke the generated OpenSpec skill by name
+            in Codex, for example:
+          </p>
+          <pre>
+            <code>{`$openspec-explore
+$openspec-propose
+$openspec-apply-change
+$openspec-sync-specs
+$openspec-archive-change`}</code>
+          </pre>
+          <p>
+            Other assistants with command adapters normally expose the same
+            workflow as <code>/opsx:explore</code>,{' '}
+            <code>/opsx:propose</code>, <code>/opsx:apply</code>,{' '}
+            <code>/opsx:sync</code>, and <code>/opsx:archive</code>.
+          </p>
+
+          <h2>Core workflow</h2>
+          <ol>
+            <li>
+              <strong>Explore:</strong> use <code>/opsx:explore</code> when the
+              idea is still unclear. The assistant reads the project and helps
+              shape the approach without creating implementation artifacts.
+            </li>
+            <li>
+              <strong>Propose:</strong> use{' '}
+              <code>/opsx:propose add-dark-mode</code> or describe the change in
+              plain language. OpenSpec creates the proposal, delta specs,
+              design, and task list.
+            </li>
+            <li>
+              <strong>Review:</strong> inspect every generated artifact. Correct
+              the scope, requirements, scenarios, technical decisions, and task
+              order before writing code.
+            </li>
+            <li>
+              <strong>Apply:</strong> use <code>/opsx:apply</code> to implement
+              the approved tasks and update their checkboxes.
+            </li>
+            <li>
+              <strong>Sync:</strong> <code>/opsx:sync</code> merges a change's
+              spec updates into the main specs. This is usually handled
+              automatically.
+            </li>
+            <li>
+              <strong>Archive:</strong> use <code>/opsx:archive</code> after the
+              implementation and verification are complete. OpenSpec updates
+              the main specs and moves the change into the archive.
+            </li>
+          </ol>
+
+          <h2>What OpenSpec creates</h2>
+          <pre>
+            <code>{`openspec/
+├── specs/
+│   └── <domain>/
+│       └── spec.md
+├── changes/
+│   └── <change-name>/
+│       ├── proposal.md
+│       ├── design.md
+│       ├── tasks.md
+│       └── specs/
+│           └── <domain>/
+│               └── spec.md
+└── config.yaml`}</code>
+          </pre>
+          <ul>
+            <li>
+              <code>specs/</code> describes the system's current behavior and is
+              the source of truth.
+            </li>
+            <li>
+              <code>changes/</code> contains active proposals and their delta
+              specifications.
+            </li>
+            <li>
+              <code>proposal.md</code> records the reason, scope, and approach.
+            </li>
+            <li>
+              <code>design.md</code> records the technical solution and
+              architecture decisions.
+            </li>
+            <li>
+              <code>tasks.md</code> is the implementation checklist.
+            </li>
+            <li>
+              Change-specific <code>specs/</code> describe added, modified, or
+              removed requirements and concrete scenarios.
+            </li>
+          </ul>
+
+          <h2>Review changes from the terminal</h2>
+          <pre>
+            <code>{`openspec list
+openspec show add-dark-mode
+openspec validate add-dark-mode
+openspec view`}</code>
+          </pre>
+          <ul>
+            <li>
+              <code>list</code> shows active changes.
+            </li>
+            <li>
+              <code>show</code> displays one change and its artifacts.
+            </li>
+            <li>
+              <code>validate</code> checks the change and spec formatting.
+            </li>
+            <li>
+              <code>view</code> opens the interactive OpenSpec dashboard.
+            </li>
+          </ul>
+
+          <h2>Enable the expanded workflow</h2>
+          <p>
+            The default <code>core</code> profile includes explore, propose,
+            apply, sync, and archive. To enable finer-grained commands such as
+            new, continue, fast-forward, verify, bulk archive, and onboarding:
+          </p>
+          <pre>
+            <code>{`openspec config profile
+openspec update`}</code>
+          </pre>
+          <p>
+            The expanded workflow can expose <code>/opsx:new</code>,{' '}
+            <code>/opsx:continue</code>, <code>/opsx:ff</code>,{' '}
+            <code>/opsx:verify</code>, <code>/opsx:bulk-archive</code>, and{' '}
+            <code>/opsx:onboard</code>, depending on the selected profile.
+          </p>
+
+          <h2>Update OpenSpec</h2>
+          <pre>
+            <code>{`npm install -g @fission-ai/openspec@latest
+cd your-project
+openspec update`}</code>
+          </pre>
+          <p>
+            Updating the global package changes the CLI. Running{' '}
+            <code>openspec update</code> inside each project regenerates the AI
+            guidance, skills, and supported commands for that project.
+          </p>
+
+          <h2>Troubleshooting</h2>
+          <ul>
+            <li>
+              <strong>AI commands are missing:</strong> run{' '}
+              <code>openspec update</code> in the project root and restart the AI
+              assistant so it reloads generated skills or commands.
+            </li>
+            <li>
+              <strong>A slash command fails in the terminal:</strong> enter{' '}
+              <code>/opsx:...</code> in the AI chat, not the shell.
+            </li>
+            <li>
+              <strong>Codex does not show slash commands:</strong> confirm that{' '}
+              <code>.codex/skills/</code> contains the generated{' '}
+              <code>openspec-*</code> skills, then invoke the appropriate skill
+              by name.
+            </li>
+            <li>
+              <strong>The plan changed during implementation:</strong> edit the
+              proposal, design, specs, or tasks and continue. OpenSpec artifacts
+              are designed to be revised as you learn.
+            </li>
+          </ul>
+
+          <h2>Good working habits</h2>
+          <ul>
+            <li>Keep one focused change per folder.</li>
+            <li>Review requirements and scenarios before applying code.</li>
+            <li>Commit the <code>openspec/</code> directory to version control.</li>
+            <li>Validate the change before implementation and before archiving.</li>
+            <li>Archive only after tests and required verification pass.</li>
+          </ul>
+
+          <div className="doc__refs">
+            <h2>Resources</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/Fission-AI/OpenSpec"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  OpenSpec on GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/getting-started.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Getting Started
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/how-commands-work.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  How Commands Work
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/supported-tools.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Supported Tools
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+      km: (
+        <>
+          <p className="doc__lede">
+            OpenSpec បន្ថែម specification workflow ស្រាលមួយទៅក្នុងការអភិវឌ្ឍ
+            ដែលជួយដោយ AI។ អ្នក និង coding assistant ឯកភាពលើតម្រូវការ scenarios,
+            technical design និង tasks មុនពេល implementation។ វាអាចប្រើជាមួយ
+            គម្រោងថ្មី និងគម្រោងដែលមានស្រាប់ ហើយគាំទ្រ coding assistants ជាច្រើន
+            រួមទាំង Codex។
+          </p>
+
+          <h2>តម្រូវការ</h2>
+          <ul>
+            <li>Node.js 20.19.0 ឬថ្មីជាងនេះ។</li>
+            <li>Project directory ថ្មី ឬដែលមានស្រាប់។</li>
+            <li>AI coding assistant ដែល OpenSpec គាំទ្រ។</li>
+          </ul>
+
+          <h2>ដំឡើង និង initialize</h2>
+          <p>ដំឡើង OpenSpec CLI ថ្មីបំផុតជា global៖</p>
+          <pre>
+            <code>npm install -g @fission-ai/openspec@latest</code>
+          </pre>
+          <p>បន្ទាប់មក initialize OpenSpec ពី project root៖</p>
+          <pre>
+            <code>{`cd your-project
+openspec init`}</code>
+          </pre>
+          <p>
+            Initializer អនុញ្ញាតឱ្យអ្នកជ្រើស AI tools និង workflow profile។
+            សម្រាប់ Codex setup មិនត្រូវការ interactive ដោយប្រើ core profile៖
+          </p>
+          <pre>
+            <code>openspec init --tools codex --profile core</code>
+          </pre>
+
+          <div className="doc__note">
+            <strong>ពាក្យបញ្ជារត់នៅពីរកន្លែងខុសគ្នា៖</strong>{' '}
+            <code>openspec ...</code> រត់នៅក្នុង terminal។{' '}
+            <code>/opsx:...</code> រត់នៅក្នុង chat របស់ AI assistant ដែលគាំទ្រ។
+            វាមិនមែនជា terminal commands ទេ។
+          </div>
+
+          <h2>Codex ប្រើ generated skills</h2>
+          <p>
+            Codex គឺជា skills-only integration របស់ OpenSpec។ Initialization
+            បង្កើតឯកសារ <code>.codex/skills/openspec-*/SKILL.md</code> ជំនួសឱ្យ
+            custom command files។ Invoke OpenSpec skill ដែលបានបង្កើតតាមឈ្មោះ
+            នៅក្នុង Codex ឧទាហរណ៍៖
+          </p>
+          <pre>
+            <code>{`$openspec-explore
+$openspec-propose
+$openspec-apply-change
+$openspec-sync-specs
+$openspec-archive-change`}</code>
+          </pre>
+          <p>
+            Assistants ផ្សេងទៀតដែលមាន command adapters ជាទូទៅបង្ហាញ workflow
+            ដូចគ្នាជា <code>/opsx:explore</code>, <code>/opsx:propose</code>,{' '}
+            <code>/opsx:apply</code>, <code>/opsx:sync</code> និង{' '}
+            <code>/opsx:archive</code>។
+          </p>
+
+          <h2>Core workflow</h2>
+          <ol>
+            <li>
+              <strong>Explore៖</strong> ប្រើ <code>/opsx:explore</code> នៅពេល idea
+              មិនទាន់ច្បាស់។ Assistant អាន project និងជួយរៀបចំ approach ដោយមិន
+              បង្កើត implementation artifacts។
+            </li>
+            <li>
+              <strong>Propose៖</strong> ប្រើ{' '}
+              <code>/opsx:propose add-dark-mode</code> ឬពណ៌នាការផ្លាស់ប្តូរជា
+              ភាសាធម្មតា។ OpenSpec បង្កើត proposal, delta specs, design និង task
+              list។
+            </li>
+            <li>
+              <strong>Review៖</strong> ពិនិត្យ generated artifact ទាំងអស់។ កែ
+              scope, requirements, scenarios, technical decisions និងលំដាប់ tasks
+              មុនពេលសរសេរកូដ។
+            </li>
+            <li>
+              <strong>Apply៖</strong> ប្រើ <code>/opsx:apply</code> ដើម្បី implement
+              tasks ដែលបានអនុម័ត និង update checkboxes។
+            </li>
+            <li>
+              <strong>Sync៖</strong> <code>/opsx:sync</code> merge spec updates
+              របស់ change ទៅ main specs។ ជាទូទៅវាត្រូវបានធ្វើដោយស្វ័យប្រវត្តិ។
+            </li>
+            <li>
+              <strong>Archive៖</strong> ប្រើ <code>/opsx:archive</code> បន្ទាប់ពី
+              implementation និង verification រួចរាល់។ OpenSpec update main specs
+              ហើយផ្លាស់ទី change ទៅ archive។
+            </li>
+          </ol>
+
+          <h2>អ្វីដែល OpenSpec បង្កើត</h2>
+          <pre>
+            <code>{`openspec/
+├── specs/
+│   └── <domain>/
+│       └── spec.md
+├── changes/
+│   └── <change-name>/
+│       ├── proposal.md
+│       ├── design.md
+│       ├── tasks.md
+│       └── specs/
+│           └── <domain>/
+│               └── spec.md
+└── config.yaml`}</code>
+          </pre>
+          <ul>
+            <li>
+              <code>specs/</code> ពណ៌នាឥរិយាបថបច្ចុប្បន្នរបស់ប្រព័ន្ធ និងជា
+              source of truth។
+            </li>
+            <li>
+              <code>changes/</code> មាន proposals កំពុងដំណើរការ និង delta
+              specifications របស់វា។
+            </li>
+            <li>
+              <code>proposal.md</code> កត់ត្រាមូលហេតុ scope និង approach។
+            </li>
+            <li>
+              <code>design.md</code> កត់ត្រា technical solution និង architecture
+              decisions។
+            </li>
+            <li>
+              <code>tasks.md</code> គឺជា implementation checklist។
+            </li>
+            <li>
+              <code>specs/</code> របស់ change ពណ៌នា requirements ដែលបានបន្ថែម
+              កែប្រែ ឬលុប និង scenarios ជាក់លាក់។
+            </li>
+          </ul>
+
+          <h2>ពិនិត្យ changes ពី terminal</h2>
+          <pre>
+            <code>{`openspec list
+openspec show add-dark-mode
+openspec validate add-dark-mode
+openspec view`}</code>
+          </pre>
+          <ul>
+            <li>
+              <code>list</code> បង្ហាញ active changes។
+            </li>
+            <li>
+              <code>show</code> បង្ហាញ change មួយ និង artifacts របស់វា។
+            </li>
+            <li>
+              <code>validate</code> ពិនិត្យ change និង spec formatting។
+            </li>
+            <li>
+              <code>view</code> បើក interactive OpenSpec dashboard។
+            </li>
+          </ul>
+
+          <h2>បើក expanded workflow</h2>
+          <p>
+            <code>core</code> profile ដើមមាន explore, propose, apply, sync និង
+            archive។ ដើម្បីបើក commands លម្អិតជាងនេះ ដូចជា new, continue,
+            fast-forward, verify, bulk archive និង onboarding៖
+          </p>
+          <pre>
+            <code>{`openspec config profile
+openspec update`}</code>
+          </pre>
+          <p>
+            Expanded workflow អាចបង្ហាញ <code>/opsx:new</code>,{' '}
+            <code>/opsx:continue</code>, <code>/opsx:ff</code>,{' '}
+            <code>/opsx:verify</code>, <code>/opsx:bulk-archive</code> និង{' '}
+            <code>/opsx:onboard</code> អាស្រ័យលើ profile ដែលបានជ្រើស។
+          </p>
+
+          <h2>Update OpenSpec</h2>
+          <pre>
+            <code>{`npm install -g @fission-ai/openspec@latest
+cd your-project
+openspec update`}</code>
+          </pre>
+          <p>
+            ការ update global package ផ្លាស់ប្តូរ CLI។ ការរត់{' '}
+            <code>openspec update</code> ក្នុង project នីមួយៗ បង្កើត AI guidance,
+            skills និង commands ដែលគាំទ្រឡើងវិញសម្រាប់ project នោះ។
+          </p>
+
+          <h2>ដោះស្រាយបញ្ហា</h2>
+          <ul>
+            <li>
+              <strong>មិនមាន AI commands៖</strong> រត់{' '}
+              <code>openspec update</code> នៅ project root ហើយ restart AI
+              assistant ដើម្បីឱ្យវាផ្ទុក skills ឬ commands ដែលបានបង្កើតឡើងវិញ។
+            </li>
+            <li>
+              <strong>Slash command មិនដំណើរការនៅ terminal៖</strong> វាយ{' '}
+              <code>/opsx:...</code> នៅក្នុង AI chat មិនមែន shell ទេ។
+            </li>
+            <li>
+              <strong>Codex មិនបង្ហាញ slash commands៖</strong> ពិនិត្យថា{' '}
+              <code>.codex/skills/</code> មាន <code>openspec-*</code> skills
+              ហើយ invoke skill ត្រឹមត្រូវតាមឈ្មោះ។
+            </li>
+            <li>
+              <strong>Plan ផ្លាស់ប្តូរពេល implementation៖</strong> កែ proposal,
+              design, specs ឬ tasks ហើយបន្ត។ OpenSpec artifacts ត្រូវបានរចនា
+              ឱ្យអាចកែប្រែពេលអ្នករៀនព័ត៌មានថ្មី។
+            </li>
+          </ul>
+
+          <h2>ទម្លាប់ការងារល្អ</h2>
+          <ul>
+            <li>រក្សា change មួយដែលមានគោលបំណងច្បាស់ក្នុង folder នីមួយៗ។</li>
+            <li>ពិនិត្យ requirements និង scenarios មុនពេល apply code។</li>
+            <li>Commit directory <code>openspec/</code> ទៅ version control។</li>
+            <li>Validate change មុន implementation និងមុន archive។</li>
+            <li>Archive តែបន្ទាប់ពី tests និង verification ចាំបាច់បានជោគជ័យ។</li>
+          </ul>
+
+          <div className="doc__refs">
+            <h2>ធនធាន</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/Fission-AI/OpenSpec"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  OpenSpec នៅលើ GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/getting-started.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Getting Started
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/how-commands-work.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  How Commands Work
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/supported-tools.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Supported Tools
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+    },
+  },
+  {
+    id: 'doc-8',
+    slug: 'emil-kowalski-design-skills',
+    title: {
+      en: 'Emil Kowalski Skills - UI & Animation Guide',
+      km: 'Emil Kowalski Skills - មគ្គុទេសក៍ UI និង Animation',
+    },
+    categoryId: 'react-design',
+    body: {
+      en: (
+        <>
+          <p className="doc__lede">
+            Emil Kowalski's skill collection gives AI coding agents practical
+            design-engineering judgment for polished interfaces, purposeful
+            motion, animation reviews, and Apple-inspired interactions. The
+            skills help an agent decide what should animate, how it should feel,
+            and when motion should be removed entirely.
+          </p>
+
+          <h2>Install the collection</h2>
+          <p>Run the official installer from your project directory:</p>
+          <pre>
+            <code>{`cd your-project
+npx skills@latest add emilkowalski/skills`}</code>
+          </pre>
+          <p>
+            Follow the installer prompts to select the target coding agent and
+            installation scope. Start a new agent session after installation if
+            the newly added skills are not detected immediately.
+          </p>
+
+          <div className="doc__note">
+            <strong>This installs agent instructions, not a UI library:</strong>{' '}
+            it does not add React components or a runtime dependency to your
+            application. The selected AI agent reads the installed{' '}
+            <code>SKILL.md</code> files while working on your code.
+          </div>
+
+          <h2>Skills included</h2>
+          <ul>
+            <li>
+              <strong><code>emil-design-eng</code>:</strong> the main skill for
+              UI polish, component decisions, interaction details, and animation
+              craft.
+            </li>
+            <li>
+              <strong><code>review-animations</code>:</strong> strictly reviews
+              existing animation and motion code, especially a focused change
+              or diff. It reports findings and a verdict rather than building
+              unrelated features.
+            </li>
+            <li>
+              <strong><code>improve-animations</code>:</strong> surveys the whole
+              codebase, prioritizes motion problems, and writes self-contained
+              plans. Its audit phase is read-only for source code.
+            </li>
+            <li>
+              <strong><code>find-animation-opportunities</code>:</strong> finds a
+              small number of places where motion would genuinely improve
+              feedback, continuity, or understanding. It deliberately rejects
+              unnecessary animation and does not implement suggestions.
+            </li>
+            <li>
+              <strong><code>animation-vocabulary</code>:</strong> translates a
+              vague visual description into the correct motion term, such as
+              stagger, rubber-banding, morph, or origin-aware animation.
+            </li>
+            <li>
+              <strong><code>apple-design</code>:</strong> applies Apple's design
+              principles to web interfaces, including direct manipulation,
+              springs, momentum, interruptibility, typography, depth, and
+              reduced motion.
+            </li>
+          </ul>
+
+          <h2>Use the skills in Codex</h2>
+          <p>
+            Invoke a skill explicitly with <code>$skill-name</code>, followed by
+            a concrete request and the part of the project to inspect. Examples:
+          </p>
+          <pre>
+            <code>{`$emil-design-eng Review the interaction design of this modal.
+
+$review-animations Review the animation changes in the current diff.
+
+$improve-animations quick
+
+$find-animation-opportunities Inspect the dashboard for useful motion.
+
+$animation-vocabulary What is the effect called when a card resists and snaps back?
+
+$apple-design Review this draggable sheet and improve its physical feel.`}</code>
+          </pre>
+          <p>
+            Natural-language requests can also activate a matching skill in
+            agents that support automatic skill discovery. Naming the skill
+            explicitly is useful when you need predictable behavior.
+          </p>
+
+          <h2>Audit and improve a full project</h2>
+          <p>
+            Use <code>improve-animations</code> when you want a roadmap rather
+            than an immediate rewrite:
+          </p>
+          <pre>
+            <code>{`$improve-animations
+$improve-animations quick
+$improve-animations deep
+$improve-animations performance
+$improve-animations accessibility`}</code>
+          </pre>
+          <ul>
+            <li>
+              The bare invocation audits all motion categories using the normal
+              effort level.
+            </li>
+            <li>
+              <code>quick</code> focuses on high-traffic, high-severity problems.
+            </li>
+            <li>
+              <code>deep</code> includes broader polish work and marketing pages.
+            </li>
+            <li>
+              A focus such as <code>performance</code>,{' '}
+              <code>accessibility</code>, or <code>easing</code> limits the audit
+              to that category.
+            </li>
+          </ul>
+          <p>
+            The skill presents verified findings first. After you choose which
+            findings matter, it writes detailed files under <code>plans/</code>{' '}
+            or <code>animation-plans/</code>. It does not edit application source
+            during this planning stage.
+          </p>
+
+          <h2>Create or execute a focused plan</h2>
+          <pre>
+            <code>{`$improve-animations plan add press feedback to all buttons
+$improve-animations execute plans/001-fix-dropdown-easing.md
+$improve-animations reconcile`}</code>
+          </pre>
+          <ul>
+            <li>
+              <code>plan &lt;request&gt;</code> skips the full audit and writes one
+              implementation plan.
+            </li>
+            <li>
+              <code>execute &lt;plan-file&gt;</code> implements an existing plan and
+              reviews the resulting animation changes.
+            </li>
+            <li>
+              <code>reconcile</code> checks existing plans against the current
+              source and refreshes their status.
+            </li>
+          </ul>
+
+          <h2>Review an existing change</h2>
+          <p>
+            Use <code>review-animations</code> for a specific implementation or
+            diff instead of a whole-project planning exercise:
+          </p>
+          <pre>
+            <code>{`$review-animations Review the dropdown and popover motion in this diff.
+
+Check easing, duration, transform origin, interruptibility,
+GPU-safe properties, reduced-motion support, and touch hover behavior.`}</code>
+          </pre>
+          <p>
+            The result should include a Before/After/Why findings table,
+            file-and-line evidence, and an explicit approval or blocking
+            verdict.
+          </p>
+
+          <h2>Recommended workflow</h2>
+          <ol>
+            <li>
+              Use <code>animation-vocabulary</code> if you cannot name the motion
+              you want.
+            </li>
+            <li>
+              Use <code>find-animation-opportunities</code> to identify a few
+              worthwhile additions without over-animating the product.
+            </li>
+            <li>
+              Use <code>improve-animations</code> to audit the current motion and
+              create precise implementation plans.
+            </li>
+            <li>Review and select the plans with the highest product value.</li>
+            <li>
+              Execute one plan at a time, then run{' '}
+              <code>review-animations</code> on the resulting diff.
+            </li>
+            <li>
+              Test the final motion with reduced-motion enabled and on a real
+              touch device when gestures are involved.
+            </li>
+          </ol>
+
+          <h2>Good prompts produce better results</h2>
+          <ul>
+            <li>
+              Name the surface: modal, drawer, onboarding flow, dashboard, or
+              marketing section.
+            </li>
+            <li>
+              Explain how often users trigger it and whether it is controlled by
+              keyboard, mouse, or touch.
+            </li>
+            <li>
+              State the product personality: crisp, calm, playful, physical, or
+              restrained.
+            </li>
+            <li>
+              Ask for exact file references, easing curves, durations, and
+              verification steps.
+            </li>
+            <li>
+              Do not request animation everywhere. Motion should support
+              feedback, spatial continuity, state, explanation, or a rare moment
+              of delight.
+            </li>
+          </ul>
+
+          <h2>Update or remove</h2>
+          <p>Run the installer again to obtain the latest repository version:</p>
+          <pre>
+            <code>npx skills@latest add emilkowalski/skills</code>
+          </pre>
+          <p>
+            Before replacing or deleting an installed skill, check the path and
+            scope selected during installation. Skill locations vary between
+            coding agents and between project-level and personal installations.
+          </p>
+
+          <div className="doc__refs">
+            <h2>Resources</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/emilkowalski/skills"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Skills for Design Engineers on GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Main Design Engineering Skill
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/emilkowalski/skills/tree/main/skills/improve-animations"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Improve Animations Skill
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/emilkowalski/skills/tree/main/skills/review-animations"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Review Animations Skill
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+      km: (
+        <>
+          <p className="doc__lede">
+            Skill collection របស់ Emil Kowalski ផ្តល់ឱ្យ AI coding agents នូវ
+            design-engineering judgment សម្រាប់ interface ដែលមានគុណភាពខ្ពស់,
+            motion ដែលមានគោលបំណង, animation review និង interaction បែប Apple។
+            Skills ទាំងនេះជួយ agent សម្រេចថាអ្វីគួរមាន animation, វាគួរមាន
+            អារម្មណ៍បែបណា និងពេលណាគួរដក motion ចេញទាំងស្រុង។
+          </p>
+
+          <h2>ដំឡើង skill collection</h2>
+          <p>រត់ official installer ពី project directory របស់អ្នក៖</p>
+          <pre>
+            <code>{`cd your-project
+npx skills@latest add emilkowalski/skills`}</code>
+          </pre>
+          <p>
+            អនុវត្តតាម installer prompts ដើម្បីជ្រើស coding agent និង installation
+            scope។ ចាប់ផ្តើម agent session ថ្មីបន្ទាប់ពីដំឡើង ប្រសិនបើ skills
+            ថ្មីមិនត្រូវបានរកឃើញភ្លាមៗ។
+          </p>
+
+          <div className="doc__note">
+            <strong>វាដំឡើង agent instructions មិនមែន UI library ទេ៖</strong>{' '}
+            វាមិនបន្ថែម React components ឬ runtime dependency ទៅ application
+            របស់អ្នកទេ។ AI agent ដែលបានជ្រើស អានឯកសារ <code>SKILL.md</code>{' '}
+            ដែលបានដំឡើងពេលវាធ្វើការលើកូដ។
+          </div>
+
+          <h2>Skills ដែលមាន</h2>
+          <ul>
+            <li>
+              <strong><code>emil-design-eng</code>៖</strong> main skill សម្រាប់ UI
+              polish, component decisions, interaction details និង animation
+              craft។
+            </li>
+            <li>
+              <strong><code>review-animations</code>៖</strong> review animation និង
+              motion code ដែលមានស្រាប់យ៉ាងតឹងរឹង ជាពិសេស change ឬ diff មួយ។ វា
+              report findings និង verdict ដោយមិនបង្កើត features ដែលមិនពាក់ព័ន្ធ។
+            </li>
+            <li>
+              <strong><code>improve-animations</code>៖</strong> survey codebase
+              ទាំងមូល, prioritize motion problems និងសរសេរ self-contained plans។
+              Audit phase របស់វា read-only ចំពោះ source code។
+            </li>
+            <li>
+              <strong><code>find-animation-opportunities</code>៖</strong> ស្វែងរក
+              កន្លែងមួយចំនួនតូចដែល motion ពិតជាអាចកែលម្អ feedback, continuity ឬ
+              understanding។ វាបដិសេធ animation ដែលមិនចាំបាច់ និងមិន implement
+              suggestions ទេ។
+            </li>
+            <li>
+              <strong><code>animation-vocabulary</code>៖</strong> បម្លែងការពណ៌នា
+              visual មិនច្បាស់ទៅជា motion term ត្រឹមត្រូវ ដូចជា stagger,
+              rubber-banding, morph ឬ origin-aware animation។
+            </li>
+            <li>
+              <strong><code>apple-design</code>៖</strong> ប្រើ design principles
+              របស់ Apple លើ web interfaces រួមមាន direct manipulation, springs,
+              momentum, interruptibility, typography, depth និង reduced motion។
+            </li>
+          </ul>
+
+          <h2>ប្រើ skills នៅក្នុង Codex</h2>
+          <p>
+            Invoke skill ដោយផ្ទាល់ជាមួយ <code>$skill-name</code> រួចបន្ថែម request
+            ច្បាស់លាស់ និងផ្នែក project ដែលត្រូវពិនិត្យ។ ឧទាហរណ៍៖
+          </p>
+          <pre>
+            <code>{`$emil-design-eng Review the interaction design of this modal.
+
+$review-animations Review the animation changes in the current diff.
+
+$improve-animations quick
+
+$find-animation-opportunities Inspect the dashboard for useful motion.
+
+$animation-vocabulary What is the effect called when a card resists and snaps back?
+
+$apple-design Review this draggable sheet and improve its physical feel.`}</code>
+          </pre>
+          <p>
+            Natural-language requests ក៏អាច activate skill ដែលសមស្របក្នុង agent
+            ដែលគាំទ្រ automatic skill discovery។ ការបញ្ជាក់ឈ្មោះ skill ដោយផ្ទាល់
+            មានប្រយោជន៍នៅពេលអ្នកចង់បាន behavior ដែលអាចទស្សន៍ទាយបាន។
+          </p>
+
+          <h2>Audit និងកែលម្អ project ទាំងមូល</h2>
+          <p>
+            ប្រើ <code>improve-animations</code> នៅពេលអ្នកចង់បាន roadmap ជំនួសឱ្យ
+            immediate rewrite៖
+          </p>
+          <pre>
+            <code>{`$improve-animations
+$improve-animations quick
+$improve-animations deep
+$improve-animations performance
+$improve-animations accessibility`}</code>
+          </pre>
+          <ul>
+            <li>Bare invocation audit motion categories ទាំងអស់ដោយ normal effort។</li>
+            <li>
+              <code>quick</code> ផ្តោតលើ high-traffic និង high-severity problems។
+            </li>
+            <li>
+              <code>deep</code> រួមបញ្ចូល polish work ទូលំទូលាយ និង marketing pages។
+            </li>
+            <li>
+              Focus ដូចជា <code>performance</code>, <code>accessibility</code> ឬ{' '}
+              <code>easing</code> កំណត់ audit ត្រឹម category នោះ។
+            </li>
+          </ul>
+          <p>
+            Skill បង្ហាញ verified findings ជាមុន។ បន្ទាប់ពីអ្នកជ្រើស findings
+            ដែលសំខាន់ វាសរសេរ detailed files នៅក្នុង <code>plans/</code> ឬ{' '}
+            <code>animation-plans/</code>។ វាមិនកែ application source ក្នុង
+            planning stage នេះទេ។
+          </p>
+
+          <h2>បង្កើត ឬ execute focused plan</h2>
+          <pre>
+            <code>{`$improve-animations plan add press feedback to all buttons
+$improve-animations execute plans/001-fix-dropdown-easing.md
+$improve-animations reconcile`}</code>
+          </pre>
+          <ul>
+            <li>
+              <code>plan &lt;request&gt;</code> រំលង full audit ហើយសរសេរ implementation
+              plan មួយ។
+            </li>
+            <li>
+              <code>execute &lt;plan-file&gt;</code> implement plan ដែលមានស្រាប់ ហើយ
+              review animation changes ដែលទទួលបាន។
+            </li>
+            <li>
+              <code>reconcile</code> ពិនិត្យ plans ដែលមានស្រាប់ជាមួយ current source
+              និង refresh status របស់វា។
+            </li>
+          </ul>
+
+          <h2>Review change ដែលមានស្រាប់</h2>
+          <p>
+            ប្រើ <code>review-animations</code> សម្រាប់ implementation ឬ diff
+            ជាក់លាក់ ជំនួសឱ្យ whole-project planning៖
+          </p>
+          <pre>
+            <code>{`$review-animations Review the dropdown and popover motion in this diff.
+
+Check easing, duration, transform origin, interruptibility,
+GPU-safe properties, reduced-motion support, and touch hover behavior.`}</code>
+          </pre>
+          <p>
+            លទ្ធផលគួរមាន Before/After/Why findings table, file-and-line evidence
+            និង approval ឬ blocking verdict ច្បាស់លាស់។
+          </p>
+
+          <h2>Workflow ដែលបានណែនាំ</h2>
+          <ol>
+            <li>
+              ប្រើ <code>animation-vocabulary</code> ប្រសិនបើអ្នកមិនស្គាល់ឈ្មោះ
+              motion ដែលអ្នកចង់បាន។
+            </li>
+            <li>
+              ប្រើ <code>find-animation-opportunities</code> ដើម្បីរក additions
+              មានប្រយោជន៍មួយចំនួនតូច ដោយមិន over-animate product។
+            </li>
+            <li>
+              ប្រើ <code>improve-animations</code> ដើម្បី audit motion បច្ចុប្បន្ន
+              និងបង្កើត implementation plans ច្បាស់លាស់។
+            </li>
+            <li>Review ហើយជ្រើស plans ដែលមាន product value ខ្ពស់បំផុត។</li>
+            <li>
+              Execute plan ម្តងមួយ បន្ទាប់មករត់{' '}
+              <code>review-animations</code> លើ diff ដែលទទួលបាន។
+            </li>
+            <li>
+              Test motion ចុងក្រោយដោយបើក reduced-motion និងលើ touch device ពិត
+              ប្រសិនបើមាន gestures។
+            </li>
+          </ol>
+
+          <h2>Prompt ល្អផ្តល់លទ្ធផលកាន់តែប្រសើរ</h2>
+          <ul>
+            <li>
+              បញ្ជាក់ surface៖ modal, drawer, onboarding flow, dashboard ឬ
+              marketing section។
+            </li>
+            <li>
+              ពន្យល់ថាអ្នកប្រើ trigger វាញឹកញាប់ប៉ុណ្ណា និងវាគ្រប់គ្រងដោយ keyboard,
+              mouse ឬ touch។
+            </li>
+            <li>
+              បញ្ជាក់ product personality៖ crisp, calm, playful, physical ឬ
+              restrained។
+            </li>
+            <li>
+              ស្នើសុំ exact file references, easing curves, durations និង
+              verification steps។
+            </li>
+            <li>
+              កុំស្នើ animation គ្រប់កន្លែង។ Motion គួរគាំទ្រ feedback, spatial
+              continuity, state, explanation ឬ rare moment of delight។
+            </li>
+          </ul>
+
+          <h2>Update ឬ remove</h2>
+          <p>រត់ installer ម្តងទៀតដើម្បីទទួល repository version ថ្មីបំផុត៖</p>
+          <pre>
+            <code>npx skills@latest add emilkowalski/skills</code>
+          </pre>
+          <p>
+            មុន replace ឬ delete installed skill សូមពិនិត្យ path និង scope ដែលបាន
+            ជ្រើសពេល installation។ Skill locations ខុសគ្នាតាម coding agents និង
+            project-level ឬ personal installation។
+          </p>
+
+          <div className="doc__refs">
+            <h2>ធនធាន</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/emilkowalski/skills"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Skills for Design Engineers នៅលើ GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Main Design Engineering Skill
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/emilkowalski/skills/tree/main/skills/improve-animations"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Improve Animations Skill
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/emilkowalski/skills/tree/main/skills/review-animations"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Review Animations Skill
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+    },
+  },
+  {
+    id: 'doc-9',
+    slug: 'reicon-icon-library-guide',
+    title: {
+      en: 'Reicon - SVG Icon Library Guide',
+      km: 'Reicon - មគ្គុទេសក៍ SVG Icon Library',
+    },
+    categoryId: 'react-design',
+    body: {
+      en: (
+        <>
+          <p className="doc__lede">
+            Reicon is a free, open-source SVG icon library with more than 2,700
+            icons built on a 24×24 grid. Every icon is available in Outline and
+            Filled weights, with dedicated packages for React, React Native,
+            Vue, Svelte, Flutter, vanilla JavaScript, and AI agents through an
+            MCP server.
+          </p>
+
+          <div className="doc__note">
+            <strong>Do not confuse the products:</strong> Reicon from{' '}
+            <code>reicon.dev</code> is an SVG icon library. It is unrelated to
+            the Windows desktop icon restoration utility named ReIcon.
+          </div>
+
+          <h2>Browse and choose an icon</h2>
+          <ol>
+            <li>
+              Open the <a href="https://reicon.dev/icons" target="_blank" rel="noopener noreferrer">Reicon icon browser</a>.
+            </li>
+            <li>Search by action, object, category, or related keyword.</li>
+            <li>Choose Outline for normal UI or Filled for an active state.</li>
+            <li>Copy the name or framework-specific snippet.</li>
+          </ol>
+          <p>
+            Website and CDN names use kebab-case, while framework components use
+            PascalCase:
+          </p>
+          <pre>
+            <code>{`arrow-up-right  →  ArrowUpRight
+shield-check   →  ShieldCheck
+shopping-cart  →  ShoppingCart`}</code>
+          </pre>
+
+          <h2>React installation</h2>
+          <pre>
+            <code>npm install reicon-react</code>
+          </pre>
+          <p>Import only the icons used by the component:</p>
+          <pre>
+            <code>{`import { Heart, Home, ShieldCheck } from 'reicon-react';
+
+export function Example() {
+  return (
+    <div>
+      <Home size={24} color="currentColor" />
+      <Heart size={28} weight="Filled" color="#e11d48" />
+      <ShieldCheck size={32} strokeWidth={1.75} />
+    </div>
+  );
+}`}</code>
+          </pre>
+          <p>
+            React icons accept <code>size</code>, <code>color</code>,{' '}
+            <code>secondaryColor</code>, <code>weight</code>,{' '}
+            <code>strokeWidth</code>, and <code>className</code>. Additional SVG
+            and ARIA attributes are forwarded to the rendered icon.
+          </p>
+
+          <h2>Direct imports</h2>
+          <p>
+            Named imports are tree-shakeable with modern bundlers. A direct
+            import is also available when you want the most explicit module
+            boundary:
+          </p>
+          <pre>
+            <code>{`import Home from 'reicon-react/icons/Home';
+import ShieldCheck from 'reicon-react/icons/ShieldCheck';`}</code>
+          </pre>
+
+          <h2>Outline and Filled states</h2>
+          <pre>
+            <code>{`function NavigationIcon({ active }: { active: boolean }) {
+  return (
+    <Home
+      size={24}
+      weight={active ? 'Filled' : 'Outline'}
+      color="currentColor"
+      aria-hidden="true"
+    />
+  );
+}`}</code>
+          </pre>
+          <p>
+            Outline is the default and uses a 1.5px stroke. Filled uses solid
+            paths and is useful for selected navigation items, favorites, and
+            emphasized states. Keep icon shape, size, and alignment consistent
+            when switching weights.
+          </p>
+
+          <h2>Accessible icon buttons</h2>
+          <p>
+            Decorative icons should be hidden from assistive technology. When a
+            button contains only an icon, give the button an accessible name:
+          </p>
+          <pre>
+            <code>{`<button type="button" aria-label="Add to favorites">
+  <Heart size={20} aria-hidden="true" focusable="false" />
+</button>`}</code>
+          </pre>
+          <ul>
+            <li>Put the action label on the button, link, or control.</li>
+            <li>Use <code>aria-hidden="true"</code> for decorative icons.</li>
+            <li>Do not communicate state using color or weight alone.</li>
+            <li>Keep touch targets larger than the visible SVG.</li>
+          </ul>
+
+          <h2>Vue 3</h2>
+          <pre>
+            <code>npm install reicon-vue</code>
+          </pre>
+          <pre>
+            <code>{`<script setup>
+import { Heart, Home } from 'reicon-vue';
+</script>
+
+<template>
+  <Home :size="24" weight="Outline" color="currentColor" />
+  <Heart :size="24" weight="Filled" color="#e11d48" />
+</template>`}</code>
+          </pre>
+
+          <h2>Svelte</h2>
+          <pre>
+            <code>npm install reicon-svelte</code>
+          </pre>
+          <pre>
+            <code>{`<script>
+  import { Heart, Home } from 'reicon-svelte';
+</script>
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Heart size={24} weight="Filled" color="#e11d48" />`}</code>
+          </pre>
+
+          <h2>React Native</h2>
+          <pre>
+            <code>npm install reicon-react-native react-native-svg</code>
+          </pre>
+          <pre>
+            <code>{`import { Heart, ShieldCheck } from 'reicon-react-native';
+
+<Heart size={24} weight="Filled" color="#e11d48" />
+<ShieldCheck size={28} color="#16a34a" />`}</code>
+          </pre>
+          <p>
+            React Native requires <code>react-native-svg</code>. The package also
+            supports direct imports such as{' '}
+            <code>reicon-react-native/icons/Heart</code>.
+          </p>
+
+          <h2>Flutter</h2>
+          <pre>
+            <code>flutter pub add reicon_flutter flutter_svg</code>
+          </pre>
+          <pre>
+            <code>{`import 'package:reicon_flutter/reicon_flutter.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+SvgPicture.string(
+  reiconSvg(Reicon.outline.heart, size: 24),
+)`}</code>
+          </pre>
+
+          <h2>Vanilla JavaScript</h2>
+          <pre>
+            <code>npm install reicon</code>
+          </pre>
+          <pre>
+            <code>{`import { Home } from 'reicon';
+
+const icon = Home({
+  size: 24,
+  color: 'currentColor',
+  weight: 'Outline',
+});
+
+document.querySelector('#app')?.appendChild(icon);
+
+// Server-side rendering or string output
+const svgMarkup = Home.toSvg({ size: 32, color: '#d97757' });`}</code>
+          </pre>
+
+          <h2>HTML and CDN web component</h2>
+          <p>No package manager or build step is required:</p>
+          <pre>
+            <code>{`<script src="https://unpkg.com/reicon/cdn/reicon.js"></script>
+
+<re-icon
+  icon="heart"
+  weight="filled"
+  size="24"
+  color="#e11d48"
+  decorative
+></re-icon>`}</code>
+          </pre>
+          <p>
+            The web component also supports attributes such as{' '}
+            <code>secondary-color</code>, <code>stroke-width</code>,{' '}
+            <code>rotate</code>, <code>flip</code>, <code>spin</code>,{' '}
+            <code>loading="lazy"</code>, <code>label</code>, and gradients. Use
+            lowercase <code>outline</code> or <code>filled</code> in HTML.
+          </p>
+
+          <h2>Connect Reicon to an AI agent</h2>
+          <p>
+            Reicon's MCP server lets a compatible AI agent search the bundled
+            icon index, inspect SVG markup, list categories, and generate
+            framework-specific snippets. Add this server to the agent's MCP
+            configuration:
+          </p>
+          <pre>
+            <code>{`{
+  "mcpServers": {
+    "reicon": {
+      "command": "npx",
+      "args": ["reicon-mcp"]
+    }
+  }
+}`}</code>
+          </pre>
+          <p>It can also be used directly from a terminal:</p>
+          <pre>
+            <code>{`npx reicon-mcp search "shopping cart"
+npx reicon-mcp view heart --weight Filled
+npx reicon-mcp apply heart --framework react --size 32 --color "#ef4444"
+npx reicon-mcp categories`}</code>
+          </pre>
+
+          <h2>Prompt an AI agent without MCP</h2>
+          <p>
+            Reicon publishes agent-friendly reference files. Give the assistant
+            the framework, icon purpose, desired weight, size, and accessibility
+            requirement:
+          </p>
+          <pre>
+            <code>{`Read https://reicon.dev/llms.txt and use Reicon.
+This project uses React. Find a suitable security icon,
+install the correct package, import only that icon,
+and add it to the button with an accessible label.`}</code>
+          </pre>
+
+          <h2>Common mistakes</h2>
+          <ul>
+            <li>
+              <strong>Wrong package:</strong> use <code>reicon-react</code> for
+              React, not the vanilla <code>reicon</code> package.
+            </li>
+            <li>
+              <strong>Wrong capitalization:</strong> framework components use{' '}
+              <code>ShieldCheck</code> and <code>weight="Filled"</code>; HTML uses{' '}
+              <code>shield-check</code> and <code>weight="filled"</code>.
+            </li>
+            <li>
+              <strong>Missing peer package:</strong> React Native needs{' '}
+              <code>react-native-svg</code>.
+            </li>
+            <li>
+              <strong>Inaccessible icon-only controls:</strong> add an accessible
+              name to the surrounding control.
+            </li>
+            <li>
+              <strong>Inconsistent visual language:</strong> use one icon family,
+              a small size scale, and consistent weight rules throughout a
+              product area.
+            </li>
+          </ul>
+
+          <div className="doc__refs">
+            <h2>Resources</h2>
+            <ul>
+              <li>
+                <a href="https://reicon.dev/" target="_blank" rel="noopener noreferrer">
+                  Reicon Website
+                </a>
+              </li>
+              <li>
+                <a href="https://reicon.dev/icons" target="_blank" rel="noopener noreferrer">
+                  Browse Reicon Icons
+                </a>
+              </li>
+              <li>
+                <a href="https://reicon.dev/docs" target="_blank" rel="noopener noreferrer">
+                  Reicon Documentation
+                </a>
+              </li>
+              <li>
+                <a href="https://reicon.dev/llms.txt" target="_blank" rel="noopener noreferrer">
+                  AI Quick Reference
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/dqev/reicon" target="_blank" rel="noopener noreferrer">
+                  Reicon on GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+      km: (
+        <>
+          <p className="doc__lede">
+            Reicon គឺជា SVG icon library ឥតគិតថ្លៃ និង open-source ដែលមាន icons
+            ច្រើនជាង 2,700 បង្កើតលើ grid 24×24។ Icon នីមួយៗមាន Outline និង Filled
+            weights ព្រមទាំង packages សម្រាប់ React, React Native, Vue, Svelte,
+            Flutter, vanilla JavaScript និង AI agents តាម MCP server។
+          </p>
+
+          <div className="doc__note">
+            <strong>កុំច្រឡំ products៖</strong> Reicon ពី{' '}
+            <code>reicon.dev</code> គឺជា SVG icon library។ វាមិនទាក់ទងនឹង Windows
+            desktop icon restoration utility ដែលមានឈ្មោះ ReIcon ទេ។
+          </div>
+
+          <h2>Browse និងជ្រើស icon</h2>
+          <ol>
+            <li>
+              បើក <a href="https://reicon.dev/icons" target="_blank" rel="noopener noreferrer">Reicon icon browser</a>។
+            </li>
+            <li>Search តាម action, object, category ឬ related keyword។</li>
+            <li>ជ្រើស Outline សម្រាប់ UI ធម្មតា ឬ Filled សម្រាប់ active state។</li>
+            <li>Copy ឈ្មោះ ឬ framework-specific snippet។</li>
+          </ol>
+          <p>
+            Website និង CDN names ប្រើ kebab-case ខណៈ framework components ប្រើ
+            PascalCase៖
+          </p>
+          <pre>
+            <code>{`arrow-up-right  →  ArrowUpRight
+shield-check   →  ShieldCheck
+shopping-cart  →  ShoppingCart`}</code>
+          </pre>
+
+          <h2>ដំឡើងសម្រាប់ React</h2>
+          <pre>
+            <code>npm install reicon-react</code>
+          </pre>
+          <p>Import តែ icons ដែល component ប្រើ៖</p>
+          <pre>
+            <code>{`import { Heart, Home, ShieldCheck } from 'reicon-react';
+
+export function Example() {
+  return (
+    <div>
+      <Home size={24} color="currentColor" />
+      <Heart size={28} weight="Filled" color="#e11d48" />
+      <ShieldCheck size={32} strokeWidth={1.75} />
+    </div>
+  );
+}`}</code>
+          </pre>
+          <p>
+            React icons ទទួល <code>size</code>, <code>color</code>,{' '}
+            <code>secondaryColor</code>, <code>weight</code>,{' '}
+            <code>strokeWidth</code> និង <code>className</code>។ SVG និង ARIA
+            attributes បន្ថែមត្រូវបាន forward ទៅ icon ដែល render។
+          </p>
+
+          <h2>Direct imports</h2>
+          <p>
+            Named imports មាន tree-shaking ជាមួយ modern bundlers។ Direct import
+            ក៏មានផងដែរ នៅពេលអ្នកចង់កំណត់ module boundary ឱ្យច្បាស់បំផុត៖
+          </p>
+          <pre>
+            <code>{`import Home from 'reicon-react/icons/Home';
+import ShieldCheck from 'reicon-react/icons/ShieldCheck';`}</code>
+          </pre>
+
+          <h2>Outline និង Filled states</h2>
+          <pre>
+            <code>{`function NavigationIcon({ active }: { active: boolean }) {
+  return (
+    <Home
+      size={24}
+      weight={active ? 'Filled' : 'Outline'}
+      color="currentColor"
+      aria-hidden="true"
+    />
+  );
+}`}</code>
+          </pre>
+          <p>
+            Outline គឺជា default និងប្រើ stroke 1.5px។ Filled ប្រើ solid paths
+            ហើយសមស្របសម្រាប់ selected navigation, favorites និង emphasized
+            states។ រក្សា icon shape, size និង alignment ឱ្យដូចគ្នាពេលប្តូរ weight។
+          </p>
+
+          <h2>Accessible icon buttons</h2>
+          <p>
+            Decorative icons គួរលាក់ពី assistive technology។ នៅពេល button មានតែ
+            icon សូមផ្តល់ accessible name ទៅ button៖
+          </p>
+          <pre>
+            <code>{`<button type="button" aria-label="Add to favorites">
+  <Heart size={20} aria-hidden="true" focusable="false" />
+</button>`}</code>
+          </pre>
+          <ul>
+            <li>ដាក់ action label លើ button, link ឬ control។</li>
+            <li>ប្រើ <code>aria-hidden="true"</code> សម្រាប់ decorative icons។</li>
+            <li>កុំបង្ហាញ state ដោយ color ឬ weight តែមួយមុខ។</li>
+            <li>រក្សា touch target ឱ្យធំជាង SVG ដែលមើលឃើញ។</li>
+          </ul>
+
+          <h2>Vue 3</h2>
+          <pre>
+            <code>npm install reicon-vue</code>
+          </pre>
+          <pre>
+            <code>{`<script setup>
+import { Heart, Home } from 'reicon-vue';
+</script>
+
+<template>
+  <Home :size="24" weight="Outline" color="currentColor" />
+  <Heart :size="24" weight="Filled" color="#e11d48" />
+</template>`}</code>
+          </pre>
+
+          <h2>Svelte</h2>
+          <pre>
+            <code>npm install reicon-svelte</code>
+          </pre>
+          <pre>
+            <code>{`<script>
+  import { Heart, Home } from 'reicon-svelte';
+</script>
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Heart size={24} weight="Filled" color="#e11d48" />`}</code>
+          </pre>
+
+          <h2>React Native</h2>
+          <pre>
+            <code>npm install reicon-react-native react-native-svg</code>
+          </pre>
+          <pre>
+            <code>{`import { Heart, ShieldCheck } from 'reicon-react-native';
+
+<Heart size={24} weight="Filled" color="#e11d48" />
+<ShieldCheck size={28} color="#16a34a" />`}</code>
+          </pre>
+          <p>
+            React Native ត្រូវការ <code>react-native-svg</code>។ Package ក៏គាំទ្រ
+            direct import ដូចជា <code>reicon-react-native/icons/Heart</code>។
+          </p>
+
+          <h2>Flutter</h2>
+          <pre>
+            <code>flutter pub add reicon_flutter flutter_svg</code>
+          </pre>
+          <pre>
+            <code>{`import 'package:reicon_flutter/reicon_flutter.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+SvgPicture.string(
+  reiconSvg(Reicon.outline.heart, size: 24),
+)`}</code>
+          </pre>
+
+          <h2>Vanilla JavaScript</h2>
+          <pre>
+            <code>npm install reicon</code>
+          </pre>
+          <pre>
+            <code>{`import { Home } from 'reicon';
+
+const icon = Home({
+  size: 24,
+  color: 'currentColor',
+  weight: 'Outline',
+});
+
+document.querySelector('#app')?.appendChild(icon);
+
+// Server-side rendering ឬ string output
+const svgMarkup = Home.toSvg({ size: 32, color: '#d97757' });`}</code>
+          </pre>
+
+          <h2>HTML និង CDN web component</h2>
+          <p>មិនត្រូវការ package manager ឬ build step ទេ៖</p>
+          <pre>
+            <code>{`<script src="https://unpkg.com/reicon/cdn/reicon.js"></script>
+
+<re-icon
+  icon="heart"
+  weight="filled"
+  size="24"
+  color="#e11d48"
+  decorative
+></re-icon>`}</code>
+          </pre>
+          <p>
+            Web component ក៏គាំទ្រ attributes ដូចជា{' '}
+            <code>secondary-color</code>, <code>stroke-width</code>,{' '}
+            <code>rotate</code>, <code>flip</code>, <code>spin</code>,{' '}
+            <code>loading="lazy"</code>, <code>label</code> និង gradients។ ប្រើ
+            lowercase <code>outline</code> ឬ <code>filled</code> ក្នុង HTML។
+          </p>
+
+          <h2>ភ្ជាប់ Reicon ទៅ AI agent</h2>
+          <p>
+            MCP server របស់ Reicon អនុញ្ញាតឱ្យ AI agent ដែលគាំទ្រ search bundled
+            icon index, inspect SVG markup, list categories និងបង្កើត
+            framework-specific snippets។ បន្ថែម server នេះទៅ MCP configuration
+            របស់ agent៖
+          </p>
+          <pre>
+            <code>{`{
+  "mcpServers": {
+    "reicon": {
+      "command": "npx",
+      "args": ["reicon-mcp"]
+    }
+  }
+}`}</code>
+          </pre>
+          <p>វាក៏អាចប្រើដោយផ្ទាល់ពី terminal៖</p>
+          <pre>
+            <code>{`npx reicon-mcp search "shopping cart"
+npx reicon-mcp view heart --weight Filled
+npx reicon-mcp apply heart --framework react --size 32 --color "#ef4444"
+npx reicon-mcp categories`}</code>
+          </pre>
+
+          <h2>Prompt AI agent ដោយមិនប្រើ MCP</h2>
+          <p>
+            Reicon ផ្តល់ agent-friendly reference files។ ប្រាប់ assistant អំពី
+            framework, icon purpose, weight, size និង accessibility requirement៖
+          </p>
+          <pre>
+            <code>{`Read https://reicon.dev/llms.txt and use Reicon.
+This project uses React. Find a suitable security icon,
+install the correct package, import only that icon,
+and add it to the button with an accessible label.`}</code>
+          </pre>
+
+          <h2>កំហុសទូទៅ</h2>
+          <ul>
+            <li>
+              <strong>Package ខុស៖</strong> ប្រើ <code>reicon-react</code> សម្រាប់
+              React មិនមែន vanilla <code>reicon</code> package ទេ។
+            </li>
+            <li>
+              <strong>Capitalization ខុស៖</strong> framework components ប្រើ{' '}
+              <code>ShieldCheck</code> និង <code>weight="Filled"</code>; HTML ប្រើ{' '}
+              <code>shield-check</code> និង <code>weight="filled"</code>។
+            </li>
+            <li>
+              <strong>ខ្វះ peer package៖</strong> React Native ត្រូវការ{' '}
+              <code>react-native-svg</code>។
+            </li>
+            <li>
+              <strong>Icon-only controls មិន accessible៖</strong> បន្ថែម accessible
+              name ទៅ control ខាងក្រៅ។
+            </li>
+            <li>
+              <strong>Visual language មិន consistent៖</strong> ប្រើ icon family
+              មួយ, size scale តូច និង weight rules ដូចគ្នាក្នុង product area។
+            </li>
+          </ul>
+
+          <div className="doc__refs">
+            <h2>ធនធាន</h2>
+            <ul>
+              <li>
+                <a href="https://reicon.dev/" target="_blank" rel="noopener noreferrer">
+                  Reicon Website
+                </a>
+              </li>
+              <li>
+                <a href="https://reicon.dev/icons" target="_blank" rel="noopener noreferrer">
+                  Browse Reicon Icons
+                </a>
+              </li>
+              <li>
+                <a href="https://reicon.dev/docs" target="_blank" rel="noopener noreferrer">
+                  Reicon Documentation
+                </a>
+              </li>
+              <li>
+                <a href="https://reicon.dev/llms.txt" target="_blank" rel="noopener noreferrer">
+                  AI Quick Reference
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/dqev/reicon" target="_blank" rel="noopener noreferrer">
+                  Reicon នៅលើ GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+    },
+  },
+  {
+    id: 'doc-10',
+    slug: 'riverpod-providers-guide',
+    title: {
+      en: 'Riverpod 3 - Providers Guide',
+      km: 'Riverpod 3 - មគ្គុទេសក៍ Providers',
+    },
+    categoryId: 'flutter-development',
+    body: {
+      en: (
+        <>
+          <p className="doc__lede">
+            Providers are Riverpod's central feature. A provider behaves like a
+            memoized function: it creates a value when first used, caches that
+            value for consumers with the same parameters, tracks dependencies,
+            and can automatically rebuild or dispose its state when needed.
+          </p>
+
+          <h2>Install Riverpod</h2>
+          <p>For a Flutter application without code generation:</p>
+          <pre>
+            <code>flutter pub add flutter_riverpod</code>
+          </pre>
+          <p>
+            Wrap the application in <code>ProviderScope</code>. This creates the
+            container that stores provider state:
+          </p>
+          <pre>
+            <code>{`import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+void main() {
+  runApp(
+    const ProviderScope(
+      child: MyApp(),
+    ),
+  );
+}`}</code>
+          </pre>
+
+          <h2>Think about the returned value</h2>
+          <p>
+            Riverpod has six main provider variants. Choose based on what the
+            provider returns and whether the UI needs public methods that modify
+            its state:
+          </p>
+          <ul>
+            <li>
+              <strong><code>Provider</code>:</strong> synchronous, externally
+              unmodifiable value.
+            </li>
+            <li>
+              <strong><code>FutureProvider</code>:</strong> asynchronous,
+              externally unmodifiable value.
+            </li>
+            <li>
+              <strong><code>StreamProvider</code>:</strong> stream of externally
+              unmodifiable values.
+            </li>
+            <li>
+              <strong><code>NotifierProvider</code>:</strong> synchronous state
+              with public mutation methods.
+            </li>
+            <li>
+              <strong><code>AsyncNotifierProvider</code>:</strong> asynchronous
+              state with public mutation methods.
+            </li>
+            <li>
+              <strong><code>StreamNotifierProvider</code>:</strong> stream state
+              with public mutation methods.
+            </li>
+          </ul>
+          <div className="doc__note">
+            <strong>Practical rule:</strong> start with the value you need to
+            return—plain value, Future, or Stream. Use a Notifier variant only
+            when consumers need methods that change the provider's state.
+          </div>
+
+          <h2>Create a simple provider</h2>
+          <p>Providers are immutable, top-level declarations:</p>
+          <pre>
+            <code>{`final appNameProvider = Provider<String>((ref) {
+  return 'Riverpod Store';
+});`}</code>
+          </pre>
+          <p>
+            Declaring a provider globally is safe. The declaration is a
+            description of state, similar to declaring a function; the actual
+            state belongs to a <code>ProviderContainer</code> created by{' '}
+            <code>ProviderScope</code>.
+          </p>
+
+          <h2>Watch a provider in the UI</h2>
+          <p>
+            Use <code>ConsumerWidget</code> to obtain a{' '}
+            <code>WidgetRef</code>. <code>ref.watch</code> subscribes to the
+            provider and rebuilds the widget when its value changes:
+          </p>
+          <pre>
+            <code>{`class HomePage extends ConsumerWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final appName = ref.watch(appNameProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(appName)),
+      body: const Center(child: Text('Welcome')),
+    );
+  }
+}`}</code>
+          </pre>
+          <p>
+            If only a small subtree needs provider access, keep the surrounding
+            widget unchanged and wrap that subtree in <code>Consumer</code>.
+            Use <code>ConsumerStatefulWidget</code> when local Flutter lifecycle
+            state is also required.
+          </p>
+
+          <h2>Create modifiable state with Notifier</h2>
+          <pre>
+            <code>{`final counterProvider = NotifierProvider<Counter, int>(Counter.new);
+
+class Counter extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void increment() => state++;
+  void decrement() => state--;
+  void reset() => state = 0;
+}`}</code>
+          </pre>
+          <p>Watch the value and call mutation methods through the notifier:</p>
+          <pre>
+            <code>{`class CounterPage extends ConsumerWidget {
+  const CounterPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(counterProvider);
+
+    return Scaffold(
+      body: Center(child: Text('Count: $count')),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          ref.read(counterProvider.notifier).increment();
+        },
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}`}</code>
+          </pre>
+          <div className="doc__note">
+            Put initialization in <code>build()</code>, not in a Notifier
+            constructor. The notifier's <code>ref</code> and related properties
+            are not ready inside its constructor.
+          </div>
+
+          <h2>Load asynchronous data</h2>
+          <p>
+            A <code>FutureProvider</code> exposes an <code>AsyncValue</code>, which
+            represents loading, data, and error states:
+          </p>
+          <pre>
+            <code>{`final userNameProvider = FutureProvider<String>((ref) async {
+  await Future<void>.delayed(const Duration(milliseconds: 500));
+  return 'Ada Lovelace';
+});
+
+class ProfileName extends ConsumerWidget {
+  const ProfileName({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final userName = ref.watch(userNameProvider);
+
+    return userName.when(
+      loading: () => const CircularProgressIndicator(),
+      error: (error, stackTrace) => Text(error.toString()),
+      data: (name) => Text(name),
+    );
+  }
+}`}</code>
+          </pre>
+          <p>
+            Riverpod caches the Future, shares it between consumers, converts
+            thrown errors into <code>AsyncError</code>, and removes the need for
+            a separate <code>FutureBuilder</code>.
+          </p>
+
+          <h2>Compose providers with ref.watch</h2>
+          <p>
+            Providers can watch other providers. Riverpod records the dependency
+            and recomputes only the affected values:
+          </p>
+          <pre>
+            <code>{`final doubledCounterProvider = Provider<int>((ref) {
+  final count = ref.watch(counterProvider);
+  return count * 2;
+});`}</code>
+          </pre>
+
+          <h2>watch, read, listen, invalidate, and refresh</h2>
+          <ul>
+            <li>
+              <strong><code>ref.watch(provider)</code>:</strong> declaratively
+              subscribes and rebuilds when the value changes. This is the
+              default choice inside build methods and providers.
+            </li>
+            <li>
+              <strong><code>ref.read(provider)</code>:</strong> obtains the current
+              value once. Use it inside callbacks such as button presses and for
+              calling Notifier methods.
+            </li>
+            <li>
+              <strong><code>ref.listen(provider, callback)</code>:</strong> performs
+              a side effect when state changes, such as navigation, logging, or
+              showing a SnackBar.
+            </li>
+            <li>
+              <strong><code>ref.invalidate(provider)</code>:</strong> discards the
+              current state so it is recreated when next read.
+            </li>
+            <li>
+              <strong><code>ref.refresh(provider)</code>:</strong> invalidates and
+              immediately reads the new state.
+            </li>
+          </ul>
+          <pre>
+            <code>{`ref.listen<int>(counterProvider, (previous, next) {
+  if (next == 10) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('You reached ten')),
+    );
+  }
+});
+
+// In user interaction callbacks:
+ref.invalidate(userNameProvider);
+final newValue = ref.refresh(userNameProvider);`}</code>
+          </pre>
+          <p>
+            Do not replace <code>watch</code> with <code>read</code> merely to
+            avoid rebuilds. If a widget needs only part of a value, use{' '}
+            <code>select</code>:
+          </p>
+          <pre>
+            <code>{`final isEven = ref.watch(
+  counterProvider.select((count) => count.isEven),
+);`}</code>
+          </pre>
+
+          <h2>Pass parameters with family</h2>
+          <p>
+            A family creates one cached provider state per parameter
+            combination. Automatic disposal is recommended so unused parameter
+            combinations do not remain cached:
+          </p>
+          <pre>
+            <code>{`final greetingProvider =
+    Provider.autoDispose.family<String, String>((ref, name) {
+  return 'Hello, $name';
+});
+
+final greeting = ref.watch(greetingProvider('Sokha'));`}</code>
+          </pre>
+          <p>
+            Family parameters act as cache keys and therefore need stable{' '}
+            <code>==</code> and <code>hashCode</code> implementations. Primitive
+            values, immutable records, and immutable value classes work well.
+          </p>
+
+          <h2>Automatic disposal and cleanup</h2>
+          <p>
+            Automatic disposal releases a provider's resources after it has no
+            listeners. Register cleanup with <code>ref.onDispose</code>:
+          </p>
+          <pre>
+            <code>{`final clockProvider = StreamProvider.autoDispose<DateTime>((ref) {
+  final controller = StreamController<DateTime>();
+  final timer = Timer.periodic(
+    const Duration(seconds: 1),
+    (_) => controller.add(DateTime.now()),
+  );
+
+  ref.onDispose(() {
+    timer.cancel();
+    controller.close();
+  });
+
+  return controller.stream;
+});`}</code>
+          </pre>
+          <p>
+            Clean up timers, stream controllers, sockets, and request
+            cancellation tokens. Recomputed provider state is always disposed,
+            independently of the automatic-disposal setting.
+          </p>
+
+          <h2>Optional code generation</h2>
+          <p>
+            Code generation is optional. It reduces provider-type and family
+            boilerplate, but adds a build step:
+          </p>
+          <pre>
+            <code>{`flutter pub add flutter_riverpod
+flutter pub add riverpod_annotation
+flutter pub add dev:riverpod_generator
+flutter pub add dev:build_runner
+
+dart run build_runner watch -d`}</code>
+          </pre>
+          <pre>
+            <code>{`import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'providers.g.dart';
+
+@riverpod
+String appName(Ref ref) => 'Riverpod Store';
+
+@riverpod
+Future<String> greeting(Ref ref, String name) async {
+  return 'Hello, $name';
+}
+
+@riverpod
+class GeneratedCounter extends _$GeneratedCounter {
+  @override
+  int build() => 0;
+
+  void increment() => state++;
+}`}</code>
+          </pre>
+          <p>
+            The generated names are <code>appNameProvider</code>,{' '}
+            <code>greetingProvider</code>, and{' '}
+            <code>generatedCounterProvider</code>. Generated providers use
+            automatic disposal by default. Add{' '}
+            <code>@Riverpod(keepAlive: true)</code> when a generated provider
+            must remain alive without listeners.
+          </p>
+
+          <h2>Testing and overrides</h2>
+          <p>
+            Provider declarations are immutable, but each container can override
+            them. This makes tests and environment-specific implementations
+            straightforward:
+          </p>
+          <pre>
+            <code>{`await tester.pumpWidget(
+  ProviderScope(
+    overrides: [
+      userNameProvider.overrideWith((ref) async => 'Test User'),
+    ],
+    child: const MyApp(),
+  ),
+);`}</code>
+          </pre>
+
+          <h2>Common mistakes</h2>
+          <ul>
+            <li>Forgetting <code>ProviderScope</code> above the application.</li>
+            <li>Declaring providers inside widgets, classes, or functions.</li>
+            <li>
+              Calling a Notifier method through the value instead of{' '}
+              <code>provider.notifier</code>.
+            </li>
+            <li>Putting Notifier initialization in its constructor.</li>
+            <li>Using <code>ref.read</code> to suppress required UI updates.</li>
+            <li>
+              Keeping parameterized provider states alive indefinitely without a
+              clear reason.
+            </li>
+            <li>Using mutable family parameters with unstable equality.</li>
+            <li>
+              Ignoring loading and error branches from an{' '}
+              <code>AsyncValue</code>.
+            </li>
+          </ul>
+
+          <div className="doc__refs">
+            <h2>Resources</h2>
+            <ul>
+              <li>
+                <a href="https://riverpod.dev/docs/concepts2/providers" target="_blank" rel="noopener noreferrer">
+                  Official Providers Concept
+                </a>
+              </li>
+              <li>
+                <a href="https://riverpod.dev/docs/introduction/getting_started" target="_blank" rel="noopener noreferrer">
+                  Riverpod Getting Started
+                </a>
+              </li>
+              <li>
+                <a href="https://riverpod.dev/docs/concepts2/consumers" target="_blank" rel="noopener noreferrer">
+                  Consumers
+                </a>
+              </li>
+              <li>
+                <a href="https://riverpod.dev/docs/concepts2/refs" target="_blank" rel="noopener noreferrer">
+                  Refs
+                </a>
+              </li>
+              <li>
+                <a href="https://riverpod.dev/docs/concepts2/auto_dispose" target="_blank" rel="noopener noreferrer">
+                  Automatic Disposal
+                </a>
+              </li>
+              <li>
+                <a href="https://riverpod.dev/docs/concepts2/family" target="_blank" rel="noopener noreferrer">
+                  Families
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+      km: (
+        <>
+          <p className="doc__lede">
+            Providers គឺជា feature ស្នូលរបស់ Riverpod។ Provider មាន behavior
+            ដូច memoized function៖ វាបង្កើត value ពេលប្រើលើកដំបូង, cache value
+            នោះសម្រាប់ consumers ដែលមាន parameters ដូចគ្នា, track dependencies
+            និងអាច rebuild ឬ dispose state ដោយស្វ័យប្រវត្តិពេលចាំបាច់។
+          </p>
+
+          <h2>ដំឡើង Riverpod</h2>
+          <p>សម្រាប់ Flutter application ដោយមិនប្រើ code generation៖</p>
+          <pre>
+            <code>flutter pub add flutter_riverpod</code>
+          </pre>
+          <p>
+            Wrap application ជាមួយ <code>ProviderScope</code>។ វាបង្កើត container
+            ដែលរក្សាទុក provider state៖
+          </p>
+          <pre>
+            <code>{`import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+void main() {
+  runApp(
+    const ProviderScope(
+      child: MyApp(),
+    ),
+  );
+}`}</code>
+          </pre>
+
+          <h2>គិតអំពី value ដែលត្រូវ return</h2>
+          <p>
+            Riverpod មាន provider variants សំខាន់ 6។ ជ្រើសតាមអ្វីដែល provider
+            return និងថាតើ UI ត្រូវការ public methods ដើម្បីកែ state ឬអត់៖
+          </p>
+          <ul>
+            <li>
+              <strong><code>Provider</code>៖</strong> synchronous value ដែល
+              externally unmodifiable។
+            </li>
+            <li>
+              <strong><code>FutureProvider</code>៖</strong> asynchronous value
+              ដែល externally unmodifiable។
+            </li>
+            <li>
+              <strong><code>StreamProvider</code>៖</strong> stream នៃ values ដែល
+              externally unmodifiable។
+            </li>
+            <li>
+              <strong><code>NotifierProvider</code>៖</strong> synchronous state
+              ជាមួយ public mutation methods។
+            </li>
+            <li>
+              <strong><code>AsyncNotifierProvider</code>៖</strong> asynchronous
+              state ជាមួយ public mutation methods។
+            </li>
+            <li>
+              <strong><code>StreamNotifierProvider</code>៖</strong> stream state
+              ជាមួយ public mutation methods។
+            </li>
+          </ul>
+          <div className="doc__note">
+            <strong>ច្បាប់អនុវត្ត៖</strong> ចាប់ផ្តើមពី value ដែលអ្នកត្រូវ return—
+            plain value, Future ឬ Stream។ ប្រើ Notifier variant តែនៅពេល consumers
+            ត្រូវការ methods ដើម្បីកែ provider state។
+          </div>
+
+          <h2>បង្កើត provider សាមញ្ញ</h2>
+          <p>Providers គឺជា immutable, top-level declarations៖</p>
+          <pre>
+            <code>{`final appNameProvider = Provider<String>((ref) {
+  return 'Riverpod Store';
+});`}</code>
+          </pre>
+          <p>
+            ការប្រកាស provider ជា global គឺមានសុវត្ថិភាព។ Declaration គឺជា
+            description របស់ state ដូចការប្រកាស function; actual state ស្ថិតនៅ
+            ក្នុង <code>ProviderContainer</code> ដែលបង្កើតដោយ{' '}
+            <code>ProviderScope</code>។
+          </p>
+
+          <h2>Watch provider ក្នុង UI</h2>
+          <p>
+            ប្រើ <code>ConsumerWidget</code> ដើម្បីទទួល <code>WidgetRef</code>។{' '}
+            <code>ref.watch</code> subscribe provider ហើយ rebuild widget នៅពេល
+            value ផ្លាស់ប្តូរ៖
+          </p>
+          <pre>
+            <code>{`class HomePage extends ConsumerWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final appName = ref.watch(appNameProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(appName)),
+      body: const Center(child: Text('Welcome')),
+    );
+  }
+}`}</code>
+          </pre>
+          <p>
+            ប្រសិនបើ subtree តូចមួយប៉ុណ្ណោះត្រូវការ provider access សូមរក្សា
+            widget ខាងក្រៅដដែល ហើយ wrap subtree នោះក្នុង <code>Consumer</code>។
+            ប្រើ <code>ConsumerStatefulWidget</code> ពេលត្រូវការ local Flutter
+            lifecycle state ផងដែរ។
+          </p>
+
+          <h2>បង្កើត modifiable state ជាមួយ Notifier</h2>
+          <pre>
+            <code>{`final counterProvider = NotifierProvider<Counter, int>(Counter.new);
+
+class Counter extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void increment() => state++;
+  void decrement() => state--;
+  void reset() => state = 0;
+}`}</code>
+          </pre>
+          <p>Watch value ហើយហៅ mutation methods តាម notifier៖</p>
+          <pre>
+            <code>{`class CounterPage extends ConsumerWidget {
+  const CounterPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(counterProvider);
+
+    return Scaffold(
+      body: Center(child: Text('Count: $count')),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          ref.read(counterProvider.notifier).increment();
+        },
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}`}</code>
+          </pre>
+          <div className="doc__note">
+            ដាក់ initialization ក្នុង <code>build()</code> មិនមែនក្នុង Notifier
+            constructor ទេ។ <code>ref</code> និង properties ពាក់ព័ន្ធរបស់ notifier
+            មិនទាន់ ready ក្នុង constructor។
+          </div>
+
+          <h2>Load asynchronous data</h2>
+          <p>
+            <code>FutureProvider</code> expose <code>AsyncValue</code> ដែលតំណាងឱ្យ
+            loading, data និង error states៖
+          </p>
+          <pre>
+            <code>{`final userNameProvider = FutureProvider<String>((ref) async {
+  await Future<void>.delayed(const Duration(milliseconds: 500));
+  return 'Ada Lovelace';
+});
+
+class ProfileName extends ConsumerWidget {
+  const ProfileName({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final userName = ref.watch(userNameProvider);
+
+    return userName.when(
+      loading: () => const CircularProgressIndicator(),
+      error: (error, stackTrace) => Text(error.toString()),
+      data: (name) => Text(name),
+    );
+  }
+}`}</code>
+          </pre>
+          <p>
+            Riverpod cache Future, share វារវាង consumers, បម្លែង thrown errors
+            ទៅជា <code>AsyncError</code> និងលុបតម្រូវការប្រើ{' '}
+            <code>FutureBuilder</code> ដាច់ដោយឡែក។
+          </p>
+
+          <h2>Compose providers ជាមួយ ref.watch</h2>
+          <p>
+            Providers អាច watch providers ផ្សេងទៀត។ Riverpod កត់ត្រា dependency
+            ហើយ recompute តែ values ដែលរងផលប៉ះពាល់៖
+          </p>
+          <pre>
+            <code>{`final doubledCounterProvider = Provider<int>((ref) {
+  final count = ref.watch(counterProvider);
+  return count * 2;
+});`}</code>
+          </pre>
+
+          <h2>watch, read, listen, invalidate និង refresh</h2>
+          <ul>
+            <li>
+              <strong><code>ref.watch(provider)</code>៖</strong> declaratively
+              subscribe ហើយ rebuild ពេល value ផ្លាស់ប្តូរ។ នេះជាជម្រើស default
+              ក្នុង build methods និង providers។
+            </li>
+            <li>
+              <strong><code>ref.read(provider)</code>៖</strong> ទទួល current value
+              ម្តង។ ប្រើវាក្នុង callbacks ដូចជា button presses និងសម្រាប់ហៅ
+              Notifier methods។
+            </li>
+            <li>
+              <strong><code>ref.listen(provider, callback)</code>៖</strong> ធ្វើ side
+              effect ពេល state ផ្លាស់ប្តូរ ដូចជា navigation, logging ឬបង្ហាញ
+              SnackBar។
+            </li>
+            <li>
+              <strong><code>ref.invalidate(provider)</code>៖</strong> discard
+              current state ដើម្បីឱ្យវាបង្កើតឡើងវិញពេលអានលើកក្រោយ។
+            </li>
+            <li>
+              <strong><code>ref.refresh(provider)</code>៖</strong> invalidate ហើយ
+              read new state ភ្លាមៗ។
+            </li>
+          </ul>
+          <pre>
+            <code>{`ref.listen<int>(counterProvider, (previous, next) {
+  if (next == 10) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('You reached ten')),
+    );
+  }
+});
+
+// ក្នុង user interaction callbacks:
+ref.invalidate(userNameProvider);
+final newValue = ref.refresh(userNameProvider);`}</code>
+          </pre>
+          <p>
+            កុំជំនួស <code>watch</code> ដោយ <code>read</code> គ្រាន់តែដើម្បីជៀសវាង
+            rebuilds។ ប្រសិនបើ widget ត្រូវការតែផ្នែកមួយនៃ value សូមប្រើ{' '}
+            <code>select</code>៖
+          </p>
+          <pre>
+            <code>{`final isEven = ref.watch(
+  counterProvider.select((count) => count.isEven),
+);`}</code>
+          </pre>
+
+          <h2>បញ្ជូន parameters ជាមួយ family</h2>
+          <p>
+            Family បង្កើត cached provider state មួយសម្រាប់ parameter combination
+            នីមួយៗ។ Automatic disposal ត្រូវបានណែនាំ ដើម្បីកុំឱ្យ unused parameter
+            combinations នៅតែ cached៖
+          </p>
+          <pre>
+            <code>{`final greetingProvider =
+    Provider.autoDispose.family<String, String>((ref, name) {
+  return 'Hello, $name';
+});
+
+final greeting = ref.watch(greetingProvider('Sokha'));`}</code>
+          </pre>
+          <p>
+            Family parameters ធ្វើជា cache keys ដូច្នេះវាត្រូវការ{' '}
+            <code>==</code> និង <code>hashCode</code> ដែល stable។ Primitive values,
+            immutable records និង immutable value classes គឺសមស្រប។
+          </p>
+
+          <h2>Automatic disposal និង cleanup</h2>
+          <p>
+            Automatic disposal release resources របស់ provider បន្ទាប់ពីវាគ្មាន
+            listeners។ Register cleanup ជាមួយ <code>ref.onDispose</code>៖
+          </p>
+          <pre>
+            <code>{`final clockProvider = StreamProvider.autoDispose<DateTime>((ref) {
+  final controller = StreamController<DateTime>();
+  final timer = Timer.periodic(
+    const Duration(seconds: 1),
+    (_) => controller.add(DateTime.now()),
+  );
+
+  ref.onDispose(() {
+    timer.cancel();
+    controller.close();
+  });
+
+  return controller.stream;
+});`}</code>
+          </pre>
+          <p>
+            Clean up timers, stream controllers, sockets និង request cancellation
+            tokens។ Recomputed provider state តែងតែត្រូវបាន dispose ដោយមិនអាស្រ័យ
+            លើ automatic-disposal setting។
+          </p>
+
+          <h2>Optional code generation</h2>
+          <p>
+            Code generation គឺ optional។ វាកាត់បន្ថយ provider-type និង family
+            boilerplate ប៉ុន្តែបន្ថែម build step៖
+          </p>
+          <pre>
+            <code>{`flutter pub add flutter_riverpod
+flutter pub add riverpod_annotation
+flutter pub add dev:riverpod_generator
+flutter pub add dev:build_runner
+
+dart run build_runner watch -d`}</code>
+          </pre>
+          <pre>
+            <code>{`import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'providers.g.dart';
+
+@riverpod
+String appName(Ref ref) => 'Riverpod Store';
+
+@riverpod
+Future<String> greeting(Ref ref, String name) async {
+  return 'Hello, $name';
+}
+
+@riverpod
+class GeneratedCounter extends _$GeneratedCounter {
+  @override
+  int build() => 0;
+
+  void increment() => state++;
+}`}</code>
+          </pre>
+          <p>
+            Generated names គឺ <code>appNameProvider</code>,{' '}
+            <code>greetingProvider</code> និង{' '}
+            <code>generatedCounterProvider</code>។ Generated providers ប្រើ
+            automatic disposal ជា default។ បន្ថែម{' '}
+            <code>@Riverpod(keepAlive: true)</code> នៅពេល generated provider ត្រូវ
+            remain alive ដោយគ្មាន listeners។
+          </p>
+
+          <h2>Testing និង overrides</h2>
+          <p>
+            Provider declarations គឺ immutable ប៉ុន្តែ container នីមួយៗអាច
+            override វា។ វាធ្វើឱ្យ tests និង environment-specific implementations
+            ងាយស្រួល៖
+          </p>
+          <pre>
+            <code>{`await tester.pumpWidget(
+  ProviderScope(
+    overrides: [
+      userNameProvider.overrideWith((ref) async => 'Test User'),
+    ],
+    child: const MyApp(),
+  ),
+);`}</code>
+          </pre>
+
+          <h2>កំហុសទូទៅ</h2>
+          <ul>
+            <li>ភ្លេចដាក់ <code>ProviderScope</code> ខាងលើ application។</li>
+            <li>ប្រកាស providers ក្នុង widgets, classes ឬ functions។</li>
+            <li>
+              ហៅ Notifier method តាម value ជំនួសឱ្យ{' '}
+              <code>provider.notifier</code>។
+            </li>
+            <li>ដាក់ Notifier initialization ក្នុង constructor។</li>
+            <li>ប្រើ <code>ref.read</code> ដើម្បីបិទ UI updates ដែលត្រូវការ។</li>
+            <li>
+              រក្សា parameterized provider states ឱ្យ alive ជារៀងរហូតដោយគ្មាន
+              មូលហេតុច្បាស់លាស់។
+            </li>
+            <li>ប្រើ mutable family parameters ជាមួយ equality មិន stable។</li>
+            <li>
+              មិន handle loading និង error branches របស់{' '}
+              <code>AsyncValue</code>។
+            </li>
+          </ul>
+
+          <div className="doc__refs">
+            <h2>ធនធាន</h2>
+            <ul>
+              <li>
+                <a href="https://riverpod.dev/docs/concepts2/providers" target="_blank" rel="noopener noreferrer">
+                  Official Providers Concept
+                </a>
+              </li>
+              <li>
+                <a href="https://riverpod.dev/docs/introduction/getting_started" target="_blank" rel="noopener noreferrer">
+                  Riverpod Getting Started
+                </a>
+              </li>
+              <li>
+                <a href="https://riverpod.dev/docs/concepts2/consumers" target="_blank" rel="noopener noreferrer">
+                  Consumers
+                </a>
+              </li>
+              <li>
+                <a href="https://riverpod.dev/docs/concepts2/refs" target="_blank" rel="noopener noreferrer">
+                  Refs
+                </a>
+              </li>
+              <li>
+                <a href="https://riverpod.dev/docs/concepts2/auto_dispose" target="_blank" rel="noopener noreferrer">
+                  Automatic Disposal
+                </a>
+              </li>
+              <li>
+                <a href="https://riverpod.dev/docs/concepts2/family" target="_blank" rel="noopener noreferrer">
+                  Families
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+    },
+  },
+  {
+    id: 'doc-11',
+    slug: 'flutter-provider-guide',
+    title: {
+      en: 'Flutter Provider - State Management Guide',
+      km: 'Flutter Provider - មគ្គុទេសក៍ State Management',
+    },
+    categoryId: 'flutter-development',
+    body: {
+      en: (
+        <>
+          <p className="doc__lede">
+            The <code>provider</code> package is a reusable wrapper around
+            Flutter's <code>InheritedWidget</code>. It places objects in the
+            widget tree, manages their creation and disposal, and lets descendant
+            widgets listen to only the state they need. The most common pattern
+            combines <code>ChangeNotifier</code> with{' '}
+            <code>ChangeNotifierProvider</code>.
+          </p>
+
+          <div className="doc__note">
+            <strong>Provider and Riverpod are different packages:</strong>{' '}
+            Provider uses <code>BuildContext</code> and widget-tree scope.
+            Riverpod uses <code>ProviderScope</code>, provider declarations, and{' '}
+            <code>ref</code>. Do not mix their APIs in the same example.
+          </div>
+
+          <h2>Install Provider</h2>
+          <pre>
+            <code>flutter pub add provider</code>
+          </pre>
+          <p>Import it where providers or consumers are declared:</p>
+          <pre>
+            <code>import 'package:provider/provider.dart';</code>
+          </pre>
+          <p>
+            The current pub.dev release is <code>6.1.5+1</code>. Using{' '}
+            <code>flutter pub add provider</code> allows Pub to select a compatible
+            version for the project.
+          </p>
+
+          <h2>Create a ChangeNotifier model</h2>
+          <p>
+            Keep mutable state private, expose read-only getters, and call{' '}
+            <code>notifyListeners()</code> after a meaningful state change:
+          </p>
+          <pre>
+            <code>{`import 'package:flutter/foundation.dart';
+
+class CounterModel extends ChangeNotifier {
+  int _count = 0;
+
+  int get count => _count;
+
+  void increment() {
+    _count++;
+    notifyListeners();
+  }
+
+  void reset() {
+    if (_count == 0) return;
+    _count = 0;
+    notifyListeners();
+  }
+}`}</code>
+          </pre>
+
+          <h2>Provide the model</h2>
+          <p>
+            Create the model with <code>ChangeNotifierProvider</code> above every
+            widget that needs access. Provider creates the object lazily by
+            default and disposes it when the provider leaves the tree:
+          </p>
+          <pre>
+            <code>{`void main() {
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => CounterModel(),
+      child: const MyApp(),
+    ),
+  );
+}`}</code>
+          </pre>
+          <p>
+            Set <code>lazy: false</code> only when the object must be created
+            before its first read. Lazy creation is normally preferable.
+          </p>
+
+          <h2>Watch state and call actions</h2>
+          <pre>
+            <code>{`class CounterPage extends StatelessWidget {
+  const CounterPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final count = context.watch<CounterModel>().count;
+
+    return Scaffold(
+      body: Center(child: Text('Count: $count')),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => context.read<CounterModel>().increment(),
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}`}</code>
+          </pre>
+          <ul>
+            <li>
+              <strong><code>context.watch&lt;T&gt;()</code>:</strong> returns the nearest
+              provided <code>T</code> and rebuilds when it notifies listeners.
+            </li>
+            <li>
+              <strong><code>context.read&lt;T&gt;()</code>:</strong> reads once without
+              subscribing. Use it in event callbacks such as{' '}
+              <code>onPressed</code>.
+            </li>
+            <li>
+              <strong><code>context.select&lt;T, R&gt;(...)</code>:</strong> listens only
+              to a selected part of <code>T</code> and rebuilds when that result
+              changes.
+            </li>
+          </ul>
+
+          <h2>Reduce rebuilds with select</h2>
+          <p>
+            Watching an entire model rebuilds the widget after every
+            notification. Select only the property the widget renders:
+          </p>
+          <pre>
+            <code>{`final count = context.select<CounterModel, int>(
+  (model) => model.count,
+);`}</code>
+          </pre>
+          <p>
+            Do not optimize blindly. Start with <code>watch</code>, measure real
+            rebuild problems, then use <code>select</code>, <code>Selector</code>,
+            or a smaller widget boundary where it improves clarity.
+          </p>
+
+          <h2>Use Consumer for a focused subtree</h2>
+          <pre>
+            <code>{`Consumer<CounterModel>(
+  builder: (context, counter, child) {
+    return Row(
+      children: [
+        Text('Count: ' + counter.count.toString()),
+        if (child != null) child,
+      ],
+    );
+  },
+  child: const Icon(Icons.numbers),
+)`}</code>
+          </pre>
+          <p>
+            The optional <code>child</code> is built outside the consumer and is
+            reused when the model changes. This is useful for a static, expensive
+            subtree.
+          </p>
+
+          <h2>Provide several dependencies</h2>
+          <p>
+            <code>MultiProvider</code> removes deeply nested provider markup. It
+            does not change behavior or state ownership:
+          </p>
+          <pre>
+            <code>{`void main() {
+  runApp(
+    MultiProvider(
+      providers: [
+        Provider(create: (_) => ApiClient()),
+        ChangeNotifierProvider(create: (_) => CounterModel()),
+        ChangeNotifierProvider(create: (_) => CartModel()),
+      ],
+      child: const MyApp(),
+    ),
+  );
+}`}</code>
+          </pre>
+
+          <h2>Create derived dependencies with ProxyProvider</h2>
+          <p>
+            Use <code>ProxyProvider</code> when one provided object depends on
+            another and must update when that dependency changes:
+          </p>
+          <pre>
+            <code>{`MultiProvider(
+  providers: [
+    Provider(create: (_) => ApiClient()),
+    ProxyProvider<ApiClient, UserRepository>(
+      update: (_, apiClient, previous) {
+        return UserRepository(apiClient);
+      },
+    ),
+  ],
+  child: const MyApp(),
+)`}</code>
+          </pre>
+          <p>
+            Variants such as <code>ProxyProvider2</code> depend on multiple
+            providers. <code>ChangeNotifierProxyProvider</code> is available when
+            the derived object is itself a <code>ChangeNotifier</code>.
+          </p>
+
+          <h2>New object versus existing object</h2>
+          <p>
+            Provider ownership determines which constructor to use. This rule
+            prevents accidental disposal and lifecycle bugs:
+          </p>
+          <pre>
+            <code>{`// New instance: Provider owns and disposes it.
+ChangeNotifierProvider(
+  create: (_) => CounterModel(),
+  child: const CounterPage(),
+)
+
+// Existing instance: expose it with .value.
+final existingCounter = CounterModel();
+
+ChangeNotifierProvider.value(
+  value: existingCounter,
+  child: const CounterPage(),
+)`}</code>
+          </pre>
+          <ul>
+            <li>Do not create a new object inside a <code>.value</code> provider.</li>
+            <li>
+              Do not reuse an existing object through the default{' '}
+              <code>create</code> constructor.
+            </li>
+            <li>
+              In scrolling lists, <code>.value</code> is normally appropriate for
+              existing item models.
+            </li>
+          </ul>
+
+          <h2>FutureProvider and StreamProvider</h2>
+          <p>
+            Provider can expose the latest result from a Future or Stream.
+            Current APIs require an initial value:
+          </p>
+          <pre>
+            <code>{`FutureProvider<String?>(
+  initialValue: null,
+  create: (_) async {
+    return loadUserName();
+  },
+  child: const ProfilePage(),
+)
+
+// In a descendant widget:
+final userName = context.watch<String?>();
+
+if (userName == null) {
+  return const CircularProgressIndicator();
+}
+
+return Text(userName);`}</code>
+          </pre>
+          <p>
+            Use a separate state type when the UI must distinguish initial,
+            loading, success, empty, and error states precisely. A nullable value
+            alone is often insufficient for production networking flows.
+          </p>
+
+          <h2>Provider scope and types</h2>
+          <p>
+            Reads start from the current <code>BuildContext</code> and return the
+            nearest matching type above that widget. The lookup itself is
+            constant time.
+          </p>
+          <ul>
+            <li>A provider is invisible to ancestors and sibling branches.</li>
+            <li>
+              Reading below the wrong <code>BuildContext</code> can cause{' '}
+              <code>ProviderNotFoundException</code>.
+            </li>
+            <li>
+              Two providers with the same type cannot both be selected by type
+              from one location; the nearest one wins.
+            </li>
+          </ul>
+          <pre>
+            <code>{`class Country {
+  const Country(this.name);
+  final String name;
+}
+
+class City {
+  const City(this.name);
+  final String name;
+}
+
+MultiProvider(
+  providers: [
+    Provider(create: (_) => const Country('Cambodia')),
+    Provider(create: (_) => const City('Phnom Penh')),
+  ],
+  child: const LocationView(),
+)`}</code>
+          </pre>
+
+          <h2>Avoid synchronous mutation during build</h2>
+          <p>
+            Do not synchronously modify a <code>ChangeNotifier</code> from one of
+            its descendants while the widget tree is building. Some widgets
+            could see old state while others see new state.
+          </p>
+          <pre>
+            <code>{`class ProductsModel extends ChangeNotifier {
+  ProductsModel() {
+    _loadProducts();
+  }
+
+  Future<void> _loadProducts() async {
+    // Fetch, update fields, then call notifyListeners().
+  }
+}`}</code>
+          </pre>
+          <p>
+            If initialization needs a widget parameter, schedule it after the
+            current synchronous work and read without listening:
+          </p>
+          <pre>
+            <code>{`@override
+void initState() {
+  super.initState();
+  Future.microtask(() {
+    if (!mounted) return;
+    context.read<ProductsModel>().loadCategory(widget.categoryId);
+  });
+}`}</code>
+          </pre>
+
+          <h2>Provider or Riverpod?</h2>
+          <ul>
+            <li>
+              Choose Provider when the application already uses{' '}
+              <code>ChangeNotifier</code>, widget-tree dependency injection, and
+              a simple <code>BuildContext</code>-based architecture.
+            </li>
+            <li>
+              Consider Riverpod when you want state independent of{' '}
+              <code>BuildContext</code>, first-class provider composition,
+              parameterized providers, automatic disposal, and easier container
+              overrides.
+            </li>
+            <li>
+              Both can build maintainable applications. Consistent ownership,
+              clear state boundaries, and focused rebuilds matter more than
+              choosing by popularity.
+            </li>
+          </ul>
+
+          <h2>Common mistakes</h2>
+          <ul>
+            <li>Forgetting to call <code>notifyListeners()</code>.</li>
+            <li>Calling <code>context.watch</code> inside an event callback.</li>
+            <li>
+              Calling <code>context.read</code> in <code>build</code> for a value
+              the UI must keep synchronized with.
+            </li>
+            <li>Using the wrong constructor for new or existing objects.</li>
+            <li>Reading from a context above the provider.</li>
+            <li>Exposing multiple unrelated values with the same Dart type.</li>
+            <li>Notifying listeners when no observable value changed.</li>
+            <li>Putting networking, persistence, and UI logic in one model.</li>
+          </ul>
+
+          <div className="doc__refs">
+            <h2>Resources</h2>
+            <ul>
+              <li>
+                <a href="https://pub.dev/packages/provider" target="_blank" rel="noopener noreferrer">
+                  Provider on pub.dev
+                </a>
+              </li>
+              <li>
+                <a href="https://pub.dev/packages/provider/example" target="_blank" rel="noopener noreferrer">
+                  Official Provider Example
+                </a>
+              </li>
+              <li>
+                <a href="https://pub.dev/documentation/provider/latest/" target="_blank" rel="noopener noreferrer">
+                  Provider API Reference
+                </a>
+              </li>
+              <li>
+                <a href="https://docs.flutter.dev/data-and-backend/state-mgmt/simple" target="_blank" rel="noopener noreferrer">
+                  Flutter Simple State Management Guide
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+      km: (
+        <>
+          <p className="doc__lede">
+            Package <code>provider</code> គឺជា reusable wrapper ជុំវិញ Flutter{' '}
+            <code>InheritedWidget</code>។ វាដាក់ objects ក្នុង widget tree, manage
+            creation និង disposal របស់វា ហើយអនុញ្ញាតឱ្យ descendant widgets listen
+            តែ state ដែលពួកវាត្រូវការ។ Pattern ដែលប្រើញឹកញាប់បំផុតគឺ{' '}
+            <code>ChangeNotifier</code> ជាមួយ <code>ChangeNotifierProvider</code>។
+          </p>
+
+          <div className="doc__note">
+            <strong>Provider និង Riverpod គឺជា packages ខុសគ្នា៖</strong>{' '}
+            Provider ប្រើ <code>BuildContext</code> និង widget-tree scope។ Riverpod
+            ប្រើ <code>ProviderScope</code>, provider declarations និង{' '}
+            <code>ref</code>។ កុំលាយ APIs របស់វាក្នុង example តែមួយ។
+          </div>
+
+          <h2>ដំឡើង Provider</h2>
+          <pre>
+            <code>flutter pub add provider</code>
+          </pre>
+          <p>Import វានៅកន្លែងប្រកាស providers ឬ consumers៖</p>
+          <pre>
+            <code>import 'package:provider/provider.dart';</code>
+          </pre>
+          <p>
+            Current pub.dev release គឺ <code>6.1.5+1</code>។ ការប្រើ{' '}
+            <code>flutter pub add provider</code> អនុញ្ញាតឱ្យ Pub ជ្រើស compatible
+            version សម្រាប់ project។
+          </p>
+
+          <h2>បង្កើត ChangeNotifier model</h2>
+          <p>
+            រក្សា mutable state ជា private, expose read-only getters ហើយហៅ{' '}
+            <code>notifyListeners()</code> បន្ទាប់ពី state change ដែលមានន័យ៖
+          </p>
+          <pre>
+            <code>{`import 'package:flutter/foundation.dart';
+
+class CounterModel extends ChangeNotifier {
+  int _count = 0;
+
+  int get count => _count;
+
+  void increment() {
+    _count++;
+    notifyListeners();
+  }
+
+  void reset() {
+    if (_count == 0) return;
+    _count = 0;
+    notifyListeners();
+  }
+}`}</code>
+          </pre>
+
+          <h2>Provide model</h2>
+          <p>
+            បង្កើត model ជាមួយ <code>ChangeNotifierProvider</code> ខាងលើ widgets
+            ទាំងអស់ដែលត្រូវការ access។ Provider បង្កើត object ជា lazy ដោយ default
+            ហើយ dispose វាពេល provider ចេញពី tree៖
+          </p>
+          <pre>
+            <code>{`void main() {
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => CounterModel(),
+      child: const MyApp(),
+    ),
+  );
+}`}</code>
+          </pre>
+          <p>
+            កំណត់ <code>lazy: false</code> តែនៅពេល object ត្រូវបង្កើតមុន first
+            read។ Lazy creation ជាទូទៅល្អជាង។
+          </p>
+
+          <h2>Watch state និងហៅ actions</h2>
+          <pre>
+            <code>{`class CounterPage extends StatelessWidget {
+  const CounterPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final count = context.watch<CounterModel>().count;
+
+    return Scaffold(
+      body: Center(child: Text('Count: $count')),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => context.read<CounterModel>().increment(),
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}`}</code>
+          </pre>
+          <ul>
+            <li>
+              <strong><code>context.watch&lt;T&gt;()</code>៖</strong> return nearest
+              provided <code>T</code> ហើយ rebuild ពេលវា notify listeners។
+            </li>
+            <li>
+              <strong><code>context.read&lt;T&gt;()</code>៖</strong> read ម្តងដោយមិន
+              subscribe។ ប្រើវាក្នុង event callbacks ដូចជា{' '}
+              <code>onPressed</code>។
+            </li>
+            <li>
+              <strong><code>context.select&lt;T, R&gt;(...)</code>៖</strong> listen តែ
+              selected part របស់ <code>T</code> ហើយ rebuild ពេល result នោះ
+              ផ្លាស់ប្តូរ។
+            </li>
+          </ul>
+
+          <h2>កាត់បន្ថយ rebuilds ជាមួយ select</h2>
+          <p>
+            ការ watch model ទាំងមូល rebuild widget បន្ទាប់ពី notification
+            នីមួយៗ។ Select តែ property ដែល widget render៖
+          </p>
+          <pre>
+            <code>{`final count = context.select<CounterModel, int>(
+  (model) => model.count,
+);`}</code>
+          </pre>
+          <p>
+            កុំ optimize ដោយគ្មានមូលហេតុ។ ចាប់ផ្តើមជាមួយ <code>watch</code>, វាស់
+            rebuild problems ពិតប្រាកដ បន្ទាប់មកប្រើ <code>select</code>,{' '}
+            <code>Selector</code> ឬ smaller widget boundary នៅកន្លែងដែលវាធ្វើឱ្យ
+            code ច្បាស់ជាង។
+          </p>
+
+          <h2>ប្រើ Consumer សម្រាប់ focused subtree</h2>
+          <pre>
+            <code>{`Consumer<CounterModel>(
+  builder: (context, counter, child) {
+    return Row(
+      children: [
+        Text('Count: ' + counter.count.toString()),
+        if (child != null) child,
+      ],
+    );
+  },
+  child: const Icon(Icons.numbers),
+)`}</code>
+          </pre>
+          <p>
+            Optional <code>child</code> ត្រូវ build ខាងក្រៅ consumer ហើយ reuse
+            ពេល model ផ្លាស់ប្តូរ។ វាមានប្រយោជន៍សម្រាប់ static, expensive subtree។
+          </p>
+
+          <h2>Provide dependencies ច្រើន</h2>
+          <p>
+            <code>MultiProvider</code> លុប deeply nested provider markup។ វាមិន
+            ផ្លាស់ប្តូរ behavior ឬ state ownership ទេ៖
+          </p>
+          <pre>
+            <code>{`void main() {
+  runApp(
+    MultiProvider(
+      providers: [
+        Provider(create: (_) => ApiClient()),
+        ChangeNotifierProvider(create: (_) => CounterModel()),
+        ChangeNotifierProvider(create: (_) => CartModel()),
+      ],
+      child: const MyApp(),
+    ),
+  );
+}`}</code>
+          </pre>
+
+          <h2>បង្កើត derived dependencies ជាមួយ ProxyProvider</h2>
+          <p>
+            ប្រើ <code>ProxyProvider</code> ពេល provided object មួយ depend លើ
+            object ផ្សេង ហើយត្រូវ update ពេល dependency នោះផ្លាស់ប្តូរ៖
+          </p>
+          <pre>
+            <code>{`MultiProvider(
+  providers: [
+    Provider(create: (_) => ApiClient()),
+    ProxyProvider<ApiClient, UserRepository>(
+      update: (_, apiClient, previous) {
+        return UserRepository(apiClient);
+      },
+    ),
+  ],
+  child: const MyApp(),
+)`}</code>
+          </pre>
+          <p>
+            Variants ដូចជា <code>ProxyProvider2</code> depend លើ providers ច្រើន។{' '}
+            <code>ChangeNotifierProxyProvider</code> មានសម្រាប់ derived object ដែល
+            ជា <code>ChangeNotifier</code> ផងដែរ។
+          </p>
+
+          <h2>New object និង existing object</h2>
+          <p>
+            Provider ownership កំណត់ថាត្រូវប្រើ constructor មួយណា។ ច្បាប់នេះ
+            ជៀសវាង accidental disposal និង lifecycle bugs៖
+          </p>
+          <pre>
+            <code>{`// New instance: Provider owns and disposes it.
+ChangeNotifierProvider(
+  create: (_) => CounterModel(),
+  child: const CounterPage(),
+)
+
+// Existing instance: expose it with .value.
+final existingCounter = CounterModel();
+
+ChangeNotifierProvider.value(
+  value: existingCounter,
+  child: const CounterPage(),
+)`}</code>
+          </pre>
+          <ul>
+            <li>កុំបង្កើត new object ក្នុង <code>.value</code> provider។</li>
+            <li>
+              កុំ reuse existing object តាម default <code>create</code> constructor។
+            </li>
+            <li>
+              ក្នុង scrolling lists, <code>.value</code> ជាទូទៅសមស្របសម្រាប់
+              existing item models។
+            </li>
+          </ul>
+
+          <h2>FutureProvider និង StreamProvider</h2>
+          <p>
+            Provider អាច expose latest result ពី Future ឬ Stream។ Current APIs
+            ត្រូវការ initial value៖
+          </p>
+          <pre>
+            <code>{`FutureProvider<String?>(
+  initialValue: null,
+  create: (_) async {
+    return loadUserName();
+  },
+  child: const ProfilePage(),
+)
+
+// ក្នុង descendant widget:
+final userName = context.watch<String?>();
+
+if (userName == null) {
+  return const CircularProgressIndicator();
+}
+
+return Text(userName);`}</code>
+          </pre>
+          <p>
+            ប្រើ separate state type នៅពេល UI ត្រូវ distinguish initial, loading,
+            success, empty និង error states ឱ្យច្បាស់។ Nullable value តែមួយជាញឹកញាប់
+            មិនគ្រប់គ្រាន់សម្រាប់ production networking flows។
+          </p>
+
+          <h2>Provider scope និង types</h2>
+          <p>
+            Reads ចាប់ផ្តើមពី current <code>BuildContext</code> ហើយ return nearest
+            matching type ខាងលើ widget នោះ។ Lookup ខ្លួនវាគឺ constant time។
+          </p>
+          <ul>
+            <li>Provider មិនអាចមើលឃើញដោយ ancestors និង sibling branches។</li>
+            <li>
+              ការ read ខាងក្រោម <code>BuildContext</code> ខុសអាចបង្ក{' '}
+              <code>ProviderNotFoundException</code>។
+            </li>
+            <li>
+              Providers ពីរដែលមាន type ដូចគ្នា មិនអាច select ទាំងពីរតាម type ពី
+              location មួយទេ; nearest one wins។
+            </li>
+          </ul>
+          <pre>
+            <code>{`class Country {
+  const Country(this.name);
+  final String name;
+}
+
+class City {
+  const City(this.name);
+  final String name;
+}
+
+MultiProvider(
+  providers: [
+    Provider(create: (_) => const Country('Cambodia')),
+    Provider(create: (_) => const City('Phnom Penh')),
+  ],
+  child: const LocationView(),
+)`}</code>
+          </pre>
+
+          <h2>ជៀសវាង synchronous mutation ពេល build</h2>
+          <p>
+            កុំ synchronously modify <code>ChangeNotifier</code> ពី descendant
+            របស់វា ខណៈ widget tree កំពុង build។ Widgets ខ្លះអាចឃើញ old state
+            ខណៈ widgets ផ្សេងឃើញ new state។
+          </p>
+          <pre>
+            <code>{`class ProductsModel extends ChangeNotifier {
+  ProductsModel() {
+    _loadProducts();
+  }
+
+  Future<void> _loadProducts() async {
+    // Fetch, update fields, then call notifyListeners().
+  }
+}`}</code>
+          </pre>
+          <p>
+            ប្រសិនបើ initialization ត្រូវការ widget parameter សូម schedule វា
+            បន្ទាប់ពី current synchronous work ហើយ read ដោយមិន listen៖
+          </p>
+          <pre>
+            <code>{`@override
+void initState() {
+  super.initState();
+  Future.microtask(() {
+    if (!mounted) return;
+    context.read<ProductsModel>().loadCategory(widget.categoryId);
+  });
+}`}</code>
+          </pre>
+
+          <h2>Provider ឬ Riverpod?</h2>
+          <ul>
+            <li>
+              ជ្រើស Provider ពេល application ប្រើ <code>ChangeNotifier</code>,
+              widget-tree dependency injection និង simple{' '}
+              <code>BuildContext</code>-based architecture រួចហើយ។
+            </li>
+            <li>
+              ពិចារណា Riverpod ពេលអ្នកចង់បាន state independent ពី{' '}
+              <code>BuildContext</code>, first-class provider composition,
+              parameterized providers, automatic disposal និង container
+              overrides ងាយស្រួល។
+            </li>
+            <li>
+              ទាំងពីរអាចបង្កើត maintainable applications។ Consistent ownership,
+              clear state boundaries និង focused rebuilds សំខាន់ជាងការជ្រើសតាម
+              popularity។
+            </li>
+          </ul>
+
+          <h2>កំហុសទូទៅ</h2>
+          <ul>
+            <li>ភ្លេចហៅ <code>notifyListeners()</code>។</li>
+            <li>ហៅ <code>context.watch</code> ក្នុង event callback។</li>
+            <li>
+              ហៅ <code>context.read</code> ក្នុង <code>build</code> សម្រាប់ value ដែល
+              UI ត្រូវ synchronize ជាបន្ត។
+            </li>
+            <li>ប្រើ constructor ខុសសម្រាប់ new ឬ existing objects។</li>
+            <li>Read ពី context ដែលនៅខាងលើ provider។</li>
+            <li>Expose unrelated values ច្រើនដោយ Dart type ដូចគ្នា។</li>
+            <li>Notify listeners ពេលគ្មាន observable value ផ្លាស់ប្តូរ។</li>
+            <li>ដាក់ networking, persistence និង UI logic ក្នុង model តែមួយ។</li>
+          </ul>
+
+          <div className="doc__refs">
+            <h2>ធនធាន</h2>
+            <ul>
+              <li>
+                <a href="https://pub.dev/packages/provider" target="_blank" rel="noopener noreferrer">
+                  Provider នៅលើ pub.dev
+                </a>
+              </li>
+              <li>
+                <a href="https://pub.dev/packages/provider/example" target="_blank" rel="noopener noreferrer">
+                  Official Provider Example
+                </a>
+              </li>
+              <li>
+                <a href="https://pub.dev/documentation/provider/latest/" target="_blank" rel="noopener noreferrer">
+                  Provider API Reference
+                </a>
+              </li>
+              <li>
+                <a href="https://docs.flutter.dev/data-and-backend/state-mgmt/simple" target="_blank" rel="noopener noreferrer">
+                  Flutter Simple State Management Guide
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+    },
+  },
+  {
+    id: 'doc-12',
+    slug: 'flutter-bloc-guide',
+    title: {
+      en: 'Flutter BLoC - Cubit & Bloc Guide',
+      km: 'Flutter BLoC - មគ្គុទេសក៍ Cubit និង Bloc',
+    },
+    categoryId: 'flutter-development',
+    body: {
+      en: (
+        <>
+          <p className="doc__lede">
+            <code>flutter_bloc</code> provides Flutter widgets for the BLoC
+            (Business Logic Component) pattern. It connects the widget tree to
+            Cubits and Blocs from <code>package:bloc</code>, keeping business
+            logic outside the presentation layer while the UI reacts to a stream
+            of immutable states.
+          </p>
+
+          <h2>Install flutter_bloc</h2>
+          <pre>
+            <code>flutter pub add flutter_bloc</code>
+          </pre>
+          <p>Then import the Flutter integration:</p>
+          <pre>
+            <code>import 'package:flutter_bloc/flutter_bloc.dart';</code>
+          </pre>
+          <p>
+            The current pub.dev release is <code>9.1.1</code>. The package already
+            depends on the core <code>bloc</code> package, so a Flutter application
+            normally does not need to add both packages explicitly.
+          </p>
+
+          <h2>Cubit or Bloc?</h2>
+          <ul>
+            <li>
+              <strong>Cubit:</strong> exposes public methods such as{' '}
+              <code>increment()</code> or <code>loadProfile()</code>. Those methods
+              emit new states directly. Cubit is concise and is a good default
+              for straightforward features.
+            </li>
+            <li>
+              <strong>Bloc:</strong> receives explicit events through{' '}
+              <code>add</code>, processes them in <code>on&lt;Event&gt;</code> handlers,
+              and emits states. Bloc adds structure and traceability when knowing
+              exactly what triggered every transition matters.
+            </li>
+          </ul>
+          <div className="doc__note">
+            Every widget exported by <code>flutter_bloc</code> works with both
+            Cubit and Bloc. Start with Cubit unless explicit events, event
+            transformations, or transition auditing add real value.
+          </div>
+
+          <h2>Create a Cubit</h2>
+          <pre>
+            <code>{`class CounterCubit extends Cubit<int> {
+  CounterCubit() : super(0);
+
+  void increment() => emit(state + 1);
+  void decrement() => emit(state - 1);
+  void reset() => emit(0);
+}`}</code>
+          </pre>
+          <p>
+            The value passed to <code>super</code> is the initial state. Read the
+            current state with <code>state</code> and emit the next state from
+            inside the Cubit. Both Cubit and Bloc ignore a new state when it is
+            equal to the current state.
+          </p>
+
+          <h2>Provide and render the Cubit</h2>
+          <pre>
+            <code>{`void main() {
+  runApp(
+    BlocProvider(
+      create: (_) => CounterCubit(),
+      child: const MyApp(),
+    ),
+  );
+}`}</code>
+          </pre>
+          <p>
+            <code>BlocBuilder</code> rebuilds in response to new states. Its
+            builder should be a pure function with no navigation, dialogs,
+            logging, or other side effects:
+          </p>
+          <pre>
+            <code>{`class CounterPage extends StatelessWidget {
+  const CounterPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: BlocBuilder<CounterCubit, int>(
+        builder: (context, count) {
+          return Center(child: Text('Count: $count'));
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => context.read<CounterCubit>().increment(),
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}`}</code>
+          </pre>
+
+          <h2>Create an event-driven Bloc</h2>
+          <pre>
+            <code>{`sealed class CounterEvent {}
+
+final class CounterIncrementPressed extends CounterEvent {}
+final class CounterDecrementPressed extends CounterEvent {}
+
+class CounterBloc extends Bloc<CounterEvent, int> {
+  CounterBloc() : super(0) {
+    on<CounterIncrementPressed>((event, emit) {
+      emit(state + 1);
+    });
+
+    on<CounterDecrementPressed>((event, emit) {
+      emit(state - 1);
+    });
+  }
+}`}</code>
+          </pre>
+          <p>Dispatch an event instead of calling a Cubit method:</p>
+          <pre>
+            <code>{`context.read<CounterBloc>().add(
+  CounterIncrementPressed(),
+);`}</code>
+          </pre>
+          <p>
+            A Bloc should emit states only from a registered event handler. The
+            transition then records the current state, triggering event, and next
+            state, which makes event-driven behavior easier to audit.
+          </p>
+
+          <h2>Model asynchronous states</h2>
+          <p>
+            Represent the complete UI state explicitly instead of maintaining
+            unrelated loading, data, and error variables:
+          </p>
+          <pre>
+            <code>{`sealed class ProfileState {
+  const ProfileState();
+}
+
+final class ProfileInitial extends ProfileState {}
+final class ProfileLoading extends ProfileState {}
+
+final class ProfileLoaded extends ProfileState {
+  const ProfileLoaded(this.name);
+  final String name;
+}
+
+final class ProfileFailure extends ProfileState {
+  const ProfileFailure(this.message);
+  final String message;
+}
+
+class ProfileCubit extends Cubit<ProfileState> {
+  ProfileCubit(this._repository) : super(ProfileInitial());
+
+  final ProfileRepository _repository;
+
+  Future<void> loadProfile() async {
+    emit(ProfileLoading());
+
+    try {
+      final name = await _repository.fetchName();
+      emit(ProfileLoaded(name));
+    } catch (error, stackTrace) {
+      addError(error, stackTrace);
+      emit(ProfileFailure('Unable to load profile'));
+    }
+  }
+}`}</code>
+          </pre>
+          <pre>
+            <code>{`BlocBuilder<ProfileCubit, ProfileState>(
+  builder: (context, state) {
+    if (state is ProfileLoading) {
+      return const CircularProgressIndicator();
+    }
+
+    if (state is ProfileLoaded) {
+      return Text(state.name);
+    }
+
+    if (state is ProfileFailure) {
+      return Text(state.message);
+    }
+
+    return const SizedBox.shrink();
+  },
+)`}</code>
+          </pre>
+
+          <h2>Use BlocListener for side effects</h2>
+          <p>
+            <code>BlocListener</code> runs once for each matching state change
+            after the initial state. Use it for navigation, dialogs, SnackBars,
+            analytics, and other commands that do not return widgets:
+          </p>
+          <pre>
+            <code>{`BlocListener<ProfileCubit, ProfileState>(
+  listenWhen: (previous, current) => current is ProfileFailure,
+  listener: (context, state) {
+    if (state is ProfileFailure) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(state.message)),
+      );
+    }
+  },
+  child: const ProfileView(),
+)`}</code>
+          </pre>
+          <p>
+            Use <code>BlocConsumer</code> only when one widget genuinely needs
+            both a builder and a listener. Otherwise, keeping{' '}
+            <code>BlocBuilder</code> and <code>BlocListener</code> separate makes
+            intent clearer.
+          </p>
+
+          <h2>Control rebuilds</h2>
+          <p>
+            <code>buildWhen</code> compares the previous and current state before
+            running a builder:
+          </p>
+          <pre>
+            <code>{`BlocBuilder<CounterCubit, int>(
+  buildWhen: (previous, current) {
+    return previous.isEven != current.isEven;
+  },
+  builder: (context, count) {
+    return Text(count.isEven ? 'Even' : 'Odd');
+  },
+)`}</code>
+          </pre>
+          <p>
+            <code>BlocSelector</code> is often clearer when a widget needs only a
+            derived value. The selected value should be immutable:
+          </p>
+          <pre>
+            <code>{`BlocSelector<CounterCubit, int, bool>(
+  selector: (count) => count.isEven,
+  builder: (context, isEven) {
+    return Text(isEven ? 'Even' : 'Odd');
+  },
+)`}</code>
+          </pre>
+          <p>
+            The context extensions also support{' '}
+            <code>context.select</code>. Do not add filtering everywhere before
+            measuring a real rebuild problem.
+          </p>
+
+          <h2>Provide multiple Blocs and Cubits</h2>
+          <pre>
+            <code>{`MultiBlocProvider(
+  providers: [
+    BlocProvider(create: (_) => CounterCubit()),
+    BlocProvider(create: (_) => ThemeCubit()),
+    BlocProvider(create: (_) => AuthenticationBloc()),
+  ],
+  child: const MyApp(),
+)`}</code>
+          </pre>
+          <p>
+            <code>MultiBlocProvider</code> improves readability but behaves like
+            nested <code>BlocProvider</code> widgets. Scope each Bloc as low in
+            the tree as practical while keeping it above every consumer.
+          </p>
+
+          <h2>Inject repositories</h2>
+          <p>
+            Use <code>RepositoryProvider</code> for API clients, repositories, and
+            other non-Bloc dependencies. Inject them into a Cubit or Bloc through
+            its constructor:
+          </p>
+          <pre>
+            <code>{`RepositoryProvider(
+  create: (_) => ProfileRepository(),
+  dispose: (repository) => repository.dispose(),
+  child: BlocProvider(
+    create: (context) {
+      return ProfileCubit(
+        context.read<ProfileRepository>(),
+      );
+    },
+    child: const ProfilePage(),
+  ),
+)`}</code>
+          </pre>
+          <p>
+            Use <code>MultiRepositoryProvider</code> for several repositories.
+            Keep networking and persistence in the repository layer; let the
+            Cubit or Bloc translate results into feature states.
+          </p>
+
+          <h2>New instance versus existing instance</h2>
+          <pre>
+            <code>{`// New instance: BlocProvider creates and automatically closes it.
+BlocProvider(
+  create: (_) => CounterCubit(),
+  child: const CounterPage(),
+)
+
+// Existing instance: BlocProvider.value does not close it.
+BlocProvider.value(
+  value: context.read<CounterCubit>(),
+  child: const CounterDetailsPage(),
+)`}</code>
+          </pre>
+          <p>
+            The <code>.value</code> constructor is commonly used when passing an
+            existing Bloc to a new route. The original owner remains responsible
+            for closing that instance.
+          </p>
+
+          <h2>Observe transitions and errors</h2>
+          <pre>
+            <code>{`class AppBlocObserver extends BlocObserver {
+  @override
+  void onChange(BlocBase bloc, Change change) {
+    super.onChange(bloc, change);
+    debugPrint('$bloc $change');
+  }
+
+  @override
+  void onError(BlocBase bloc, Object error, StackTrace stackTrace) {
+    debugPrint('$bloc $error');
+    super.onError(bloc, error, stackTrace);
+  }
+}
+
+void main() {
+  Bloc.observer = AppBlocObserver();
+  runApp(const MyApp());
+}`}</code>
+          </pre>
+          <p>
+            Bloc additionally supports <code>onTransition</code>, which includes
+            the event that caused the state change. Avoid logging sensitive
+            values in production.
+          </p>
+
+          <h2>Test state sequences</h2>
+          <pre>
+            <code>flutter pub add dev:bloc_test</code>
+          </pre>
+          <pre>
+            <code>{`import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('initial state is zero', () {
+    expect(CounterCubit().state, 0);
+  });
+
+  blocTest<CounterCubit, int>(
+    'emits 1 when increment is called',
+    build: CounterCubit.new,
+    act: (cubit) => cubit.increment(),
+    expect: () => [1],
+  );
+}`}</code>
+          </pre>
+          <p>
+            For repository-dependent features, pass a fake or mock repository to
+            the Bloc constructor. Test emitted state sequences independently,
+            then use widget tests to verify rendering and side effects.
+          </p>
+
+          <h2>Provider, Riverpod, or BLoC?</h2>
+          <ul>
+            <li>
+              <strong>Provider:</strong> lightweight widget-tree dependency
+              injection, commonly paired with <code>ChangeNotifier</code>.
+            </li>
+            <li>
+              <strong>Riverpod:</strong> provider graph independent of{' '}
+              <code>BuildContext</code>, with caching, composition, families, and
+              automatic disposal.
+            </li>
+            <li>
+              <strong>flutter_bloc:</strong> explicit stream-based state machines,
+              predictable state sequences, optional events, strong separation
+              between rendering and side effects, and focused testing tools.
+            </li>
+          </ul>
+          <p>
+            Choose based on the team's desired architecture and feature
+            complexity. A small local form rarely needs an event-heavy Bloc;
+            critical workflows may benefit from its traceability.
+          </p>
+
+          <h2>Common mistakes</h2>
+          <ul>
+            <li>Performing navigation or showing dialogs inside <code>BlocBuilder</code>.</li>
+            <li>Mutating state objects after they have been emitted.</li>
+            <li>Emitting a state equal to the current state and expecting a rebuild.</li>
+            <li>Calling Cubit methods when the architecture intentionally uses Bloc events.</li>
+            <li>Directly emitting from a Bloc outside an event handler.</li>
+            <li>Creating a new Bloc with <code>BlocProvider.value</code>.</li>
+            <li>Manually closing a Bloc owned by <code>BlocProvider(create:)</code>.</li>
+            <li>Putting HTTP parsing, database access, and widget concerns in one Bloc.</li>
+            <li>Using <code>buildWhen</code> or selectors without immutable values.</li>
+            <li>Creating a single global Bloc for unrelated feature state.</li>
+          </ul>
+
+          <div className="doc__refs">
+            <h2>Resources</h2>
+            <ul>
+              <li>
+                <a href="https://pub.dev/packages/flutter_bloc" target="_blank" rel="noopener noreferrer">
+                  flutter_bloc on pub.dev
+                </a>
+              </li>
+              <li>
+                <a href="https://bloclibrary.dev/bloc-concepts/" target="_blank" rel="noopener noreferrer">
+                  Official Bloc Concepts
+                </a>
+              </li>
+              <li>
+                <a href="https://bloclibrary.dev/flutter-bloc-concepts/" target="_blank" rel="noopener noreferrer">
+                  Official Flutter Bloc Concepts
+                </a>
+              </li>
+              <li>
+                <a href="https://bloclibrary.dev/testing/" target="_blank" rel="noopener noreferrer">
+                  Bloc Testing Guide
+                </a>
+              </li>
+              <li>
+                <a href="https://pub.dev/documentation/flutter_bloc/latest/" target="_blank" rel="noopener noreferrer">
+                  flutter_bloc API Reference
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+      km: (
+        <>
+          <p className="doc__lede">
+            <code>flutter_bloc</code> ផ្តល់ Flutter widgets សម្រាប់ BLoC
+            (Business Logic Component) pattern។ វាភ្ជាប់ widget tree ទៅ Cubits
+            និង Blocs ពី <code>package:bloc</code>, រក្សា business logic នៅក្រៅ
+            presentation layer ខណៈ UI react ទៅ stream នៃ immutable states។
+          </p>
+
+          <h2>ដំឡើង flutter_bloc</h2>
+          <pre>
+            <code>flutter pub add flutter_bloc</code>
+          </pre>
+          <p>បន្ទាប់មក import Flutter integration៖</p>
+          <pre>
+            <code>import 'package:flutter_bloc/flutter_bloc.dart';</code>
+          </pre>
+          <p>
+            Current pub.dev release គឺ <code>9.1.1</code>។ Package នេះ depend លើ
+            core <code>bloc</code> package រួចហើយ ដូច្នេះ Flutter application ជាទូទៅ
+            មិនចាំបាច់ add packages ទាំងពីរដោយផ្ទាល់ទេ។
+          </p>
+
+          <h2>Cubit ឬ Bloc?</h2>
+          <ul>
+            <li>
+              <strong>Cubit៖</strong> expose public methods ដូចជា{' '}
+              <code>increment()</code> ឬ <code>loadProfile()</code>។ Methods ទាំងនេះ
+              emit new states ដោយផ្ទាល់។ Cubit concise និងជា default ល្អសម្រាប់
+              straightforward features។
+            </li>
+            <li>
+              <strong>Bloc៖</strong> ទទួល explicit events តាម <code>add</code>,
+              process វាក្នុង <code>on&lt;Event&gt;</code> handlers ហើយ emit states។ Bloc
+              បន្ថែម structure និង traceability ពេលការដឹងថាអ្វី trigger transition
+              នីមួយៗមានសារៈសំខាន់។
+            </li>
+          </ul>
+          <div className="doc__note">
+            Widgets ទាំងអស់ដែល export ដោយ <code>flutter_bloc</code> ដំណើរការជាមួយ
+            Cubit និង Bloc។ ចាប់ផ្តើមជាមួយ Cubit លុះត្រាតែ explicit events, event
+            transformations ឬ transition auditing ផ្តល់ value ពិតប្រាកដ។
+          </div>
+
+          <h2>បង្កើត Cubit</h2>
+          <pre>
+            <code>{`class CounterCubit extends Cubit<int> {
+  CounterCubit() : super(0);
+
+  void increment() => emit(state + 1);
+  void decrement() => emit(state - 1);
+  void reset() => emit(0);
+}`}</code>
+          </pre>
+          <p>
+            Value ដែលផ្តល់ទៅ <code>super</code> គឺ initial state។ អាន current
+            state ជាមួយ <code>state</code> ហើយ emit next state ពីក្នុង Cubit។ Cubit
+            និង Bloc ទាំងពីរ ignore new state ពេលវាស្មើ current state។
+          </p>
+
+          <h2>Provide និង render Cubit</h2>
+          <pre>
+            <code>{`void main() {
+  runApp(
+    BlocProvider(
+      create: (_) => CounterCubit(),
+      child: const MyApp(),
+    ),
+  );
+}`}</code>
+          </pre>
+          <p>
+            <code>BlocBuilder</code> rebuild ទៅតាម new states។ Builder គួរជា pure
+            function ដែលគ្មាន navigation, dialogs, logging ឬ side effects ផ្សេង៖
+          </p>
+          <pre>
+            <code>{`class CounterPage extends StatelessWidget {
+  const CounterPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: BlocBuilder<CounterCubit, int>(
+        builder: (context, count) {
+          return Center(child: Text('Count: $count'));
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => context.read<CounterCubit>().increment(),
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}`}</code>
+          </pre>
+
+          <h2>បង្កើត event-driven Bloc</h2>
+          <pre>
+            <code>{`sealed class CounterEvent {}
+
+final class CounterIncrementPressed extends CounterEvent {}
+final class CounterDecrementPressed extends CounterEvent {}
+
+class CounterBloc extends Bloc<CounterEvent, int> {
+  CounterBloc() : super(0) {
+    on<CounterIncrementPressed>((event, emit) {
+      emit(state + 1);
+    });
+
+    on<CounterDecrementPressed>((event, emit) {
+      emit(state - 1);
+    });
+  }
+}`}</code>
+          </pre>
+          <p>Dispatch event ជំនួសការហៅ Cubit method៖</p>
+          <pre>
+            <code>{`context.read<CounterBloc>().add(
+  CounterIncrementPressed(),
+);`}</code>
+          </pre>
+          <p>
+            Bloc គួរ emit states តែពី registered event handler។ Transition នោះ
+            កត់ current state, triggering event និង next state ដែលធ្វើឱ្យ
+            event-driven behavior ងាយ audit។
+          </p>
+
+          <h2>Model asynchronous states</h2>
+          <p>
+            Represent complete UI state ឱ្យច្បាស់ ជំនួសការរក្សា loading, data និង
+            error variables ដែលមិនទាក់ទងគ្នា៖
+          </p>
+          <pre>
+            <code>{`sealed class ProfileState {
+  const ProfileState();
+}
+
+final class ProfileInitial extends ProfileState {}
+final class ProfileLoading extends ProfileState {}
+
+final class ProfileLoaded extends ProfileState {
+  const ProfileLoaded(this.name);
+  final String name;
+}
+
+final class ProfileFailure extends ProfileState {
+  const ProfileFailure(this.message);
+  final String message;
+}
+
+class ProfileCubit extends Cubit<ProfileState> {
+  ProfileCubit(this._repository) : super(ProfileInitial());
+
+  final ProfileRepository _repository;
+
+  Future<void> loadProfile() async {
+    emit(ProfileLoading());
+
+    try {
+      final name = await _repository.fetchName();
+      emit(ProfileLoaded(name));
+    } catch (error, stackTrace) {
+      addError(error, stackTrace);
+      emit(ProfileFailure('Unable to load profile'));
+    }
+  }
+}`}</code>
+          </pre>
+          <pre>
+            <code>{`BlocBuilder<ProfileCubit, ProfileState>(
+  builder: (context, state) {
+    if (state is ProfileLoading) {
+      return const CircularProgressIndicator();
+    }
+
+    if (state is ProfileLoaded) {
+      return Text(state.name);
+    }
+
+    if (state is ProfileFailure) {
+      return Text(state.message);
+    }
+
+    return const SizedBox.shrink();
+  },
+)`}</code>
+          </pre>
+
+          <h2>ប្រើ BlocListener សម្រាប់ side effects</h2>
+          <p>
+            <code>BlocListener</code> រត់ម្តងសម្រាប់ matching state change នីមួយៗ
+            បន្ទាប់ពី initial state។ ប្រើវាសម្រាប់ navigation, dialogs, SnackBars,
+            analytics និង commands ផ្សេងដែលមិន return widgets៖
+          </p>
+          <pre>
+            <code>{`BlocListener<ProfileCubit, ProfileState>(
+  listenWhen: (previous, current) => current is ProfileFailure,
+  listener: (context, state) {
+    if (state is ProfileFailure) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(state.message)),
+      );
+    }
+  },
+  child: const ProfileView(),
+)`}</code>
+          </pre>
+          <p>
+            ប្រើ <code>BlocConsumer</code> តែនៅពេល widget មួយពិតជាត្រូវការ builder
+            និង listener ទាំងពីរ។ បើមិនដូច្នេះ ការរក្សា <code>BlocBuilder</code> និង{' '}
+            <code>BlocListener</code> ដាច់ពីគ្នាធ្វើឱ្យ intent ច្បាស់ជាង។
+          </p>
+
+          <h2>គ្រប់គ្រង rebuilds</h2>
+          <p>
+            <code>buildWhen</code> compare previous និង current state មុនរត់
+            builder៖
+          </p>
+          <pre>
+            <code>{`BlocBuilder<CounterCubit, int>(
+  buildWhen: (previous, current) {
+    return previous.isEven != current.isEven;
+  },
+  builder: (context, count) {
+    return Text(count.isEven ? 'Even' : 'Odd');
+  },
+)`}</code>
+          </pre>
+          <p>
+            <code>BlocSelector</code> ជាញឹកញាប់ច្បាស់ជាង ពេល widget ត្រូវការតែ
+            derived value។ Selected value គួរតែ immutable៖
+          </p>
+          <pre>
+            <code>{`BlocSelector<CounterCubit, int, bool>(
+  selector: (count) => count.isEven,
+  builder: (context, isEven) {
+    return Text(isEven ? 'Even' : 'Odd');
+  },
+)`}</code>
+          </pre>
+          <p>
+            Context extensions ក៏គាំទ្រ <code>context.select</code>។ កុំបន្ថែម
+            filtering គ្រប់កន្លែងមុនវាស់ rebuild problem ពិតប្រាកដ។
+          </p>
+
+          <h2>Provide Blocs និង Cubits ច្រើន</h2>
+          <pre>
+            <code>{`MultiBlocProvider(
+  providers: [
+    BlocProvider(create: (_) => CounterCubit()),
+    BlocProvider(create: (_) => ThemeCubit()),
+    BlocProvider(create: (_) => AuthenticationBloc()),
+  ],
+  child: const MyApp(),
+)`}</code>
+          </pre>
+          <p>
+            <code>MultiBlocProvider</code> កែលម្អ readability ប៉ុន្តែ behavior
+            ដូច nested <code>BlocProvider</code> widgets។ Scope Bloc នីមួយៗឱ្យទាប
+            ក្នុង tree តាមដែលអាចធ្វើបាន ប៉ុន្តែនៅខាងលើ consumers ទាំងអស់។
+          </p>
+
+          <h2>Inject repositories</h2>
+          <p>
+            ប្រើ <code>RepositoryProvider</code> សម្រាប់ API clients, repositories
+            និង non-Bloc dependencies ផ្សេង។ Inject វាទៅ Cubit ឬ Bloc តាម
+            constructor៖
+          </p>
+          <pre>
+            <code>{`RepositoryProvider(
+  create: (_) => ProfileRepository(),
+  dispose: (repository) => repository.dispose(),
+  child: BlocProvider(
+    create: (context) {
+      return ProfileCubit(
+        context.read<ProfileRepository>(),
+      );
+    },
+    child: const ProfilePage(),
+  ),
+)`}</code>
+          </pre>
+          <p>
+            ប្រើ <code>MultiRepositoryProvider</code> សម្រាប់ repositories ច្រើន។
+            រក្សា networking និង persistence ក្នុង repository layer; ឱ្យ Cubit ឬ
+            Bloc បម្លែង results ទៅ feature states។
+          </p>
+
+          <h2>New instance និង existing instance</h2>
+          <pre>
+            <code>{`// New instance: BlocProvider creates and automatically closes it.
+BlocProvider(
+  create: (_) => CounterCubit(),
+  child: const CounterPage(),
+)
+
+// Existing instance: BlocProvider.value does not close it.
+BlocProvider.value(
+  value: context.read<CounterCubit>(),
+  child: const CounterDetailsPage(),
+)`}</code>
+          </pre>
+          <p>
+            <code>.value</code> constructor ជាញឹកញាប់ប្រើពេលបញ្ជូន existing Bloc
+            ទៅ route ថ្មី។ Original owner នៅតែទទួលខុសត្រូវ close instance នោះ។
+          </p>
+
+          <h2>Observe transitions និង errors</h2>
+          <pre>
+            <code>{`class AppBlocObserver extends BlocObserver {
+  @override
+  void onChange(BlocBase bloc, Change change) {
+    super.onChange(bloc, change);
+    debugPrint('$bloc $change');
+  }
+
+  @override
+  void onError(BlocBase bloc, Object error, StackTrace stackTrace) {
+    debugPrint('$bloc $error');
+    super.onError(bloc, error, stackTrace);
+  }
+}
+
+void main() {
+  Bloc.observer = AppBlocObserver();
+  runApp(const MyApp());
+}`}</code>
+          </pre>
+          <p>
+            Bloc ក៏គាំទ្រ <code>onTransition</code> ដែលរួមមាន event បង្ក state
+            change។ កុំ log sensitive values ក្នុង production។
+          </p>
+
+          <h2>Test state sequences</h2>
+          <pre>
+            <code>flutter pub add dev:bloc_test</code>
+          </pre>
+          <pre>
+            <code>{`import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('initial state is zero', () {
+    expect(CounterCubit().state, 0);
+  });
+
+  blocTest<CounterCubit, int>(
+    'emits 1 when increment is called',
+    build: CounterCubit.new,
+    act: (cubit) => cubit.increment(),
+    expect: () => [1],
+  );
+}`}</code>
+          </pre>
+          <p>
+            សម្រាប់ repository-dependent features សូមបញ្ជូន fake ឬ mock
+            repository ទៅ Bloc constructor។ Test emitted state sequences ដោយ
+            ឯករាជ្យ បន្ទាប់មកប្រើ widget tests ដើម្បី verify rendering និង side
+            effects។
+          </p>
+
+          <h2>Provider, Riverpod ឬ BLoC?</h2>
+          <ul>
+            <li>
+              <strong>Provider៖</strong> lightweight widget-tree dependency
+              injection ដែលជាទូទៅប្រើជាមួយ <code>ChangeNotifier</code>។
+            </li>
+            <li>
+              <strong>Riverpod៖</strong> provider graph independent ពី{' '}
+              <code>BuildContext</code> ជាមួយ caching, composition, families និង
+              automatic disposal។
+            </li>
+            <li>
+              <strong>flutter_bloc៖</strong> explicit stream-based state machines,
+              predictable state sequences, optional events, strong separation
+              រវាង rendering និង side effects និង focused testing tools។
+            </li>
+          </ul>
+          <p>
+            ជ្រើសតាម architecture ដែល team ចង់បាន និង feature complexity។ Local
+            form តូចមួយកម្រត្រូវការ event-heavy Bloc; critical workflows អាចទទួល
+            ប្រយោជន៍ពី traceability របស់វា។
+          </p>
+
+          <h2>កំហុសទូទៅ</h2>
+          <ul>
+            <li>ធ្វើ navigation ឬបង្ហាញ dialogs ក្នុង <code>BlocBuilder</code>។</li>
+            <li>Mutate state objects បន្ទាប់ពី emit រួច។</li>
+            <li>Emit state ស្មើ current state ហើយរំពឹង rebuild។</li>
+            <li>ហៅ Cubit methods ពេល architecture កំណត់ឱ្យប្រើ Bloc events។</li>
+            <li>Directly emit ពី Bloc ខាងក្រៅ event handler។</li>
+            <li>បង្កើត new Bloc ជាមួយ <code>BlocProvider.value</code>។</li>
+            <li>Manually close Bloc ដែល owned ដោយ <code>BlocProvider(create:)</code>។</li>
+            <li>ដាក់ HTTP parsing, database access និង widget concerns ក្នុង Bloc មួយ។</li>
+            <li>ប្រើ <code>buildWhen</code> ឬ selectors ជាមួយ mutable values។</li>
+            <li>បង្កើត single global Bloc សម្រាប់ unrelated feature state។</li>
+          </ul>
+
+          <div className="doc__refs">
+            <h2>ធនធាន</h2>
+            <ul>
+              <li>
+                <a href="https://pub.dev/packages/flutter_bloc" target="_blank" rel="noopener noreferrer">
+                  flutter_bloc នៅលើ pub.dev
+                </a>
+              </li>
+              <li>
+                <a href="https://bloclibrary.dev/bloc-concepts/" target="_blank" rel="noopener noreferrer">
+                  Official Bloc Concepts
+                </a>
+              </li>
+              <li>
+                <a href="https://bloclibrary.dev/flutter-bloc-concepts/" target="_blank" rel="noopener noreferrer">
+                  Official Flutter Bloc Concepts
+                </a>
+              </li>
+              <li>
+                <a href="https://bloclibrary.dev/testing/" target="_blank" rel="noopener noreferrer">
+                  Bloc Testing Guide
+                </a>
+              </li>
+              <li>
+                <a href="https://pub.dev/documentation/flutter_bloc/latest/" target="_blank" rel="noopener noreferrer">
+                  flutter_bloc API Reference
                 </a>
               </li>
             </ul>

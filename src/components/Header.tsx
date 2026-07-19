@@ -38,8 +38,10 @@ export default function Header({ navOpen, onToggleNav, navId }: HeaderProps) {
       </Link>
 
       <div className="header__spacer" />
-      <LanguageToggle />
-      <ThemeToggle />
+      <div className="header__actions">
+        <LanguageToggle />
+        <ThemeToggle />
+      </div>
     </header>
   )
 }

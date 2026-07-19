@@ -65,6 +65,7 @@ export function pick<T>(value: Localized<T>, lang: Lang): T {
 
 /** Shape of the interface string table. */
 interface UIStrings {
+  skipToContent: string
   openNav: string
   closeNav: string
   switchToLight: string
@@ -78,6 +79,12 @@ interface UIStrings {
   doc: string
   docs: string
   read: string
+  libraryIndex: string
+  categories: string
+  languages: string
+  searchDocs: string
+  noSearchResults: string
+  onThisPage: string
   notFoundTitle: string
   notFoundBody: string
   backHome: string
@@ -86,6 +93,7 @@ interface UIStrings {
 /** Interface strings that are not part of the content catalog. */
 export const ui: Localized<UIStrings> = {
   en: {
+    skipToContent: 'Skip to content',
     openNav: 'Open navigation',
     closeNav: 'Close navigation',
     switchToLight: 'Switch to light theme',
@@ -93,19 +101,26 @@ export const ui: Localized<UIStrings> = {
     switchLanguage: 'ប្តូរទៅភាសាខ្មែរ',
     navAriaLabel: 'Documentation',
     eyebrow: 'Documentation',
-    heroTitle: 'Animated icons and design tools, documented.',
+    heroTitle: 'Useful tools, documented.',
     heroLede:
-      'Practical guides for Iconly, IcoMoon, Taste Skill, and Its Hover, organized by category. Pick a topic below to get started.',
+      'Practical guides for development, design, and system tools, organized for quick use.',
     links: 'Links',
     doc: 'doc',
     docs: 'docs',
     read: 'Read',
+    libraryIndex: 'Library index',
+    categories: 'Categories',
+    languages: 'Languages',
+    searchDocs: 'Search documentation',
+    noSearchResults: 'No documents match your search.',
+    onThisPage: 'On this page',
     notFoundTitle: 'Page not found',
     notFoundBody:
       'The document you are looking for does not exist or has moved.',
     backHome: 'Back to home',
   },
   km: {
+    skipToContent: 'រំលងទៅមាតិកា',
     openNav: 'បើកម៉ឺនុយ',
     closeNav: 'បិទម៉ឺនុយ',
     switchToLight: 'ប្តូរទៅផ្ទៃពណ៌ភ្លឺ',
@@ -113,13 +128,19 @@ export const ui: Localized<UIStrings> = {
     switchLanguage: 'Switch to English',
     navAriaLabel: 'ឯកសារ',
     eyebrow: 'ឯកសារ',
-    heroTitle: 'រូបតំណាងចលនា និងឧបករណ៍រចនា ជាមួយឯកសារពេញលេញ។',
+    heroTitle: 'ឧបករណ៍ប្រើប្រាស់ ជាមួយឯកសារច្បាស់លាស់។',
     heroLede:
-      'មគ្គុទេសក៍ជាក់ស្តែងសម្រាប់ Iconly, IcoMoon, Taste Skill និង Its Hover ដែលរៀបចំតាមប្រភេទ។ សូមជ្រើសរើសប្រធានបទខាងក្រោមដើម្បីចាប់ផ្តើម។',
+      'មគ្គុទេសក៍ជាក់ស្តែងសម្រាប់ការអភិវឌ្ឍ ការរចនា និងឧបករណ៍ប្រព័ន្ធ ដែលរៀបចំឱ្យងាយស្រួលប្រើ។',
     links: 'តំណភ្ជាប់',
     doc: 'ឯកសារ',
     docs: 'ឯកសារ',
     read: 'អាន',
+    libraryIndex: 'បញ្ជីបណ្ណាល័យ',
+    categories: 'ប្រភេទ',
+    languages: 'ភាសា',
+    searchDocs: 'ស្វែងរកឯកសារ',
+    noSearchResults: 'គ្មានឯកសារដែលត្រូវនឹងការស្វែងរករបស់អ្នកទេ។',
+    onThisPage: 'នៅលើទំព័រនេះ',
     notFoundTitle: 'រកមិនឃើញទំព័រ',
     notFoundBody: 'ឯកសារដែលអ្នកកំពុងស្វែងរកមិនមាន ឬត្រូវបានផ្លាស់ទីហើយ។',
     backHome: 'ត្រឡប់ទៅទំព័រដើម',
