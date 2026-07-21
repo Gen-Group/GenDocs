@@ -3,6 +3,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Menu01Icon, Cancel01Icon } from '@hugeicons/core-free-icons'
 import ThemeToggle from './ThemeToggle'
 import LanguageToggle from './LanguageToggle'
+import LiquidGlass from './LiquidGlass'
 import { ui, useLang } from '../i18n'
 
 interface HeaderProps {
@@ -38,10 +39,10 @@ export default function Header({ navOpen, onToggleNav, navId }: HeaderProps) {
       </Link>
 
       <div className="header__spacer" />
-      <div className="header__actions">
+      <LiquidGlass className="header__actions">
         <LanguageToggle />
         <ThemeToggle />
-      </div>
+      </LiquidGlass>
     </header>
   )
 }

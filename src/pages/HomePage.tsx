@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowRight01Icon } from '@hugeicons/core-free-icons'
+import LiquidGlass from '../components/LiquidGlass'
 import { docsByCategory } from '../content'
 import { pick, ui, useLang } from '../i18n'
 
@@ -18,7 +19,11 @@ export default function HomePage() {
           <h1 className="hero__title">{t.heroTitle}</h1>
           <p className="hero__lede">{t.heroLede}</p>
         </div>
-        <aside className="hero__index" aria-label={t.libraryIndex}>
+        <LiquidGlass
+          as="aside"
+          className="hero__index"
+          aria-label={t.libraryIndex}
+        >
           <p className="hero__index-title">{t.libraryIndex}</p>
           <dl>
             <div>
@@ -34,7 +39,7 @@ export default function HomePage() {
               <dd>EN / ខ្មែរ</dd>
             </div>
           </dl>
-        </aside>
+        </LiquidGlass>
       </section>
 
       <div className="catalog">
