@@ -6415,4 +6415,197 @@ class _CounterViewState extends State&lt;CounterView&gt; {
       ),
     },
   },
+  {
+    id: 'doc-20',
+    slug: 'flutter-ui-explained',
+    title: {
+      en: 'Flutter UI Explained: From Widgets to Complete Apps',
+      km: 'ពន្យល់ Flutter UI៖ ពី Widgets ទៅកម្មវិធីពេញលេញ',
+    },
+    categoryId: 'flutter-development',
+    body: {
+      en: (
+        <StaticDoc
+          html={`<p class="doc__lede">Flutter builds interfaces by composing widgets. A widget is an immutable description of what part of the UI should look like for the current configuration and state. Flutter can rebuild those descriptions frequently, compare the result with the existing tree, and update only the underlying parts that changed.</p><div class="doc__note">The official <a href="https://docs.flutter.dev/ui" target="_blank" rel="noopener noreferrer">Building user interfaces with Flutter</a> page is both an introduction and a map of the complete UI documentation. This guide explains its main ideas and shows what to learn next.</div><h2>1. The Flutter UI mental model</h2><p>Think of the interface as a tree. The root is passed to <code>runApp()</code>; each widget describes smaller child widgets until Flutter reaches objects that perform layout, painting, and hit testing.</p><ul><li><strong>Widget:</strong> an immutable configuration such as <code>Text</code>, <code>Padding</code>, or a custom screen.</li><li><strong>Element:</strong> the live connection between a widget and its position in the tree. It preserves identity between rebuilds.</li><li><strong>Render object:</strong> the lower-level object that calculates geometry, paints pixels, and participates in hit testing.</li></ul><p>You normally write widgets. Flutter manages the element and render trees. This is why creating new widget objects during <code>build()</code> is expected and inexpensive.</p><h2>2. Start the tree with runApp</h2><pre><code>import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Learning UI',
+      theme: ThemeData(
+        colorSchemeSeed: Colors.deepOrange,
+        useMaterial3: true,
+      ),
+      home: const LearningScreen(),
+    );
+  }
+}</code></pre><p><code>MaterialApp</code> supplies important app-level behavior such as theming, text direction, localization support, and a navigator. For an iOS-centered visual system, Flutter also includes <code>CupertinoApp</code> and Cupertino components. Choose the design system that matches the product instead of mixing both without a reason.</p><h2>3. Compose basic widgets</h2><p>Flutter has no HTML tags or CSS layout engine. You create visible content and layout using widgets:</p><ul><li><code>Text</code>, <code>Icon</code>, and <code>Image</code> display content.</li><li><code>Row</code> and <code>Column</code> use a flex-style horizontal or vertical layout.</li><li><code>Stack</code> layers children; <code>Positioned</code> places a child relative to its edges.</li><li><code>Container</code> combines decoration, padding, margins, constraints, and transforms.</li><li><code>Expanded</code> or <code>Flexible</code> controls how a child consumes remaining flex space.</li><li><code>ListView</code> and <code>GridView</code> provide scrolling collections.</li></ul><p>Prefer small, named widgets over one very large <code>build()</code> method. Passing widgets into other widgets makes reusable composition possible.</p><h2>4. Use Scaffold for a Material screen</h2><pre><code>class LearningScreen extends StatelessWidget {
+  const LearningScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Flutter UI'),
+        actions: [
+          IconButton(
+            tooltip: 'Search lessons',
+            onPressed: () {},
+            icon: const Icon(Icons.search),
+          ),
+        ],
+      ),
+      body: const SafeArea(
+        child: Center(
+          child: Text('Compose widgets to build a screen.'),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Add lesson',
+        onPressed: () {},
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre><p><code>Scaffold</code> places common Material regions such as an app bar, page body, drawer, bottom navigation, snackbars, and a floating action button. <code>SafeArea</code> keeps important content away from display cutouts and system overlays.</p><h2>5. Understand StatelessWidget and StatefulWidget</h2><ul><li>Use <code>StatelessWidget</code> when the output depends only on constructor values and inherited data.</li><li>Use <code>StatefulWidget</code> when the widget owns data that changes while it remains in the tree.</li><li>The <code>StatefulWidget</code> object is still immutable. Its separate <code>State</code> object persists between builds.</li><li>Call <code>setState()</code> after changing local state so Flutter schedules another build.</li></ul><pre><code>class FavoriteButton extends StatefulWidget {
+  const FavoriteButton({super.key});
+
+  @override
+  State&lt;FavoriteButton&gt; createState() =&gt; _FavoriteButtonState();
+}
+
+class _FavoriteButtonState extends State&lt;FavoriteButton&gt; {
+  bool selected = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: selected ? 'Remove favorite' : 'Add favorite',
+      onPressed: () =&gt; setState(() =&gt; selected = !selected),
+      icon: Icon(selected ? Icons.favorite : Icons.favorite_border),
+    );
+  }
+}</code></pre><p>Keep <code>build()</code> fast and free of side effects. Do not start network requests, write files, or mutate shared data from it because Flutter can call it many times.</p><h2>6. Let data flow down and events flow up</h2><p>A reusable presentation widget receives data through final constructor fields and reports user actions through callbacks. The parent owns the changing value, passes the current value down, and handles the callback.</p><pre><code>class LessonTile extends StatelessWidget {
+  const LessonTile({
+    required this.title,
+    required this.completed,
+    required this.onChanged,
+    super.key,
+  });
+
+  final String title;
+  final bool completed;
+  final ValueChanged&lt;bool?&gt; onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return CheckboxListTile(
+      title: Text(title),
+      value: completed,
+      onChanged: onChanged,
+    );
+  }
+}</code></pre><p>This separation keeps leaf widgets simple. Move state higher only when several widgets need it; choose a larger state-management approach when local callbacks become difficult to maintain.</p><h2>7. Handle input and gestures</h2><p>Built-in controls such as <code>FilledButton</code>, <code>IconButton</code>, switches, and text fields already provide visual states, keyboard behavior, and accessibility semantics. Use <code>GestureDetector</code> for custom tap, drag, scale, or long-press behavior when a semantic control does not fit.</p><div class="doc__note">If an element behaves like a button, prefer a real button widget. A plain <code>GestureDetector</code> around a decorated container needs extra work for focus, keyboard activation, hover, pressed states, and screen readers.</div><h2>8. Lifecycle and keys</h2><p>A <code>State</code> object receives lifecycle callbacks:</p><ul><li><code>initState()</code> runs once when the state is inserted.</li><li><code>didChangeDependencies()</code> runs when an inherited dependency changes.</li><li><code>didUpdateWidget()</code> runs when the parent supplies a new widget configuration at the same location.</li><li><code>dispose()</code> releases controllers, focus nodes, streams, and other resources.</li></ul><p>Keys help Flutter match widgets with existing elements when siblings move, appear, or disappear. Use a stable <code>ValueKey</code> based on item identity for reorderable or stateful list rows. Use <code>GlobalKey</code> only for the uncommon case that needs access across the tree.</p><h2>9. The major Flutter UI learning areas</h2><ul><li><strong>Layout and scrolling:</strong> constraints, flex layouts, lists, grids, slivers, and scroll effects.</li><li><strong>Adaptive and responsive design:</strong> <code>SafeArea</code>, <code>MediaQuery</code>, large screens, foldables, different input devices, and accessibility settings.</li><li><strong>Design and theming:</strong> Material 3, Cupertino, shared themes, typography, custom fonts, and graphics.</li><li><strong>Interactivity:</strong> gestures, forms, validation, focus, keyboard shortcuts, and feedback such as snackbars.</li><li><strong>Assets and media:</strong> bundled assets, network images, placeholders, video, and build-time asset transforms.</li><li><strong>Navigation:</strong> routes, tabs, drawers, passing and returning data, deep links, and web URL strategies.</li><li><strong>Animation:</strong> implicit animation, explicit controllers, hero transitions, route transitions, and physics.</li><li><strong>Accessibility and internationalization:</strong> semantics, assistive technologies, testing, localization, and right-to-left layouts.</li></ul><h2>10. Recommended learning order</h2><ol><li>Build a static screen using <code>Scaffold</code>, text, icons, rows, columns, and spacing.</li><li>Learn constraints, then build scrolling lists and grids.</li><li>Add buttons, text input, validation, focus, and local state.</li><li>Split the screen into reusable presentation widgets with data-down and callback-up flow.</li><li>Add navigation between a list and detail screen.</li><li>Apply a shared theme and support dark mode.</li><li>Adapt navigation and layout for narrow and wide windows.</li><li>Add semantics, large-text support, keyboard use, and widget tests.</li><li>Add animation last, after the interface works without it.</li></ol><h2>UI review checklist</h2><ul><li>The widget hierarchy is understandable and large screens are split into focused widgets.</li><li>Scrollable content does not overflow and constraints are intentional.</li><li>State has one clear owner and <code>build()</code> has no side effects.</li><li>Interactive elements have tooltips or labels, focus behavior, and adequate touch targets.</li><li>The design works with large text, dark mode, screen readers, keyboard input, and reduced motion.</li><li>Phone, tablet, desktop, landscape, and web-width layouts remain usable.</li></ul><div class="doc__refs"><h2>Official Flutter UI references</h2><ul><li><a href="https://docs.flutter.dev/ui" target="_blank" rel="noopener noreferrer">Building user interfaces with Flutter</a></li><li><a href="https://docs.flutter.dev/ui/widgets" target="_blank" rel="noopener noreferrer">Widget catalog</a></li><li><a href="https://docs.flutter.dev/ui/layout" target="_blank" rel="noopener noreferrer">Layouts</a></li><li><a href="https://docs.flutter.dev/ui/interactivity" target="_blank" rel="noopener noreferrer">Interactivity</a></li><li><a href="https://docs.flutter.dev/ui/navigation" target="_blank" rel="noopener noreferrer">Navigation and routing</a></li><li><a href="https://docs.flutter.dev/ui/adaptive-responsive" target="_blank" rel="noopener noreferrer">Adaptive and responsive design</a></li><li><a href="https://docs.flutter.dev/ui/accessibility-and-internationalization/accessibility" target="_blank" rel="noopener noreferrer">Accessibility</a></li></ul></div>`}
+        />
+      ),
+      km: (
+        <StaticDoc
+          html={`<p class="doc__lede">Flutter បង្កើត interface ដោយផ្គុំ widgets។ Widget គឺជា description ដែលមិនអាចប្ដូរផ្ទាល់ ដើម្បីប្រាប់ថាផ្នែកមួយនៃ UI គួរមានរូបរាងបែបណា តាម configuration និង state បច្ចុប្បន្ន។ Flutter អាច rebuild descriptions ទាំងនេះញឹកញាប់ ប្រៀបធៀបជាមួយ tree ដែលមាន ហើយ update តែផ្នែកខាងក្រោមដែលបានផ្លាស់ប្ដូរ។</p><div class="doc__note">ទំព័រផ្លូវការ <a href="https://docs.flutter.dev/ui" target="_blank" rel="noopener noreferrer">Building user interfaces with Flutter</a> គឺទាំងសេចក្តីផ្តើម និងផែនទីនៃ Flutter UI documentation ទាំងមូល។ មេរៀននេះពន្យល់គំនិតសំខាន់ៗ និងបង្ហាញអ្វីដែលគួររៀនបន្ទាប់។</div><h2>1. គំនិតមូលដ្ឋានរបស់ Flutter UI</h2><p>គិតថា interface ជា tree មួយ។ Root ត្រូវបញ្ជូនទៅ <code>runApp()</code> ហើយ widget នីមួយៗពណ៌នា child widgets តូចជាងមុន រហូតដល់ Flutter ទៅដល់ objects ដែលធ្វើ layout, painting និង hit testing។</p><ul><li><strong>Widget៖</strong> immutable configuration ដូចជា <code>Text</code>, <code>Padding</code> ឬ custom screen។</li><li><strong>Element៖</strong> ទំនាក់ទំនងដែលកំពុងដំណើរការរវាង widget និងទីតាំងរបស់វាក្នុង tree។ វារក្សា identity រវាង rebuilds។</li><li><strong>Render object៖</strong> lower-level object ដែលគណនា geometry, paint pixels និងចូលរួមក្នុង hit testing។</li></ul><p>ជាទូទៅអ្នកសរសេរ widgets។ Flutter គ្រប់គ្រង element និង render trees។ ដូច្នេះការបង្កើត widget objects ថ្មីក្នុង <code>build()</code> គឺជារឿងធម្មតា និងចំណាយតិច។</p><h2>2. ចាប់ផ្តើម tree ដោយ runApp</h2><pre><code>import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Learning UI',
+      theme: ThemeData(
+        colorSchemeSeed: Colors.deepOrange,
+        useMaterial3: true,
+      ),
+      home: const LearningScreen(),
+    );
+  }
+}</code></pre><p><code>MaterialApp</code> ផ្តល់ app-level behavior សំខាន់ៗដូចជា theming, text direction, localization support និង navigator។ សម្រាប់ iOS-centered visual system Flutter ក៏មាន <code>CupertinoApp</code> និង Cupertino components។ ជ្រើស design system ដែលត្រូវនឹង product ហើយកុំលាយទាំងពីរដោយគ្មានហេតុផល។</p><h2>3. ផ្គុំ basic widgets</h2><p>Flutter មិនមាន HTML tags ឬ CSS layout engine ទេ។ អ្នកបង្កើត content និង layout ដោយ widgets៖</p><ul><li><code>Text</code>, <code>Icon</code> និង <code>Image</code> បង្ហាញ content។</li><li><code>Row</code> និង <code>Column</code> ប្រើ flex-style layout ផ្ដេក ឬបញ្ឈរ។</li><li><code>Stack</code> ដាក់ children ជាស្រទាប់ ហើយ <code>Positioned</code> កំណត់ទីតាំង child តាម edges។</li><li><code>Container</code> រួមបញ្ចូល decoration, padding, margins, constraints និង transforms។</li><li><code>Expanded</code> ឬ <code>Flexible</code> គ្រប់គ្រងរបៀបដែល child ប្រើ flex space ដែលនៅសល់។</li><li><code>ListView</code> និង <code>GridView</code> ផ្តល់ scrolling collections។</li></ul><p>គួរបំបែកជា widgets តូចៗមានឈ្មោះ ជំនួស <code>build()</code> ធំមួយ។ ការបញ្ជូន widgets ទៅ widgets ផ្សេង ធ្វើឱ្យ reusable composition អាចធ្វើបាន។</p><h2>4. ប្រើ Scaffold សម្រាប់ Material screen</h2><pre><code>class LearningScreen extends StatelessWidget {
+  const LearningScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Flutter UI'),
+        actions: [
+          IconButton(
+            tooltip: 'Search lessons',
+            onPressed: () {},
+            icon: const Icon(Icons.search),
+          ),
+        ],
+      ),
+      body: const SafeArea(
+        child: Center(
+          child: Text('Compose widgets to build a screen.'),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Add lesson',
+        onPressed: () {},
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre><p><code>Scaffold</code> រៀបចំ Material regions ដូចជា app bar, page body, drawer, bottom navigation, snackbars និង floating action button។ <code>SafeArea</code> រក្សា content សំខាន់ឱ្យឆ្ងាយពី display cutouts និង system overlays។</p><h2>5. យល់ StatelessWidget និង StatefulWidget</h2><ul><li>ប្រើ <code>StatelessWidget</code> ពេល output អាស្រ័យតែលើ constructor values និង inherited data។</li><li>ប្រើ <code>StatefulWidget</code> ពេល widget កាន់កាប់ data ដែលផ្លាស់ប្ដូរ ខណៈវានៅក្នុង tree។</li><li><code>StatefulWidget</code> object នៅតែ immutable។ <code>State</code> object ដាច់ដោយឡែករបស់វារក្សាទុករវាង builds។</li><li>ហៅ <code>setState()</code> បន្ទាប់ពីកែ local state ដើម្បីឱ្យ Flutter schedule build ថ្មី។</li></ul><pre><code>class FavoriteButton extends StatefulWidget {
+  const FavoriteButton({super.key});
+
+  @override
+  State&lt;FavoriteButton&gt; createState() =&gt; _FavoriteButtonState();
+}
+
+class _FavoriteButtonState extends State&lt;FavoriteButton&gt; {
+  bool selected = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: selected ? 'Remove favorite' : 'Add favorite',
+      onPressed: () =&gt; setState(() =&gt; selected = !selected),
+      icon: Icon(selected ? Icons.favorite : Icons.favorite_border),
+    );
+  }
+}</code></pre><p>រក្សា <code>build()</code> ឱ្យលឿន និងគ្មាន side effects។ កុំចាប់ផ្តើម network request, សរសេរឯកសារ ឬ mutate shared data ពីទីនោះ ព្រោះ Flutter អាចហៅវាច្រើនដង។</p><h2>6. ឱ្យ data ចុះក្រោម និង events ឡើងលើ</h2><p>Reusable presentation widget ទទួល data តាម final constructor fields ហើយរាយការណ៍ user actions តាម callbacks។ Parent កាន់កាប់ changing value, បញ្ជូន current value ចុះក្រោម និង handle callback។</p><pre><code>class LessonTile extends StatelessWidget {
+  const LessonTile({
+    required this.title,
+    required this.completed,
+    required this.onChanged,
+    super.key,
+  });
+
+  final String title;
+  final bool completed;
+  final ValueChanged&lt;bool?&gt; onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return CheckboxListTile(
+      title: Text(title),
+      value: completed,
+      onChanged: onChanged,
+    );
+  }
+}</code></pre><p>ការបែងចែកនេះធ្វើឱ្យ leaf widgets សាមញ្ញ។ លើក state ឡើងខ្ពស់តែពេល widgets ច្រើនត្រូវការវា ហើយជ្រើស state-management approach ធំជាងមុន ពេល local callbacks ពិបាកថែទាំ។</p><h2>7. គ្រប់គ្រង input និង gestures</h2><p>Built-in controls ដូចជា <code>FilledButton</code>, <code>IconButton</code>, switches និង text fields មាន visual states, keyboard behavior និង accessibility semantics ស្រាប់។ ប្រើ <code>GestureDetector</code> សម្រាប់ custom tap, drag, scale ឬ long-press ពេល semantic control មិនសម។</p><div class="doc__note">ប្រសិនបើ element មាន behavior ដូច button គួរប្រើ button widget ពិត។ <code>GestureDetector</code> ជុំវិញ decorated container ត្រូវការការងារបន្ថែមសម្រាប់ focus, keyboard activation, hover, pressed states និង screen readers។</div><h2>8. Lifecycle និង keys</h2><p><code>State</code> object ទទួល lifecycle callbacks៖</p><ul><li><code>initState()</code> រត់ម្តង ពេល state ត្រូវបានដាក់ចូល។</li><li><code>didChangeDependencies()</code> រត់ពេល inherited dependency ផ្លាស់ប្ដូរ។</li><li><code>didUpdateWidget()</code> រត់ពេល parent ផ្តល់ widget configuration ថ្មីនៅទីតាំងដូចគ្នា។</li><li><code>dispose()</code> release controllers, focus nodes, streams និង resources ផ្សេងទៀត។</li></ul><p>Keys ជួយ Flutter ផ្គូផ្គង widgets ជាមួយ elements ដែលមាន ពេល siblings ផ្លាស់ទី បង្ហាញ ឬបាត់។ ប្រើ stable <code>ValueKey</code> តាម item identity សម្រាប់ reorderable ឬ stateful list rows។ ប្រើ <code>GlobalKey</code> តែករណីកម្រដែលត្រូវ access ឆ្លងកាត់ tree។</p><h2>9. ផ្នែកសំខាន់ៗសម្រាប់រៀន Flutter UI</h2><ul><li><strong>Layout និង scrolling៖</strong> constraints, flex layouts, lists, grids, slivers និង scroll effects។</li><li><strong>Adaptive និង responsive design៖</strong> <code>SafeArea</code>, <code>MediaQuery</code>, large screens, foldables, input devices និង accessibility settings។</li><li><strong>Design និង theming៖</strong> Material 3, Cupertino, shared themes, typography, custom fonts និង graphics។</li><li><strong>Interactivity៖</strong> gestures, forms, validation, focus, keyboard shortcuts និង feedback ដូចជា snackbars។</li><li><strong>Assets និង media៖</strong> bundled assets, network images, placeholders, video និង build-time asset transforms។</li><li><strong>Navigation៖</strong> routes, tabs, drawers, passing/returning data, deep links និង web URL strategies។</li><li><strong>Animation៖</strong> implicit animation, explicit controllers, hero transitions, route transitions និង physics។</li><li><strong>Accessibility និង internationalization៖</strong> semantics, assistive technologies, testing, localization និង right-to-left layouts។</li></ul><h2>10. លំដាប់រៀនដែលណែនាំ</h2><ol><li>បង្កើត static screen ដោយ <code>Scaffold</code>, text, icons, rows, columns និង spacing។</li><li>រៀន constraints បន្ទាប់មកបង្កើត scrolling lists និង grids។</li><li>បន្ថែម buttons, text input, validation, focus និង local state។</li><li>បំបែក screen ជា reusable presentation widgets ដោយ data-down និង callback-up flow។</li><li>បន្ថែម navigation រវាង list និង detail screen។</li><li>ប្រើ shared theme និងគាំទ្រ dark mode។</li><li>កែ navigation និង layout សម្រាប់ narrow និង wide windows។</li><li>បន្ថែម semantics, large-text support, keyboard use និង widget tests។</li><li>បន្ថែម animation ចុងក្រោយ បន្ទាប់ពី interface ដំណើរការល្អដោយគ្មានវា។</li></ol><h2>បញ្ជីពិនិត្យ UI</h2><ul><li>Widget hierarchy ងាយយល់ ហើយ large screens ត្រូវបានបំបែកជា focused widgets។</li><li>Scrollable content មិន overflow ហើយ constraints មានគោលបំណងច្បាស់។</li><li>State មាន owner ច្បាស់មួយ ហើយ <code>build()</code> គ្មាន side effects។</li><li>Interactive elements មាន tooltips ឬ labels, focus behavior និង touch targets គ្រប់គ្រាន់។</li><li>Design ដំណើរការជាមួយ large text, dark mode, screen readers, keyboard input និង reduced motion។</li><li>Phone, tablet, desktop, landscape និង web-width layouts នៅតែប្រើបាន។</li></ul><div class="doc__refs"><h2>ឯកសារយោង Flutter UI ផ្លូវការ</h2><ul><li><a href="https://docs.flutter.dev/ui" target="_blank" rel="noopener noreferrer">Building user interfaces with Flutter</a></li><li><a href="https://docs.flutter.dev/ui/widgets" target="_blank" rel="noopener noreferrer">Widget catalog</a></li><li><a href="https://docs.flutter.dev/ui/layout" target="_blank" rel="noopener noreferrer">Layouts</a></li><li><a href="https://docs.flutter.dev/ui/interactivity" target="_blank" rel="noopener noreferrer">Interactivity</a></li><li><a href="https://docs.flutter.dev/ui/navigation" target="_blank" rel="noopener noreferrer">Navigation និង routing</a></li><li><a href="https://docs.flutter.dev/ui/adaptive-responsive" target="_blank" rel="noopener noreferrer">Adaptive និង responsive design</a></li><li><a href="https://docs.flutter.dev/ui/accessibility-and-internationalization/accessibility" target="_blank" rel="noopener noreferrer">Accessibility</a></li></ul></div>`}
+        />
+      ),
+    },
+  },
 ]
