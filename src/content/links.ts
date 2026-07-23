@@ -6,6 +6,7 @@ export const links: ExternalLink[] = [
   { title: 'Developer - Chy Devit', url: 'https://github.com/chydevit' },
   { title: 'Lafys - Hero Page', url: 'https://lafys.com/posts/hero-page' },
   { title: 'Pencil', url: 'https://www.pen.dev' },
+  { title: 'Canvas UI', url: 'https://canvasui.dev/' },
   { title: 'HeroUI', url: 'https://heroui.com' },
   { title: 'Iconly', url: 'https://iconly.pro' },
   { title: 'IcoMoon', url: 'https://icomoon.io' },

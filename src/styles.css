@@ -1,6 +1,6 @@
 /* ============================================================
    GenDocs - editorial docs design system
-   Palette lock: cool neutrals + single GenNal teal accent
+   Palette lock: cool neutrals + single GenDocs burnt-orange accent
    Theme: light / dark via [data-theme] + prefers-color-scheme
    ============================================================ */
 
@@ -17,11 +17,11 @@
   --border-strong: #c1cecf;
 
   /* accent - GenNal teal (locked, whole page) */
-  --accent: #087d88;
-  --accent-hover: #05636c;
-  --accent-tint: rgba(8, 125, 136, 0.1);
-  --accent-strong-tint: rgba(8, 125, 136, 0.18);
-  --on-accent: #f7ffff;
+  --accent: #c64f22;
+  --accent-hover: #9f3b17;
+  --accent-tint: rgba(198, 79, 34, 0.1);
+  --accent-strong-tint: rgba(198, 79, 34, 0.17);
+  --on-accent: #fffaf7;
 
   /* liquid-glass material */
   --glass-fill: rgba(252, 253, 251, 0.54);
@@ -65,11 +65,11 @@
     --text-faint: #737e80;
     --border: #293133;
     --border-strong: #3a4547;
-    --accent: #45cbd4;
-    --accent-hover: #7cdee4;
-    --accent-tint: rgba(69, 203, 212, 0.13);
-    --accent-strong-tint: rgba(69, 203, 212, 0.22);
-    --on-accent: #071719;
+    --accent: #ed7a48;
+    --accent-hover: #f39a70;
+    --accent-tint: rgba(237, 122, 72, 0.13);
+    --accent-strong-tint: rgba(237, 122, 72, 0.2);
+    --on-accent: #271008;
     --glass-fill: rgba(28, 36, 38, 0.56);
     --glass-highlight: rgba(255, 255, 255, 0.2);
     --glass-glow: rgba(255, 255, 255, 0.17);
@@ -90,11 +90,11 @@
   --text-faint: #737e80;
   --border: #293133;
   --border-strong: #3a4547;
-  --accent: #45cbd4;
-  --accent-hover: #7cdee4;
-  --accent-tint: rgba(69, 203, 212, 0.13);
-  --accent-strong-tint: rgba(69, 203, 212, 0.22);
-  --on-accent: #071719;
+  --accent: #ed7a48;
+  --accent-hover: #f39a70;
+  --accent-tint: rgba(237, 122, 72, 0.13);
+  --accent-strong-tint: rgba(237, 122, 72, 0.2);
+  --on-accent: #271008;
   --glass-fill: rgba(28, 36, 38, 0.56);
   --glass-highlight: rgba(255, 255, 255, 0.2);
   --glass-glow: rgba(255, 255, 255, 0.17);
