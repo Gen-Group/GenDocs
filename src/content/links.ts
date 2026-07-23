@@ -20,4 +20,8 @@ export const links: ExternalLink[] = [
     title: 'Cupertino Native Better',
     url: 'https://pub.dev/packages/cupertino_native_better',
   },
+  {
+    title: 'Learn Flutter UI',
+    url: 'https://docs.flutter.dev/ui',
+  },
 ]

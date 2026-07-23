@@ -585,24 +585,33 @@ Lottie.asset(
           </p>
 
           <h2>Installation</h2>
-          <p>Install the default frontend design skill:</p>
+          <p>Install every skill in the Taste Skill repository:</p>
+          <pre>
+            <code>npx skills add Leonxlnx/taste-skill</code>
+          </pre>
+          <p>To install the complete bundle specifically for Codex:</p>
+          <pre>
+            <code>npx skills add Leonxlnx/taste-skill -a codex</code>
+          </pre>
+          <p>Or install only the default frontend design skill:</p>
           <pre>
             <code>npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"</code>
           </pre>
-          <p>After installation, restart your AI coding assistant.</p>
+          <div className="doc__note">
+            The default <code>design-taste-frontend</code> install currently
+            uses the experimental v2 rules. Install{' '}
+            <code>design-taste-frontend-v1</code> only when an existing workflow
+            requires the original behavior.
+          </div>
 
           <h2>Verify installation</h2>
           <p>
-            Your project should contain a <code>SKILL.md</code> file:
+            The installer reports the destination and selected skill. Depending
+            on the agent and install scope, the <code>SKILL.md</code> file can
+            live inside the project or the agent&apos;s skills directory. In
+            Codex, open the skills list and confirm that{' '}
+            <code>design-taste-frontend</code> is available.
           </p>
-          <pre>
-            <code>{`project/
-├── app/
-├── src/
-├── public/
-├── package.json
-└── SKILL.md`}</code>
-          </pre>
 
           <h2>Basic usage</h2>
           <p>
@@ -620,6 +629,29 @@ Requirements:
 - Modern typography`}</code>
           </pre>
 
+          <h2>Learn with a four-step workflow</h2>
+          <ol>
+            <li>
+              <strong>Write the brief:</strong> name the page type, product,
+              audience, mood, references, and patterns to avoid.
+            </li>
+            <li>
+              <strong>Choose one primary skill:</strong> start with{' '}
+              <code>design-taste-frontend</code> for a new landing page or
+              portfolio, or <code>redesign-existing-projects</code> for an
+              existing interface.
+            </li>
+            <li>
+              <strong>Ask for a complete build:</strong> include responsive
+              behavior, real content, interaction states, and accessibility in
+              the request.
+            </li>
+            <li>
+              <strong>Review the result:</strong> check hierarchy, typography,
+              contrast, small-screen layout, keyboard use, and loading states.
+            </li>
+          </ol>
+
           <h2>Best practices</h2>
           <ul>
             <li>Give clear project requirements.</li>
@@ -635,19 +667,23 @@ Requirements:
               <code>design-taste-frontend</code> - general frontend design
             </li>
             <li>
-              <code>redesign</code> - improve existing websites
+              <code>design-taste-frontend-v1</code> - original stable behavior
+            </li>
+            <li>
+              <code>redesign-existing-projects</code> - improve existing
+              websites
             </li>
             <li>
               <code>image-to-code</code> - convert UI images into code
             </li>
             <li>
-              <code>minimalist</code> - minimal design style
+              <code>minimalist-ui</code> - minimal editorial interfaces
             </li>
             <li>
-              <code>brutalist</code> - brutalist web design
+              <code>industrial-brutalist-ui</code> - brutalist web design
             </li>
             <li>
-              <code>dashboard</code> - dashboard layouts
+              <code>gpt-taste</code> - stricter direction for GPT and Codex
             </li>
           </ul>
 
@@ -702,24 +738,32 @@ Requirements:
           </p>
 
           <h2>ការដំឡើង</h2>
-          <p>ដំឡើង skill រចនា frontend លំនាំដើម៖</p>
+          <p>ដំឡើង skills ទាំងអស់ពី Taste Skill repository៖</p>
+          <pre>
+            <code>npx skills add Leonxlnx/taste-skill</code>
+          </pre>
+          <p>ដំឡើង full bundle សម្រាប់ Codex ជាពិសេស៖</p>
+          <pre>
+            <code>npx skills add Leonxlnx/taste-skill -a codex</code>
+          </pre>
+          <p>ឬដំឡើងតែ frontend design skill លំនាំដើម៖</p>
           <pre>
             <code>npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"</code>
           </pre>
-          <p>បន្ទាប់ពីដំឡើងរួច សូមចាប់ផ្តើម AI coding assistant របស់អ្នកឡើងវិញ។</p>
+          <div className="doc__note">
+            ការដំឡើង <code>design-taste-frontend</code> លំនាំដើមបច្ចុប្បន្នប្រើ
+            rules របស់ v2 experimental។ ដំឡើង{' '}
+            <code>design-taste-frontend-v1</code> តែពេល workflow ចាស់ត្រូវការ
+            behavior ដើមប៉ុណ្ណោះ។
+          </div>
 
           <h2>ផ្ទៀងផ្ទាត់ការដំឡើង</h2>
           <p>
-            គម្រោងរបស់អ្នកគួរតែមានឯកសារ <code>SKILL.md</code>៖
+            Installer នឹងប្រាប់ destination និង skill ដែលបានជ្រើស។ តាម agent
+            និង install scope ឯកសារ <code>SKILL.md</code> អាចនៅក្នុង project ឬ
+            agent skills directory។ ក្នុង Codex សូមបើក skills list ហើយបញ្ជាក់ថា{' '}
+            <code>design-taste-frontend</code> អាចប្រើបាន។
           </p>
-          <pre>
-            <code>{`project/
-├── app/
-├── src/
-├── public/
-├── package.json
-└── SKILL.md`}</code>
-          </pre>
 
           <h2>ការប្រើប្រាស់ជាមូលដ្ឋាន</h2>
           <p>
@@ -737,6 +781,28 @@ Requirements:
 - Modern typography`}</code>
           </pre>
 
+          <h2>រៀនតាម workflow បួនជំហាន</h2>
+          <ol>
+            <li>
+              <strong>សរសេរ brief៖</strong> បញ្ជាក់ page type, product,
+              audience, mood, references និង patterns ដែលមិនចង់បាន។
+            </li>
+            <li>
+              <strong>ជ្រើស primary skill មួយ៖</strong> ប្រើ{' '}
+              <code>design-taste-frontend</code> សម្រាប់ landing page ឬ
+              portfolio ថ្មី និង <code>redesign-existing-projects</code> សម្រាប់
+              interface ដែលមានស្រាប់។
+            </li>
+            <li>
+              <strong>ស្នើសុំ complete build៖</strong> បញ្ចូល responsive
+              behavior, real content, interaction states និង accessibility។
+            </li>
+            <li>
+              <strong>Review លទ្ធផល៖</strong> ពិនិត្យ hierarchy, typography,
+              contrast, small-screen layout, keyboard use និង loading states។
+            </li>
+          </ol>
+
           <h2>ការអនុវត្តល្អ</h2>
           <ul>
             <li>ផ្តល់តម្រូវការគម្រោងឱ្យច្បាស់លាស់។</li>
@@ -752,19 +818,22 @@ Requirements:
               <code>design-taste-frontend</code> - ការរចនា frontend ទូទៅ
             </li>
             <li>
-              <code>redesign</code> - កែលម្អគេហទំព័រដែលមានស្រាប់
+              <code>design-taste-frontend-v1</code> - original behavior
+            </li>
+            <li>
+              <code>redesign-existing-projects</code> - កែលម្អគេហទំព័រដែលមានស្រាប់
             </li>
             <li>
               <code>image-to-code</code> - បំប្លែងរូបភាព UI ទៅជាកូដ
             </li>
             <li>
-              <code>minimalist</code> - រចនាប័ទ្មសាមញ្ញ
+              <code>minimalist-ui</code> - minimal editorial interfaces
             </li>
             <li>
-              <code>brutalist</code> - ការរចនាគេហទំព័របែប brutalist
+              <code>industrial-brutalist-ui</code> - brutalist web design
             </li>
             <li>
-              <code>dashboard</code> - ប្លង់ផ្ទាំងគ្រប់គ្រង
+              <code>gpt-taste</code> - direction តឹងរ៉ឹងសម្រាប់ GPT និង Codex
             </li>
           </ul>
 
@@ -6133,6 +6202,215 @@ void main() {
           html={
             '<p class="doc__lede">Canvas UI គឺជា open-source library សម្រាប់បង្កើត interface components បែបច្នៃប្រឌិត ដោយរួមបញ្ចូល HTML ពិតជាមួយ canvas និង WebGL effects។ វាផ្តល់ source files ដាច់ដោយឡែកសម្រាប់ React, Vue, Svelte និង vanilla TypeScript ដែលមិនត្រូវការ framework។</p><div class="doc__note">HTML-in-canvas effects មួយចំនួនប្រើមុខងារសាកល្បងរបស់ Chrome។ Browser ដែលមិនគាំទ្រនឹងបង្ហាញ HTML fallback ដោយមិនមាន error ខណៈ WebGL-only components ដំណើរការលើ modern browsers។</div><h2>ជ្រើស component ដែលសមស្រប</h2><p>ចាប់ផ្តើមពី <a href="https://canvasui.dev/docs/components" target="_blank" rel="noopener noreferrer">component gallery</a> ហើយជ្រើស effect ដែលជួយលើកមាតិកា មិនមែនប្រជែងជាមួយមាតិកាទេ។ Canvas UI មាន reveal, liquid surface, distortion, particle effects និង GPU-driven treatments ផ្សេងទៀត។</p><h2>ពិនិត្យ project requirements</h2><ul><li>គួរប្រើ TypeScript។</li><li>Framework targets បច្ចុប្បន្នគឺ React 19, Vue 3.5 និង Svelte 5។</li><li>រត់ shadcn init ជាមុន ប្រសិនបើ project មិនទាន់មាន <code>components.json</code>។</li><li>សម្រាប់ HTML-in-canvas effects បែបសាកល្បង បើក <code>chrome://flags/#canvas-draw-element</code> ពេល test ក្នុង Chrome ឬអនុវត្តតាម production origin-trial guidance។</li></ul><h2>ដំឡើង component</h2><p>shadcn CLI នឹង copy component source និង dependencies ចាំបាច់ចូល project។ ដូច្នេះកូដនៅក្នុង project ផ្ទាល់ និងអាចកែបាន។</p><pre><code>npx shadcn@latest init\nnpx shadcn@latest add https://canvasui.dev/r/liquid-react.json</code></pre><p>តាម default component នឹងត្រូវដាក់ក្នុង <code>components/canvasui/</code>។ ប្ដូរ <code>liquid-react</code> ទៅ registry name ដែលបង្ហាញនៅទំព័រ component ដែលអ្នកចង់ប្រើ។</p><h2>ប្រើ React component</h2><pre><code>import { Liquid } from "@/components/canvasui/Liquid";\n\nexport default function Page() {\n  return (\n    &lt;Liquid rainbow style={{ height: 480 }}&gt;\n      &lt;YourContent /&gt;\n    &lt;/Liquid&gt;\n  );\n}</code></pre><p>រក្សា headings, links, buttons និង forms ជា semantic HTML នៅក្នុង component។ វាជួយរក្សា keyboard access និងអត្ថបទឱ្យអាចអានបាន ទោះបី canvas effect មិនដំណើរការក៏ដោយ។</p><h2>កំណត់ named registry</h2><p>បន្ថែម Canvas UI registry ទៅ <code>components.json</code> ដើម្បីប្រើ install command ខ្លីជាងមុន៖</p><pre><code>{\n  "registries": {\n    "@canvasui": "https://canvasui.dev/r/{name}.json"\n  }\n}</code></pre><pre><code>npx shadcn@latest add @canvasui/liquid-react</code></pre><h2>ប្រើជាមួយ AI assistant</h2><p>Canvas UI ផ្តល់ shadcn-compatible registry តាម MCP server។ កំណត់ shadcn MCP integration សម្រាប់ coding client ដែលអ្នកប្រើ រួចស្នើឱ្យ assistant ស្វែងរក registry និងដំឡើង component ជាក់លាក់។ សូមធ្វើតាម command បច្ចុប្បន្ននៅ <a href="https://canvasui.dev/docs/mcp" target="_blank" rel="noopener noreferrer">Canvas UI MCP page</a> ព្រោះ setup អាចខុសគ្នាតាម client។</p><h2>Performance និង accessibility</h2><ul><li>ប្រើ canvas effect តែពេលវាផ្តល់ visual value ច្បាស់លាស់។</li><li>Pause animation ពេល component នៅក្រៅ viewport និង cleanup WebGL resources ពេល unmount។</li><li>គោរព <code>prefers-reduced-motion</code> និងផ្តល់ជម្រើសដែលមាន motion តិច។</li><li>Test contrast, keyboard navigation, touch behavior និង fallback ដែលគ្មាន canvas។</li><li>ពិនិត្យ component source និង dependencies ដែលបានដំឡើង មុន deploy។</li></ul><h2>ចំណាំអំពី license</h2><p>Project ប្រើ MIT license ជាមួយ Commons Clause។ វាអនុញ្ញាតឱ្យប្រើក្នុង personal និង commercial projects ប៉ុន្តែមិនអនុញ្ញាតឱ្យលក់ ឬចែកចាយ components ដោយខ្លួនវាឡើយ។</p><div class="doc__refs"><h2>ឯកសារយោង</h2><ul><li><a href="https://canvasui.dev/docs" target="_blank" rel="noopener noreferrer">ឯកសារ Canvas UI</a></li><li><a href="https://canvasui.dev/docs/installation" target="_blank" rel="noopener noreferrer">មគ្គុទ្ទេសក៍ដំឡើង</a></li><li><a href="https://canvasui.dev/docs/components" target="_blank" rel="noopener noreferrer">Component gallery</a></li><li><a href="https://canvasui.dev/docs/mcp" target="_blank" rel="noopener noreferrer">ការកំណត់ MCP server</a></li><li><a href="https://github.com/DavidHDev/canvas-ui" target="_blank" rel="noopener noreferrer">Canvas UI source code</a></li></ul></div>'
           }
+        />
+      ),
+    },
+  },
+  {
+    id: 'doc-19',
+    slug: 'flutter-views-learning-guide',
+    title: {
+      en: 'Flutter Views: Beginner UI Learning Path',
+      km: 'Flutter Views៖ ផ្លូវរៀន UI សម្រាប់អ្នកចាប់ផ្តើម',
+    },
+    categoryId: 'flutter-development',
+    body: {
+      en: (
+        <StaticDoc
+          html={`<p class="doc__lede">A Flutter view is usually a widget subtree that represents a screen or part of a screen. Learn views by composing small widgets, understanding constraints, adding state, navigating between screens, and adapting the layout to available space.</p><div class="doc__note">Flutter does not require a special page class. A screen is commonly a <code>StatelessWidget</code> or <code>StatefulWidget</code> displayed by a route, with <code>Scaffold</code> providing the basic Material page structure.</div><h2>1. Create and run a learning app</h2><pre><code>flutter create flutter_views_lab
+cd flutter_views_lab
+flutter run</code></pre><p>Open <code>lib/main.dart</code>. Flutter starts at <code>main()</code>, passes the root widget to <code>runApp()</code>, and rebuilds the visible widget tree when configuration or state changes.</p><h2>2. Build the first view</h2><pre><code>import 'package:flutter/material.dart';
+
+void main() =&gt; runApp(const LearningApp());
+
+class LearningApp extends StatelessWidget {
+  const LearningApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.deepOrange),
+      home: const HomeView(),
+    );
+  }
+}
+
+class HomeView extends StatelessWidget {
+  const HomeView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Flutter Views')),
+      body: const SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Learn one widget at a time'),
+              SizedBox(height: 12),
+              Text('Compose small widgets into a complete screen.'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre><p><code>Scaffold</code> supplies the page structure, <code>SafeArea</code> avoids system intrusions, <code>Padding</code> adds space, and <code>Column</code> arranges children vertically.</p><h2>3. Learn the essential layout widgets</h2><ul><li><code>Row</code> and <code>Column</code> arrange children horizontally and vertically.</li><li><code>Expanded</code> and <code>Flexible</code> divide remaining space.</li><li><code>Stack</code> layers widgets.</li><li><code>ListView</code> creates scrollable linear content.</li><li><code>GridView</code> creates a scrollable grid.</li><li><code>Wrap</code> moves children onto another line when space runs out.</li><li><code>Container</code>, <code>Padding</code>, <code>Align</code>, and <code>Center</code> style or position one child.</li></ul><div class="doc__note"><strong>Core constraint rule:</strong> parents give constraints, children choose a size within those constraints, and parents position the children. When a layout overflows, inspect the constraints before adding arbitrary sizes.</div><h2>4. Add local state</h2><p>Use a <code>StatefulWidget</code> when data owned by the view changes during its lifetime. Call <code>setState()</code> only around the value change that should rebuild the UI.</p><pre><code>class CounterView extends StatefulWidget {
+  const CounterView({super.key});
+
+  @override
+  State&lt;CounterView&gt; createState() =&gt; _CounterViewState();
+}
+
+class _CounterViewState extends State&lt;CounterView&gt; {
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('State')),
+      body: Center(
+        child: Text('Count: $count'),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () =&gt; setState(() =&gt; count++),
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre><h2>5. Navigate to another view</h2><p><code>Navigator</code> displays screens as a stack. Push a route to open a screen and pop it to return.</p><pre><code>FilledButton(
+  onPressed: () {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) =&gt; const CounterView(),
+      ),
+    );
+  },
+  child: const Text('Open counter'),
+)</code></pre><p>For a small learning app, <code>Navigator.push</code> is enough. For deep links, web URLs, or complex navigation, follow the Router guidance and use a routing package suited to the project.</p><h2>6. Make the view responsive</h2><p>Use the available width from <code>LayoutBuilder</code> to change composition. Responsive design rearranges content to fit; adaptive design can also choose platform-appropriate navigation and input patterns.</p><pre><code>LayoutBuilder(
+  builder: (context, constraints) {
+    final wide = constraints.maxWidth &gt;= 720;
+
+    return wide
+        ? const Row(
+            children: [
+              NavigationRail(
+                destinations: [
+                  NavigationRailDestination(
+                    icon: Icon(Icons.home_outlined),
+                    label: Text('Home'),
+                  ),
+                ],
+                selectedIndex: 0,
+              ),
+              Expanded(child: HomeContent()),
+            ],
+          )
+        : const HomeContent();
+  },
+)</code></pre><p>Also use <code>SafeArea</code> for cutouts and <code>MediaQuery</code> for system information such as text scaling, platform brightness, and accessibility settings.</p><h2>7. Practice in the right order</h2><ol><li>Rebuild a profile card with <code>Row</code>, <code>Column</code>, and spacing.</li><li>Create a scrollable lessons page with <code>ListView.builder</code>.</li><li>Add a detail screen and navigate to it.</li><li>Add favorite state, first locally and then with the project state-management approach.</li><li>Change bottom navigation to a navigation rail on wide screens.</li><li>Test small phone, tablet, landscape, large text, and keyboard navigation.</li></ol><h2>Common mistakes</h2><ul><li>Putting a long <code>Column</code> on screen without scrolling.</li><li>Nesting multiple scroll views without defining their constraints.</li><li>Using fixed pixel widths instead of available space.</li><li>Keeping an entire screen in one large <code>build()</code> method instead of extracting focused widgets.</li><li>Adding global state management before understanding local widget state.</li></ul><div class="doc__refs"><h2>Official learning resources</h2><ul><li><a href="https://docs.flutter.dev/ui" target="_blank" rel="noopener noreferrer">Building Flutter user interfaces</a></li><li><a href="https://docs.flutter.dev/ui/layout" target="_blank" rel="noopener noreferrer">Layouts in Flutter</a></li><li><a href="https://docs.flutter.dev/learn/pathway/tutorial/layout" target="_blank" rel="noopener noreferrer">Flutter layout tutorial</a></li><li><a href="https://docs.flutter.dev/ui/navigation" target="_blank" rel="noopener noreferrer">Navigation and routing</a></li><li><a href="https://docs.flutter.dev/ui/adaptive-responsive" target="_blank" rel="noopener noreferrer">Adaptive and responsive design</a></li></ul></div>`}
+        />
+      ),
+      km: (
+        <StaticDoc
+          html={`<p class="doc__lede">Flutter view ជាទូទៅគឺជា widget subtree ដែលតំណាងឱ្យ screen មួយ ឬផ្នែកមួយនៃ screen។ រៀនបង្កើត views ដោយផ្គុំ widgets តូចៗ ស្វែងយល់ constraints បន្ថែម state ប្ដូរទៅ screen ផ្សេង និងកែ layout តាមទំហំដែលមាន។</p><div class="doc__note">Flutter មិនតម្រូវឱ្យមាន page class ពិសេសទេ។ Screen ជាទូទៅជា <code>StatelessWidget</code> ឬ <code>StatefulWidget</code> ដែល route បង្ហាញ ហើយ <code>Scaffold</code> ផ្តល់ Material page structure មូលដ្ឋាន។</div><h2>1. បង្កើត learning app</h2><pre><code>flutter create flutter_views_lab
+cd flutter_views_lab
+flutter run</code></pre><p>បើក <code>lib/main.dart</code>។ Flutter ចាប់ផ្តើមនៅ <code>main()</code> បញ្ជូន root widget ទៅ <code>runApp()</code> ហើយ rebuild widget tree ដែលមើលឃើញពេល configuration ឬ state ផ្លាស់ប្ដូរ។</p><h2>2. បង្កើត view ដំបូង</h2><pre><code>import 'package:flutter/material.dart';
+
+void main() =&gt; runApp(const LearningApp());
+
+class LearningApp extends StatelessWidget {
+  const LearningApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.deepOrange),
+      home: const HomeView(),
+    );
+  }
+}
+
+class HomeView extends StatelessWidget {
+  const HomeView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Flutter Views')),
+      body: const SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Learn one widget at a time'),
+              SizedBox(height: 12),
+              Text('Compose small widgets into a complete screen.'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre><p><code>Scaffold</code> ផ្តល់ page structure, <code>SafeArea</code> ជៀស system intrusions, <code>Padding</code> បន្ថែមចន្លោះ និង <code>Column</code> រៀប children បញ្ឈរ។</p><h2>3. រៀន layout widgets សំខាន់ៗ</h2><ul><li><code>Row</code> និង <code>Column</code> រៀប children ផ្ដេក និងបញ្ឈរ។</li><li><code>Expanded</code> និង <code>Flexible</code> បែងចែកទំហំដែលនៅសល់។</li><li><code>Stack</code> ដាក់ widgets ជាស្រទាប់។</li><li><code>ListView</code> បង្កើត linear content ដែលអាច scroll។</li><li><code>GridView</code> បង្កើត grid ដែលអាច scroll។</li><li><code>Wrap</code> ផ្លាស់ children ទៅបន្ទាត់ថ្មីពេលទំហំមិនគ្រប់។</li><li><code>Container</code>, <code>Padding</code>, <code>Align</code> និង <code>Center</code> កែ style ឬទីតាំង child មួយ។</li></ul><div class="doc__note"><strong>ច្បាប់ constraints សំខាន់៖</strong> parent ផ្តល់ constraints, child ជ្រើសទំហំក្នុង constraints ហើយ parent កំណត់ទីតាំង child។ ពេល layout overflow ត្រូវពិនិត្យ constraints មុនដាក់ fixed size។</div><h2>4. បន្ថែម local state</h2><p>ប្រើ <code>StatefulWidget</code> ពេល data ដែល view កាន់កាប់ផ្លាស់ប្ដូរក្នុង lifecycle របស់វា។ ហៅ <code>setState()</code> ជុំវិញការប្ដូរតម្លៃដែលត្រូវឱ្យ UI rebuild។</p><pre><code>class CounterView extends StatefulWidget {
+  const CounterView({super.key});
+
+  @override
+  State&lt;CounterView&gt; createState() =&gt; _CounterViewState();
+}
+
+class _CounterViewState extends State&lt;CounterView&gt; {
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('State')),
+      body: Center(
+        child: Text('Count: $count'),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () =&gt; setState(() =&gt; count++),
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre><h2>5. បើក view ផ្សេង</h2><p><code>Navigator</code> បង្ហាញ screens ជា stack។ Push route ដើម្បីបើក screen ហើយ pop ដើម្បីត្រឡប់ក្រោយ។</p><pre><code>FilledButton(
+  onPressed: () {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) =&gt; const CounterView(),
+      ),
+    );
+  },
+  child: const Text('Open counter'),
+)</code></pre><p>សម្រាប់ learning app តូច <code>Navigator.push</code> គ្រប់គ្រាន់។ សម្រាប់ deep links, web URLs ឬ navigation ស្មុគស្មាញ ត្រូវអនុវត្តតាម Router guidance និងជ្រើស routing package ដែលសមនឹង project។</p><h2>6. ធ្វើឱ្យ view responsive</h2><p>ប្រើ width ដែលទទួលពី <code>LayoutBuilder</code> ដើម្បីប្ដូរ composition។ Responsive design រៀប content ឡើងវិញឱ្យសមទំហំ ខណៈ adaptive design អាចជ្រើស navigation និង input pattern ដែលសមនឹង platform។</p><pre><code>LayoutBuilder(
+  builder: (context, constraints) {
+    final wide = constraints.maxWidth &gt;= 720;
+
+    return wide
+        ? const Row(
+            children: [
+              NavigationRail(
+                destinations: [
+                  NavigationRailDestination(
+                    icon: Icon(Icons.home_outlined),
+                    label: Text('Home'),
+                  ),
+                ],
+                selectedIndex: 0,
+              ),
+              Expanded(child: HomeContent()),
+            ],
+          )
+        : const HomeContent();
+  },
+)</code></pre><p>ប្រើ <code>SafeArea</code> សម្រាប់ cutouts និង <code>MediaQuery</code> សម្រាប់ system information ដូចជា text scaling, platform brightness និង accessibility settings។</p><h2>7. អនុវត្តតាមលំដាប់</h2><ol><li>បង្កើត profile card ដោយ <code>Row</code>, <code>Column</code> និង spacing។</li><li>បង្កើត lessons page ដែល scroll ដោយ <code>ListView.builder</code>។</li><li>បន្ថែម detail screen និង navigation។</li><li>បន្ថែម favorite state ដំបូងជា local state ហើយបន្ទាប់មកប្រើ state-management approach របស់ project។</li><li>ប្ដូរ bottom navigation ទៅ navigation rail លើ wide screen។</li><li>Test phone តូច, tablet, landscape, large text និង keyboard navigation។</li></ol><h2>កំហុសដែលជួបញឹកញាប់</h2><ul><li>ដាក់ <code>Column</code> វែងដោយគ្មាន scrolling។</li><li>ដាក់ scroll views ច្រើនជាន់ដោយមិនកំណត់ constraints។</li><li>ប្រើ fixed pixel widths ជំនួស available space។</li><li>ដាក់ screen ទាំងមូលក្នុង <code>build()</code> ធំមួយ ជំនួសការបំបែកជា focused widgets។</li><li>បន្ថែម global state management មុនយល់ local widget state។</li></ul><div class="doc__refs"><h2>ធនធានរៀនផ្លូវការ</h2><ul><li><a href="https://docs.flutter.dev/ui" target="_blank" rel="noopener noreferrer">ការបង្កើត Flutter UI</a></li><li><a href="https://docs.flutter.dev/ui/layout" target="_blank" rel="noopener noreferrer">Layouts ក្នុង Flutter</a></li><li><a href="https://docs.flutter.dev/learn/pathway/tutorial/layout" target="_blank" rel="noopener noreferrer">Flutter layout tutorial</a></li><li><a href="https://docs.flutter.dev/ui/navigation" target="_blank" rel="noopener noreferrer">Navigation និង routing</a></li><li><a href="https://docs.flutter.dev/ui/adaptive-responsive" target="_blank" rel="noopener noreferrer">Adaptive និង responsive design</a></li></ul></div>`}
         />
       ),
     },
