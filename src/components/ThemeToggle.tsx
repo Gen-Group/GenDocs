@@ -20,7 +20,7 @@ export default function ThemeToggle() {
     localStorage.setItem('gendocs-theme', theme)
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#111617' : '#f6f7f4')
+      ?.setAttribute('content', theme === 'dark' ? '#101617' : '#f5f8f8')
   }, [theme])
 
   const next = theme === 'dark' ? 'light' : 'dark'

@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Menu01Icon, Cancel01Icon } from '@hugeicons/core-free-icons'
+import {
+  ArrowUpRight01Icon,
+  Menu01Icon,
+  Cancel01Icon,
+} from '@hugeicons/core-free-icons'
 import ThemeToggle from './ThemeToggle'
 import LanguageToggle from './LanguageToggle'
-import LiquidGlass from './LiquidGlass'
 import { ui, useLang } from '../i18n'
 
 interface HeaderProps {
@@ -34,15 +37,30 @@ export default function Header({ navOpen, onToggleNav, navId }: HeaderProps) {
       </button>
 
       <Link to="/" className="header__brand">
-        <span className="dot" aria-hidden="true" />
         GenDocs
       </Link>
 
       <div className="header__spacer" />
-      <LiquidGlass className="header__actions">
+
+      <a
+        className="header__download"
+        href="https://gen-nal.onrender.com/#download"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t.download}
+        <HugeiconsIcon
+          icon={ArrowUpRight01Icon}
+          size={14}
+          strokeWidth={2}
+          aria-hidden="true"
+        />
+      </a>
+
+      <div className="header__actions">
         <LanguageToggle />
         <ThemeToggle />
-      </LiquidGlass>
+      </div>
     </header>
   )
 }

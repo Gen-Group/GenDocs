@@ -3,6 +3,11 @@ import type { Category } from './types'
 /** Document categories. Add more categories here as the catalog grows. */
 export const categories: Category[] = [
   {
+    id: 'gennal',
+    title: { en: 'GenNal', km: 'GenNal' },
+    order: 0,
+  },
+  {
     id: 'flutter-icons',
     title: { en: 'Flutter Animated Icons', km: 'រូបតំណាងចលនា Flutter' },
     order: 1,

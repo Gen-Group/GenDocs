@@ -1,9 +1,22 @@
 import type { ExternalLink } from './types'
 
-/** The 4 external links, sourced from the GenDocs reference document. */
+/** External resources shown in the navigation. */
 export const links: ExternalLink[] = [
+  { title: 'Download GenNal', url: 'https://gen-nal.onrender.com/#download' },
+  { title: 'Developer - Chy Devit', url: 'https://github.com/chydevit' },
+  { title: 'Lafys - Hero Page', url: 'https://lafys.com/posts/hero-page' },
+  { title: 'Pencil', url: 'https://www.pen.dev' },
+  { title: 'HeroUI', url: 'https://heroui.com' },
   { title: 'Iconly', url: 'https://iconly.pro' },
   { title: 'IcoMoon', url: 'https://icomoon.io' },
   { title: 'Taste Skill', url: 'https://www.tasteskill.dev' },
   { title: 'Its Hover', url: 'https://www.itshover.com' },
+  {
+    title: 'Liquid Glass Renderer',
+    url: 'https://pub.dev/packages/liquid_glass_renderer',
+  },
+  {
+    title: 'Cupertino Native Better',
+    url: 'https://pub.dev/packages/cupertino_native_better',
+  },
 ]

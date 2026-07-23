@@ -56,6 +56,24 @@ export default function Layout({ children }: { children: ReactNode }) {
           <div className="content" key={location.pathname}>
             {children}
           </div>
+          <footer className="site-footer">
+            <span>{ui[lang].developerCredit}</span>
+            <a
+              href="https://github.com/chydevit"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chy Devit
+            </a>
+            <span aria-hidden="true">/</span>
+            <a
+              href="https://gen-nal.onrender.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GenNal
+            </a>
+          </footer>
         </main>
       </div>
     </div>

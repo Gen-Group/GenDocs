@@ -85,6 +85,12 @@ interface UIStrings {
   searchDocs: string
   noSearchResults: string
   onThisPage: string
+  download: string
+  browseGuides: string
+  downloadsTitle: string
+  downloadsLede: string
+  allDownloads: string
+  developerCredit: string
   notFoundTitle: string
   notFoundBody: string
   backHome: string
@@ -103,7 +109,7 @@ export const ui: Localized<UIStrings> = {
     eyebrow: 'Documentation',
     heroTitle: 'Useful tools, documented.',
     heroLede:
-      'Practical guides for development, design, and system tools, organized for quick use.',
+      'Practical guides for GenNal, development tools, interface design, and system setup.',
     links: 'Links',
     doc: 'doc',
     docs: 'docs',
@@ -114,6 +120,13 @@ export const ui: Localized<UIStrings> = {
     searchDocs: 'Search documentation',
     noSearchResults: 'No documents match your search.',
     onThisPage: 'On this page',
+    download: 'Download',
+    browseGuides: 'Browse guides',
+    downloadsTitle: 'Install GenNal on your device',
+    downloadsLede:
+      'Choose an installer below or open the full download page for every available format.',
+    allDownloads: 'All downloads',
+    developerCredit: 'Developed by',
     notFoundTitle: 'Page not found',
     notFoundBody:
       'The document you are looking for does not exist or has moved.',
@@ -130,7 +143,7 @@ export const ui: Localized<UIStrings> = {
     eyebrow: 'ឯកសារ',
     heroTitle: 'ឧបករណ៍ប្រើប្រាស់ ជាមួយឯកសារច្បាស់លាស់។',
     heroLede:
-      'មគ្គុទេសក៍ជាក់ស្តែងសម្រាប់ការអភិវឌ្ឍ ការរចនា និងឧបករណ៍ប្រព័ន្ធ ដែលរៀបចំឱ្យងាយស្រួលប្រើ។',
+      'មគ្គុទេសក៍ជាក់ស្តែងសម្រាប់ GenNal ឧបករណ៍អភិវឌ្ឍន៍ ការរចនាចំណុចប្រទាក់ និងការដំឡើងប្រព័ន្ធ។',
     links: 'តំណភ្ជាប់',
     doc: 'ឯកសារ',
     docs: 'ឯកសារ',
@@ -141,6 +154,13 @@ export const ui: Localized<UIStrings> = {
     searchDocs: 'ស្វែងរកឯកសារ',
     noSearchResults: 'គ្មានឯកសារដែលត្រូវនឹងការស្វែងរករបស់អ្នកទេ។',
     onThisPage: 'នៅលើទំព័រនេះ',
+    download: 'ទាញយក',
+    browseGuides: 'មើលមគ្គុទេសក៍',
+    downloadsTitle: 'ដំឡើង GenNal លើឧបករណ៍របស់អ្នក',
+    downloadsLede:
+      'ជ្រើសរើសកម្មវិធីដំឡើងខាងក្រោម ឬបើកទំព័រទាញយកពេញលេញសម្រាប់ទ្រង់ទ្រាយទាំងអស់។',
+    allDownloads: 'ការទាញយកទាំងអស់',
+    developerCredit: 'អភិវឌ្ឍដោយ',
     notFoundTitle: 'រកមិនឃើញទំព័រ',
     notFoundBody: 'ឯកសារដែលអ្នកកំពុងស្វែងរកមិនមាន ឬត្រូវបានផ្លាស់ទីហើយ។',
     backHome: 'ត្រឡប់ទៅទំព័រដើម',
