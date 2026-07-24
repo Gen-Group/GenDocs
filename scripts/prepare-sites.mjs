@@ -7,6 +7,13 @@ import {
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+// Vercel serves Vite's normal dist directory directly. Sites needs the same
+// output rearranged into client and Worker directories.
+if (process.env.VERCEL) {
+  console.log('Vercel build detected; preserving the standard Vite output.')
+  process.exit(0)
+}
+
 const dist = new URL('../dist/', import.meta.url)
 const distPath = fileURLToPath(dist)
 const clientPath = join(distPath, 'client')
