@@ -23,20 +23,65 @@ mkdirSync(serverPath, { recursive: true })
 
 writeFileSync(
   join(serverPath, 'index.js'),
-  `export default {
+  `const securityHeaders = {
+  'Content-Security-Policy': "default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; object-src 'none'; script-src 'self'; style-src 'self'",
+  'Permissions-Policy': 'camera=(), geolocation=(), microphone=()',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+}
+
+const immutableAssetPattern = /^\\/assets\\/.*-[A-Za-z0-9_-]{8,}\\.[^/]+$/
+
+function withDeliveryHeaders(response, pathname, isAppShell) {
+  const headers = new Headers(response.headers)
+
+  for (const [name, value] of Object.entries(securityHeaders)) {
+    headers.set(name, value)
+  }
+
+  if (isAppShell || headers.get('Content-Type')?.includes('text/html')) {
+    headers.set('Cache-Control', 'no-cache, must-revalidate')
+  } else if (immutableAssetPattern.test(pathname)) {
+    headers.set('Cache-Control', 'public, max-age=31536000, immutable')
+  } else if (response.ok) {
+    headers.set('Cache-Control', 'public, max-age=3600')
+  }
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  })
+}
+
+function acceptsHtml(request) {
+  return request.headers.get('Accept')?.includes('text/html') ?? false
+}
+
+function looksLikeClientRoute(pathname) {
+  const lastSegment = pathname.split('/').at(-1) ?? ''
+  return !lastSegment.includes('.')
+}
+
+export default {
   async fetch(request, env) {
-    const response = await env.ASSETS.fetch(request)
     const url = new URL(request.url)
+    let response = await env.ASSETS.fetch(request)
+    let isAppShell = url.pathname === '/' || url.pathname === '/index.html'
 
     if (
       response.status === 404 &&
-      request.method === 'GET' &&
-      !url.pathname.split('/').at(-1)?.includes('.')
+      (request.method === 'GET' || request.method === 'HEAD') &&
+      (acceptsHtml(request) || looksLikeClientRoute(url.pathname))
     ) {
-      return env.ASSETS.fetch(new Request(new URL('/index.html', url), request))
+      response = await env.ASSETS.fetch(
+        new Request(new URL('/index.html', url), request),
+      )
+      isAppShell = true
     }
 
-    return response
+    return withDeliveryHeaders(response, url.pathname, isAppShell)
   },
 }
 `,
