@@ -1,4 +1,5 @@
 import type { Doc } from './types'
+import { githubCommandsDoc } from './githubCommands'
 
 function StaticDoc({ html }: { html: string }) {
   return <div dangerouslySetInnerHTML={{ __html: html }} />
@@ -6608,4 +6609,5 @@ class _FavoriteButtonState extends State&lt;FavoriteButton&gt; {
       ),
     },
   },
+  githubCommandsDoc,
 ]
