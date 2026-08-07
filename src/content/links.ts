@@ -24,4 +24,12 @@ export const links: ExternalLink[] = [
     title: 'Learn Flutter UI',
     url: 'https://docs.flutter.dev/ui',
   },
+  {
+    title: 'FlutterFire',
+    url: 'https://firebase.flutter.dev',
+  },
+  {
+    title: 'Firebase CLI reference',
+    url: 'https://firebase.google.com/docs/cli',
+  },
 ]

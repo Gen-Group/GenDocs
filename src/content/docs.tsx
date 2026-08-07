@@ -6609,5 +6609,836 @@ class _FavoriteButtonState extends State&lt;FavoriteButton&gt; {
       ),
     },
   },
+  {
+    id: 'doc-21',
+    slug: 'flutter-firebase-guide',
+    title: {
+      en: 'Firebase in Flutter: Complete Service Guide',
+      km: 'Firebase ក្នុង Flutter៖ មគ្គុទ្ទេសក៍សេវាកម្មពេញលេញ',
+    },
+    categoryId: 'flutter-development',
+    body: {
+      en: (
+        <StaticDoc
+          html={`<p class="doc__lede">Firebase gives a Flutter app a backend without running servers: authentication, databases, file storage, serverless functions, push notifications, analytics, crash reporting, and remote configuration. The FlutterFire plugins expose all of it through one initialization and one set of Dart APIs that work on Android, iOS, macOS, Web, and Windows.</p><div class="doc__note">Every service below is added the same way: install the plugin with <code>flutter pub add</code>, enable the product in the Firebase console, then call its <code>.instance</code> singleton. Only add the services the app actually uses, because each plugin increases build size and platform setup work.</div><h2>1. Create the project and connect it</h2><p>Install the two command line tools once, then run <code>flutterfire configure</code> from the root of the Flutter project.</p><pre><code>npm install -g firebase-tools
+dart pub global activate flutterfire_cli
+
+firebase login
+flutterfire configure</code></pre><p>The command asks which Firebase project and which platforms to register, then writes <code>lib/firebase_options.dart</code> and downloads the platform config files (<code>google-services.json</code> for Android, <code>GoogleService-Info.plist</code> for Apple). Re-run it whenever a platform is added or the Firebase project changes.</p><div class="doc__note">Commit <code>firebase_options.dart</code>. It contains public client identifiers, not secrets. Access is controlled by security rules and App Check, never by hiding these values.</div><h2>2. Install the core plugin and initialize</h2><pre><code>flutter pub add firebase_core</code></pre><pre><code>import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+
+import 'firebase_options.dart';
+
+Future&lt;void&gt; main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  runApp(const MyApp());
+}</code></pre><p><code>WidgetsFlutterBinding.ensureInitialized()</code> is required because <code>Firebase.initializeApp()</code> uses platform channels before <code>runApp()</code>. Initialize once at startup; calling any other Firebase API before it throws.</p><h2>3. Authentication</h2><pre><code>flutter pub add firebase_auth</code></pre><p>Enable each sign-in provider in <strong>Firebase console &rarr; Authentication &rarr; Sign-in method</strong> first. Email/password and anonymous need no extra native setup; Google, Apple, and phone sign-in each require platform configuration.</p><pre><code>final auth = FirebaseAuth.instance;
+
+Future&lt;void&gt; signUp(String email, String password) async {
+  try {
+    await auth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+  } on FirebaseAuthException catch (error) {
+    // 'email-already-in-use', 'weak-password', 'invalid-email', ...
+    throw AuthFailure(error.code);
+  }
+}
+
+Future&lt;void&gt; signIn(String email, String password) =&gt;
+    auth.signInWithEmailAndPassword(email: email, password: password);
+
+Future&lt;void&gt; signOut() =&gt; auth.signOut();</code></pre><p>Always catch <code>FirebaseAuthException</code> and map <code>error.code</code> to a message the user can act on. Never show the raw exception.</p><h3>Drive the UI from the auth stream</h3><pre><code>class AuthGate extends StatelessWidget {
+  const AuthGate({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder&lt;User?&gt;(
+      stream: FirebaseAuth.instance.authStateChanges(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        }
+        return snapshot.data == null
+            ? const SignInScreen()
+            : const HomeScreen();
+      },
+    );
+  }
+}</code></pre><p><code>authStateChanges()</code> emits on sign in, sign out, and on app restart once the persisted session is restored. Use it as the single source of truth instead of storing a "logged in" boolean yourself. <code>idTokenChanges()</code> also emits on token refresh, and <code>userChanges()</code> adds profile updates.</p><h2>4. Cloud Firestore</h2><pre><code>flutter pub add cloud_firestore</code></pre><p>Firestore stores JSON-like documents inside collections and pushes live updates to listeners. Use a converter so the rest of the app works with typed Dart objects instead of raw maps.</p><pre><code>class Task {
+  const Task({required this.id, required this.title, required this.done});
+
+  final String id;
+  final String title;
+  final bool done;
+
+  factory Task.fromFirestore(
+    DocumentSnapshot&lt;Map&lt;String, dynamic&gt;&gt; doc,
+  ) {
+    final data = doc.data() ?? const &lt;String, dynamic&gt;{};
+    return Task(
+      id: doc.id,
+      title: data['title'] as String? ?? '',
+      done: data['done'] as bool? ?? false,
+    );
+  }
+
+  Map&lt;String, dynamic&gt; toFirestore() =&gt; {
+        'title': title,
+        'done': done,
+        'updatedAt': FieldValue.serverTimestamp(),
+      };
+}
+
+final tasksRef = FirebaseFirestore.instance
+    .collection('tasks')
+    .withConverter&lt;Task&gt;(
+      fromFirestore: (snapshot, _) =&gt; Task.fromFirestore(snapshot),
+      toFirestore: (task, _) =&gt; task.toFirestore(),
+    );</code></pre><h3>Read a live list</h3><pre><code>StreamBuilder&lt;QuerySnapshot&lt;Task&gt;&gt;(
+  stream: tasksRef
+      .where('ownerId', isEqualTo: uid)
+      .orderBy('updatedAt', descending: true)
+      .limit(50)
+      .snapshots(),
+  builder: (context, snapshot) {
+    if (snapshot.hasError) return const ErrorView();
+    if (!snapshot.hasData) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    final tasks = snapshot.data!.docs.map((doc) =&gt; doc.data()).toList();
+    return ListView.builder(
+      itemCount: tasks.length,
+      itemBuilder: (context, index) =&gt; TaskTile(task: tasks[index]),
+    );
+  },
+)</code></pre><h3>Write, update, delete</h3><pre><code>await tasksRef.add(const Task(id: '', title: 'Read docs', done: false));
+await tasksRef.doc(taskId).update({'done': true});
+await tasksRef.doc(taskId).delete();
+
+// All-or-nothing writes across several documents.
+final batch = FirebaseFirestore.instance.batch();
+for (final id in ids) {
+  batch.update(tasksRef.doc(id), {'done': true});
+}
+await batch.commit();
+
+// Read-then-write that must stay consistent under concurrency.
+await FirebaseFirestore.instance.runTransaction((transaction) async {
+  final snapshot = await transaction.get(counterRef);
+  final current = (snapshot.data()?['count'] as int?) ?? 0;
+  transaction.update(counterRef, {'count': current + 1});
+});</code></pre><div class="doc__note">Firestore bills per document read, write, and delete. Always constrain queries with <code>where</code>, <code>orderBy</code>, and <code>limit</code>, and never call <code>.snapshots()</code> on an unbounded collection. Composite queries need an index; the error message in the console contains a direct link to create it.</div><p>Offline persistence is enabled by default on mobile and can be turned on for web. Reads then resolve from the local cache and writes queue until the device reconnects, so the UI keeps working without a network.</p><h2>5. Realtime Database</h2><pre><code>flutter pub add firebase_database</code></pre><p>The Realtime Database stores one large JSON tree and is a good fit for high-frequency, small updates such as presence, live cursors, or a chat typing indicator. Prefer Firestore for structured, queryable application data.</p><pre><code>final ref = FirebaseDatabase.instance.ref('rooms/lobby/messages');
+
+await ref.push().set({
+  'text': text,
+  'uid': uid,
+  'sentAt': ServerValue.timestamp,
+});
+
+ref.onChildAdded.listen((event) {
+  final data = event.snapshot.value as Map&lt;Object?, Object?&gt;;
+  // handle the new message
+});</code></pre><h2>6. Cloud Storage</h2><pre><code>flutter pub add firebase_storage</code></pre><pre><code>Future&lt;String&gt; uploadAvatar(String uid, File file) async {
+  final ref = FirebaseStorage.instance.ref('avatars/$uid.jpg');
+  final task = ref.putFile(
+    file,
+    SettableMetadata(contentType: 'image/jpeg'),
+  );
+
+  task.snapshotEvents.listen((snapshot) {
+    final progress = snapshot.bytesTransferred / snapshot.totalBytes;
+    // update a progress indicator
+  });
+
+  await task;
+  return ref.getDownloadURL();
+}</code></pre><p>Store the returned download URL in Firestore next to the record it belongs to. Deleting the document does not delete the file, so remove both, or clean up orphans with a Cloud Function triggered on delete.</p><h2>7. Cloud Functions</h2><pre><code>flutter pub add cloud_functions</code></pre><p>Callable functions run trusted server code: payment logic, admin operations, third-party API keys, anything the client must not hold. The caller's auth token is verified automatically.</p><pre><code>final callable =
+    FirebaseFunctions.instanceFor(region: 'asia-southeast1')
+        .httpsCallable('createOrder');
+
+try {
+  final result = await callable.call&lt;Map&lt;String, dynamic&gt;&gt;({
+    'itemId': itemId,
+    'quantity': 2,
+  });
+  final orderId = result.data['orderId'] as String;
+} on FirebaseFunctionsException catch (error) {
+  // error.code, error.message, error.details
+}</code></pre><p>Pass the same region the function was deployed to, otherwise the call fails with a not-found error.</p><h2>8. Cloud Messaging (push notifications)</h2><pre><code>flutter pub add firebase_messaging</code></pre><pre><code>@pragma('vm:entry-point')
+Future&lt;void&gt; _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  // Keep this handler short; it runs in a separate isolate.
+}
+
+Future&lt;void&gt; setUpMessaging() async {
+  final messaging = FirebaseMessaging.instance;
+
+  await messaging.requestPermission(alert: true, badge: true, sound: true);
+
+  final token = await messaging.getToken();
+  // Save the token on the user document so the server can target this device.
+
+  FirebaseMessaging.onBackgroundMessage(
+    _firebaseMessagingBackgroundHandler,
+  );
+
+  FirebaseMessaging.onMessage.listen((message) {
+    // App is in the foreground: show your own in-app banner.
+  });
+
+  FirebaseMessaging.onMessageOpenedApp.listen((message) {
+    // The user tapped a notification: navigate to the target screen.
+  });
+}</code></pre><p>The background handler must be a top-level or static function annotated with <code>@pragma('vm:entry-point')</code>. On Apple platforms, upload an APNs key in the Firebase console and enable the Push Notifications and Background Modes capabilities; on Android 13 and later the runtime notification permission is required. Foreground messages are not displayed automatically, so pair FCM with <code>flutter_local_notifications</code> when a system notification should appear while the app is open.</p><h2>9. Analytics</h2><pre><code>flutter pub add firebase_analytics</code></pre><pre><code>final analytics = FirebaseAnalytics.instance;
+
+MaterialApp(
+  navigatorObservers: [
+    FirebaseAnalyticsObserver(analytics: analytics),
+  ],
+  home: const AuthGate(),
+);
+
+await analytics.logEvent(
+  name: 'lesson_complete',
+  parameters: {'lesson_id': lessonId, 'seconds': elapsed},
+);
+await analytics.setUserProperty(name: 'plan', value: 'pro');</code></pre><p><code>FirebaseAnalyticsObserver</code> logs screen views automatically from route names, so give every route a name. Parameter values must be <code>String</code> or <code>num</code>. Events can take a few hours to appear in reports; use DebugView while developing.</p><h2>10. Crashlytics</h2><pre><code>flutter pub add firebase_crashlytics</code></pre><pre><code>Future&lt;void&gt; main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  FlutterError.onError =
+      FirebaseCrashlytics.instance.recordFlutterFatalError;
+
+  PlatformDispatcher.instance.onError = (error, stack) {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    return true;
+  };
+
+  runApp(const MyApp());
+}</code></pre><p>The first hook catches errors thrown inside the Flutter framework; the second catches uncaught asynchronous errors. Add <code>FirebaseCrashlytics.instance.log('...')</code> breadcrumbs and <code>setCustomKey</code> values so reports are diagnosable. Crashes from debug builds are usually not uploaded, so verify with a release build.</p><h2>11. Performance Monitoring</h2><pre><code>flutter pub add firebase_performance</code></pre><pre><code>final trace = FirebasePerformance.instance.newTrace('load_dashboard');
+await trace.start();
+final data = await repository.loadDashboard();
+trace.setMetric('items', data.length);
+await trace.stop();</code></pre><p>App start, screen rendering, and HTTP requests are measured automatically. Add custom traces around the operations users actually wait for.</p><h2>12. Remote Config</h2><pre><code>flutter pub add firebase_remote_config</code></pre><pre><code>final remoteConfig = FirebaseRemoteConfig.instance;
+
+await remoteConfig.setDefaults(const {
+  'welcome_message': 'Welcome',
+  'new_checkout_enabled': false,
+});
+
+await remoteConfig.setConfigSettings(RemoteConfigSettings(
+  fetchTimeout: const Duration(seconds: 30),
+  minimumFetchInterval: const Duration(hours: 1),
+));
+
+await remoteConfig.fetchAndActivate();
+
+final enabled = remoteConfig.getBool('new_checkout_enabled');</code></pre><p>Defaults must cover every key so the app behaves correctly on first launch and offline. Keep <code>minimumFetchInterval</code> long in release builds and shorten it only during development, otherwise fetches are throttled.</p><h2>13. App Check</h2><pre><code>flutter pub add firebase_app_check</code></pre><pre><code>await FirebaseAppCheck.instance.activate(
+  androidProvider: AndroidProvider.playIntegrity,
+  appleProvider: AppleProvider.appAttest,
+  webProvider: ReCaptchaV3Provider('your-recaptcha-site-key'),
+);</code></pre><p>App Check verifies that requests come from your genuine app before Firestore, Storage, and Functions accept them. Register debug tokens for emulators and CI, and run App Check in monitoring mode first so real users are not blocked by a misconfiguration.</p><h2>14. Security rules are the real access control</h2><p>Client code can be inspected and modified, so every restriction has to exist in rules. Write them alongside the feature, not afterwards.</p><pre><code>rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tasks/{taskId} {
+      allow read: if request.auth != null
+        &amp;&amp; resource.data.ownerId == request.auth.uid;
+
+      allow create: if request.auth != null
+        &amp;&amp; request.resource.data.ownerId == request.auth.uid
+        &amp;&amp; request.resource.data.title is string;
+
+      allow update, delete: if request.auth != null
+        &amp;&amp; resource.data.ownerId == request.auth.uid;
+    }
+  }
+}</code></pre><p>Never ship the open test rules that allow all reads and writes. Test rules with the emulator suite before deploying with <code>firebase deploy --only firestore:rules,storage</code>.</p><h2>15. Local Emulator Suite</h2><pre><code>firebase init emulators
+firebase emulators:start</code></pre><pre><code>if (kDebugMode) {
+  await FirebaseAuth.instance.useAuthEmulator('localhost', 9099);
+  FirebaseFirestore.instance.useFirestoreEmulator('localhost', 8080);
+  FirebaseFunctions.instance.useFunctionsEmulator('localhost', 5001);
+  await FirebaseStorage.instance.useStorageEmulator('localhost', 9199);
+}</code></pre><p>Emulators run auth, Firestore, functions, storage, and rules locally: no quota cost, no risk to production data, and rules failures show up immediately. Android emulators reach the host machine at <code>10.0.2.2</code> instead of <code>localhost</code>.</p><h2>16. Deploy Flutter web to Firebase Hosting</h2><pre><code>flutter build web --release
+firebase init hosting   # public directory: build/web, single-page app: yes
+firebase deploy --only hosting</code></pre><h2>17. Structure the app around repositories</h2><p>Do not call <code>FirebaseFirestore.instance</code> from widgets. Put each service behind a small class that returns domain models and streams, then inject it with Provider, Riverpod, or get_it. The UI stays testable, query logic lives in one place, and swapping or mocking a backend does not touch the widget tree.</p><pre><code>class TaskRepository {
+  TaskRepository(this._firestore);
+
+  final FirebaseFirestore _firestore;
+
+  Stream&lt;List&lt;Task&gt;&gt; watchTasks(String uid) =&gt; _firestore
+      .collection('tasks')
+      .where('ownerId', isEqualTo: uid)
+      .orderBy('updatedAt', descending: true)
+      .snapshots()
+      .map((snapshot) =&gt;
+          snapshot.docs.map(Task.fromFirestore).toList());
+}</code></pre><h2>Setup checklist</h2><ul><li><code>flutterfire configure</code> has been run and <code>firebase_options.dart</code> is committed.</li><li><code>Firebase.initializeApp()</code> is awaited in <code>main()</code> after <code>ensureInitialized()</code>.</li><li>Each provider in use is enabled in the console and configured on every target platform.</li><li>Firestore and Storage rules deny by default and are covered by emulator tests.</li><li>Queries are filtered and limited; no unbounded collection listeners.</li><li>Listeners and controllers are cancelled in <code>dispose()</code>.</li><li>Crashlytics hooks are installed and verified with a release build.</li><li>App Check is enabled before the app is opened to the public.</li><li>Service-account keys stay on the server and are never bundled into the app.</li></ul><div class="doc__refs"><h2>Official references</h2><ul><li><a href="https://firebase.google.com/docs/flutter/setup" target="_blank" rel="noopener noreferrer">Add Firebase to your Flutter app</a></li><li><a href="https://firebase.flutter.dev/" target="_blank" rel="noopener noreferrer">FlutterFire documentation</a></li><li><a href="https://firebase.google.com/docs/auth/flutter/start" target="_blank" rel="noopener noreferrer">Firebase Authentication in Flutter</a></li><li><a href="https://firebase.google.com/docs/firestore/quickstart" target="_blank" rel="noopener noreferrer">Cloud Firestore</a></li><li><a href="https://firebase.google.com/docs/storage/flutter/start" target="_blank" rel="noopener noreferrer">Cloud Storage</a></li><li><a href="https://firebase.google.com/docs/functions/callable" target="_blank" rel="noopener noreferrer">Callable Cloud Functions</a></li><li><a href="https://firebase.google.com/docs/cloud-messaging/flutter/client" target="_blank" rel="noopener noreferrer">Cloud Messaging</a></li><li><a href="https://firebase.google.com/docs/rules" target="_blank" rel="noopener noreferrer">Security rules</a></li><li><a href="https://firebase.google.com/docs/emulator-suite" target="_blank" rel="noopener noreferrer">Local Emulator Suite</a></li></ul></div>`}
+        />
+      ),
+      km: (
+        <StaticDoc
+          html={`<p class="doc__lede">Firebase ផ្តល់ backend ដល់កម្មវិធី Flutter ដោយមិនចាំបាច់ដំណើរការ server៖ authentication, databases, file storage, serverless functions, push notifications, analytics, crash reporting និង remote configuration។ FlutterFire plugins បើកមុខងារទាំងអស់នេះតាមរយៈ initialization តែមួយ និង Dart APIs ដែលដំណើរការលើ Android, iOS, macOS, Web និង Windows។</p><div class="doc__note">សេវាកម្មទាំងអស់ខាងក្រោមបន្ថែមតាមរបៀបដូចគ្នា៖ ដំឡើង plugin ដោយ <code>flutter pub add</code>, បើកសេវាកម្មនៅក្នុង Firebase console រួចហៅ singleton <code>.instance</code> របស់វា។ គួរបន្ថែមតែសេវាកម្មដែលកម្មវិធីប្រើពិតប្រាកដ ព្រោះ plugin នីមួយៗបង្កើន build size និងការកំណត់ platform។</div><h2>1. បង្កើត project និងភ្ជាប់វា</h2><p>ដំឡើងឧបករណ៍ command line ពីរនេះម្តង រួចរត់ <code>flutterfire configure</code> ពី root នៃ Flutter project។</p><pre><code>npm install -g firebase-tools
+dart pub global activate flutterfire_cli
+
+firebase login
+flutterfire configure</code></pre><p>Command នេះនឹងសួរថាចង់ប្រើ Firebase project ណា និង platforms ណា រួចសរសេរ <code>lib/firebase_options.dart</code> និងទាញយក platform config files (<code>google-services.json</code> សម្រាប់ Android និង <code>GoogleService-Info.plist</code> សម្រាប់ Apple)។ រត់វាម្តងទៀតរាល់ពេលបន្ថែម platform ថ្មី ឬប្តូរ Firebase project។</p><div class="doc__note">គួរ commit <code>firebase_options.dart</code>។ វាមានតែ public client identifiers មិនមែន secrets ទេ។ ការគ្រប់គ្រង access ធ្វើឡើងដោយ security rules និង App Check មិនមែនដោយលាក់តម្លៃទាំងនេះឡើយ។</div><h2>2. ដំឡើង core plugin និង initialize</h2><pre><code>flutter pub add firebase_core</code></pre><pre><code>import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+
+import 'firebase_options.dart';
+
+Future&lt;void&gt; main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  runApp(const MyApp());
+}</code></pre><p>ត្រូវការ <code>WidgetsFlutterBinding.ensureInitialized()</code> ព្រោះ <code>Firebase.initializeApp()</code> ប្រើ platform channels មុន <code>runApp()</code>។ Initialize តែម្តងពេលចាប់ផ្តើម ព្រោះការហៅ Firebase API ផ្សេងមុននោះនឹងបង្កើត error។</p><h2>3. Authentication</h2><pre><code>flutter pub add firebase_auth</code></pre><p>ត្រូវបើក sign-in provider នីមួយៗនៅ <strong>Firebase console &rarr; Authentication &rarr; Sign-in method</strong> ជាមុនសិន។ Email/password និង anonymous មិនត្រូវការ native setup បន្ថែមទេ ចំណែក Google, Apple និង phone sign-in ត្រូវការការកំណត់ platform។</p><pre><code>final auth = FirebaseAuth.instance;
+
+Future&lt;void&gt; signUp(String email, String password) async {
+  try {
+    await auth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+  } on FirebaseAuthException catch (error) {
+    // 'email-already-in-use', 'weak-password', 'invalid-email', ...
+    throw AuthFailure(error.code);
+  }
+}
+
+Future&lt;void&gt; signIn(String email, String password) =&gt;
+    auth.signInWithEmailAndPassword(email: email, password: password);
+
+Future&lt;void&gt; signOut() =&gt; auth.signOut();</code></pre><p>ត្រូវ catch <code>FirebaseAuthException</code> ជានិច្ច ហើយបំប្លែង <code>error.code</code> ទៅជាសារដែលអ្នកប្រើអាចដោះស្រាយបាន។ កុំបង្ហាញ exception ដើមទេ។</p><h3>ដំណើរការ UI តាម auth stream</h3><pre><code>class AuthGate extends StatelessWidget {
+  const AuthGate({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder&lt;User?&gt;(
+      stream: FirebaseAuth.instance.authStateChanges(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        }
+        return snapshot.data == null
+            ? const SignInScreen()
+            : const HomeScreen();
+      },
+    );
+  }
+}</code></pre><p><code>authStateChanges()</code> បញ្ចេញតម្លៃពេល sign in, sign out និងពេលបើកកម្មវិធីឡើងវិញ បន្ទាប់ពី session ដែលរក្សាទុកត្រូវបានស្តារ។ ប្រើវាជាប្រភពពិតតែមួយ ជំនួសការរក្សា boolean "logged in" ដោយខ្លួនឯង។ <code>idTokenChanges()</code> បញ្ចេញពេល token refresh ផងដែរ ហើយ <code>userChanges()</code> បន្ថែម profile updates។</p><h2>4. Cloud Firestore</h2><pre><code>flutter pub add cloud_firestore</code></pre><p>Firestore រក្សា documents បែប JSON នៅក្នុង collections ហើយផ្ញើ live updates ទៅ listeners។ ប្រើ converter ដើម្បីឱ្យផ្នែកផ្សេងទៀតនៃកម្មវិធីធ្វើការជាមួយ Dart objects មាន type ជំនួស raw maps។</p><pre><code>class Task {
+  const Task({required this.id, required this.title, required this.done});
+
+  final String id;
+  final String title;
+  final bool done;
+
+  factory Task.fromFirestore(
+    DocumentSnapshot&lt;Map&lt;String, dynamic&gt;&gt; doc,
+  ) {
+    final data = doc.data() ?? const &lt;String, dynamic&gt;{};
+    return Task(
+      id: doc.id,
+      title: data['title'] as String? ?? '',
+      done: data['done'] as bool? ?? false,
+    );
+  }
+
+  Map&lt;String, dynamic&gt; toFirestore() =&gt; {
+        'title': title,
+        'done': done,
+        'updatedAt': FieldValue.serverTimestamp(),
+      };
+}
+
+final tasksRef = FirebaseFirestore.instance
+    .collection('tasks')
+    .withConverter&lt;Task&gt;(
+      fromFirestore: (snapshot, _) =&gt; Task.fromFirestore(snapshot),
+      toFirestore: (task, _) =&gt; task.toFirestore(),
+    );</code></pre><h3>អាន list ផ្ទាល់</h3><pre><code>StreamBuilder&lt;QuerySnapshot&lt;Task&gt;&gt;(
+  stream: tasksRef
+      .where('ownerId', isEqualTo: uid)
+      .orderBy('updatedAt', descending: true)
+      .limit(50)
+      .snapshots(),
+  builder: (context, snapshot) {
+    if (snapshot.hasError) return const ErrorView();
+    if (!snapshot.hasData) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    final tasks = snapshot.data!.docs.map((doc) =&gt; doc.data()).toList();
+    return ListView.builder(
+      itemCount: tasks.length,
+      itemBuilder: (context, index) =&gt; TaskTile(task: tasks[index]),
+    );
+  },
+)</code></pre><h3>សរសេរ កែ និងលុប</h3><pre><code>await tasksRef.add(const Task(id: '', title: 'Read docs', done: false));
+await tasksRef.doc(taskId).update({'done': true});
+await tasksRef.doc(taskId).delete();
+
+// សរសេរឆ្លងកាត់ documents ច្រើន បែបទាំងអស់ ឬគ្មានទាល់តែសោះ។
+final batch = FirebaseFirestore.instance.batch();
+for (final id in ids) {
+  batch.update(tasksRef.doc(id), {'done': true});
+}
+await batch.commit();
+
+// អានរួចសរសេរ ដែលត្រូវរក្សាភាពត្រឹមត្រូវពេលមានការប្រើព្រមគ្នា។
+await FirebaseFirestore.instance.runTransaction((transaction) async {
+  final snapshot = await transaction.get(counterRef);
+  final current = (snapshot.data()?['count'] as int?) ?? 0;
+  transaction.update(counterRef, {'count': current + 1});
+});</code></pre><div class="doc__note">Firestore គិតថ្លៃតាម document read, write និង delete។ ត្រូវកំណត់ព្រំដែន query ដោយ <code>where</code>, <code>orderBy</code> និង <code>limit</code> ជានិច្ច ហើយកុំហៅ <code>.snapshots()</code> លើ collection ដែលគ្មានព្រំដែន។ Composite queries ត្រូវការ index ហើយសារ error នៅក្នុង console មាន link ផ្ទាល់សម្រាប់បង្កើតវា។</div><p>Offline persistence បើកតាម default លើ mobile ហើយអាចបើកសម្រាប់ web បាន។ បន្ទាប់មក reads ដំណើរការពី local cache ហើយ writes ត្រូវទុកជាជួររង់ចាំរហូតដល់ភ្ជាប់បណ្តាញឡើងវិញ ដូច្នេះ UI នៅតែដំណើរការដោយគ្មាន network។</p><h2>5. Realtime Database</h2><pre><code>flutter pub add firebase_database</code></pre><p>Realtime Database រក្សា JSON tree ធំមួយ ហើយសមសម្រាប់ការ update តូចៗញឹកញាប់ ដូចជា presence, live cursors ឬ typing indicator ក្នុង chat។ សម្រាប់ទិន្នន័យកម្មវិធីមានរចនាសម្ព័ន្ធ និងត្រូវ query គួរប្រើ Firestore វិញ។</p><pre><code>final ref = FirebaseDatabase.instance.ref('rooms/lobby/messages');
+
+await ref.push().set({
+  'text': text,
+  'uid': uid,
+  'sentAt': ServerValue.timestamp,
+});
+
+ref.onChildAdded.listen((event) {
+  final data = event.snapshot.value as Map&lt;Object?, Object?&gt;;
+  // ដោះស្រាយសារថ្មី
+});</code></pre><h2>6. Cloud Storage</h2><pre><code>flutter pub add firebase_storage</code></pre><pre><code>Future&lt;String&gt; uploadAvatar(String uid, File file) async {
+  final ref = FirebaseStorage.instance.ref('avatars/$uid.jpg');
+  final task = ref.putFile(
+    file,
+    SettableMetadata(contentType: 'image/jpeg'),
+  );
+
+  task.snapshotEvents.listen((snapshot) {
+    final progress = snapshot.bytesTransferred / snapshot.totalBytes;
+    // កែ progress indicator
+  });
+
+  await task;
+  return ref.getDownloadURL();
+}</code></pre><p>រក្សា download URL ដែលបានមកនៅក្នុង Firestore ជាប់នឹង record ដែលវាជាកម្មសិទ្ធិ។ ការលុប document មិនលុប file ទេ ដូច្នេះត្រូវលុបទាំងពីរ ឬសម្អាត orphans ដោយ Cloud Function ដែល trigger ពេលលុប។</p><h2>7. Cloud Functions</h2><pre><code>flutter pub add cloud_functions</code></pre><p>Callable functions រត់កូដ server ដែលទុកចិត្តបាន៖ payment logic, admin operations, third-party API keys និងអ្វីៗដែល client មិនត្រូវកាន់។ Auth token របស់អ្នកហៅត្រូវបានផ្ទៀងផ្ទាត់ដោយស្វ័យប្រវត្តិ។</p><pre><code>final callable =
+    FirebaseFunctions.instanceFor(region: 'asia-southeast1')
+        .httpsCallable('createOrder');
+
+try {
+  final result = await callable.call&lt;Map&lt;String, dynamic&gt;&gt;({
+    'itemId': itemId,
+    'quantity': 2,
+  });
+  final orderId = result.data['orderId'] as String;
+} on FirebaseFunctionsException catch (error) {
+  // error.code, error.message, error.details
+}</code></pre><p>ត្រូវប្រើ region ដូចនឹង region ដែល function ត្រូវបាន deploy បើមិនដូច្នេះទេ ការហៅនឹងបរាជ័យជាមួយ not-found error។</p><h2>8. Cloud Messaging (push notifications)</h2><pre><code>flutter pub add firebase_messaging</code></pre><pre><code>@pragma('vm:entry-point')
+Future&lt;void&gt; _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  // រក្សា handler នេះឱ្យខ្លី ព្រោះវារត់ក្នុង isolate ដាច់ដោយឡែក។
+}
+
+Future&lt;void&gt; setUpMessaging() async {
+  final messaging = FirebaseMessaging.instance;
+
+  await messaging.requestPermission(alert: true, badge: true, sound: true);
+
+  final token = await messaging.getToken();
+  // រក្សា token នៅលើ user document ដើម្បីឱ្យ server ផ្ញើទៅឧបករណ៍នេះបាន។
+
+  FirebaseMessaging.onBackgroundMessage(
+    _firebaseMessagingBackgroundHandler,
+  );
+
+  FirebaseMessaging.onMessage.listen((message) {
+    // កម្មវិធីនៅ foreground៖ បង្ហាញ in-app banner ផ្ទាល់ខ្លួន។
+  });
+
+  FirebaseMessaging.onMessageOpenedApp.listen((message) {
+    // អ្នកប្រើចុច notification៖ navigate ទៅ screen គោលដៅ។
+  });
+}</code></pre><p>Background handler ត្រូវតែជា top-level ឬ static function ដែលមាន annotation <code>@pragma('vm:entry-point')</code>។ លើ Apple platforms ត្រូវ upload APNs key នៅក្នុង Firebase console និងបើក capabilities Push Notifications និង Background Modes ចំណែក Android 13 ឡើងទៅត្រូវការ runtime notification permission។ សារ foreground មិនត្រូវបានបង្ហាញដោយស្វ័យប្រវត្តិទេ ដូច្នេះប្រើ FCM ជាមួយ <code>flutter_local_notifications</code> ប្រសិនបើចង់បង្ហាញ system notification ខណៈកម្មវិធីបើក។</p><h2>9. Analytics</h2><pre><code>flutter pub add firebase_analytics</code></pre><pre><code>final analytics = FirebaseAnalytics.instance;
+
+MaterialApp(
+  navigatorObservers: [
+    FirebaseAnalyticsObserver(analytics: analytics),
+  ],
+  home: const AuthGate(),
+);
+
+await analytics.logEvent(
+  name: 'lesson_complete',
+  parameters: {'lesson_id': lessonId, 'seconds': elapsed},
+);
+await analytics.setUserProperty(name: 'plan', value: 'pro');</code></pre><p><code>FirebaseAnalyticsObserver</code> log screen views ដោយស្វ័យប្រវត្តិតាមឈ្មោះ route ដូច្នេះត្រូវដាក់ឈ្មោះឱ្យ route គ្រប់មួយ។ តម្លៃ parameter ត្រូវតែជា <code>String</code> ឬ <code>num</code>។ Events អាចត្រូវការពេលច្រើនម៉ោងទើបបង្ហាញក្នុងរបាយការណ៍ ដូច្នេះប្រើ DebugView ពេលអភិវឌ្ឍ។</p><h2>10. Crashlytics</h2><pre><code>flutter pub add firebase_crashlytics</code></pre><pre><code>Future&lt;void&gt; main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  FlutterError.onError =
+      FirebaseCrashlytics.instance.recordFlutterFatalError;
+
+  PlatformDispatcher.instance.onError = (error, stack) {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    return true;
+  };
+
+  runApp(const MyApp());
+}</code></pre><p>Hook ទីមួយចាប់ errors ដែលកើតក្នុង Flutter framework ចំណែក hook ទីពីរចាប់ asynchronous errors ដែលមិនបាន catch។ បន្ថែម breadcrumbs ដោយ <code>FirebaseCrashlytics.instance.log('...')</code> និងតម្លៃ <code>setCustomKey</code> ដើម្បីឱ្យរបាយការណ៍អាចវិភាគបាន។ Crashes ពី debug builds ជាទូទៅមិន upload ទេ ដូច្នេះត្រូវផ្ទៀងផ្ទាត់ជាមួយ release build។</p><h2>11. Performance Monitoring</h2><pre><code>flutter pub add firebase_performance</code></pre><pre><code>final trace = FirebasePerformance.instance.newTrace('load_dashboard');
+await trace.start();
+final data = await repository.loadDashboard();
+trace.setMetric('items', data.length);
+await trace.stop();</code></pre><p>App start, screen rendering និង HTTP requests ត្រូវបានវាស់ដោយស្វ័យប្រវត្តិ។ បន្ថែម custom traces ជុំវិញប្រតិបត្តិការដែលអ្នកប្រើពិតជារង់ចាំ។</p><h2>12. Remote Config</h2><pre><code>flutter pub add firebase_remote_config</code></pre><pre><code>final remoteConfig = FirebaseRemoteConfig.instance;
+
+await remoteConfig.setDefaults(const {
+  'welcome_message': 'Welcome',
+  'new_checkout_enabled': false,
+});
+
+await remoteConfig.setConfigSettings(RemoteConfigSettings(
+  fetchTimeout: const Duration(seconds: 30),
+  minimumFetchInterval: const Duration(hours: 1),
+));
+
+await remoteConfig.fetchAndActivate();
+
+final enabled = remoteConfig.getBool('new_checkout_enabled');</code></pre><p>Defaults ត្រូវគ្របដណ្តប់គ្រប់ key ដើម្បីឱ្យកម្មវិធីដំណើរការត្រឹមត្រូវពេលបើកលើកដំបូង និងពេល offline។ រក្សា <code>minimumFetchInterval</code> ឱ្យវែងក្នុង release builds ហើយបន្ថយវាតែពេលអភិវឌ្ឍ បើមិនដូច្នេះទេ fetches នឹងត្រូវ throttle។</p><h2>13. App Check</h2><pre><code>flutter pub add firebase_app_check</code></pre><pre><code>await FirebaseAppCheck.instance.activate(
+  androidProvider: AndroidProvider.playIntegrity,
+  appleProvider: AppleProvider.appAttest,
+  webProvider: ReCaptchaV3Provider('your-recaptcha-site-key'),
+);</code></pre><p>App Check ផ្ទៀងផ្ទាត់ថា requests មកពីកម្មវិធីពិតរបស់អ្នក មុន Firestore, Storage និង Functions ទទួលយក។ ចុះឈ្មោះ debug tokens សម្រាប់ emulators និង CI ហើយដំណើរការ App Check ក្នុង monitoring mode ជាមុន ដើម្បីកុំឱ្យអ្នកប្រើពិតត្រូវបានទប់ស្កាត់ដោយការកំណត់ខុស។</p><h2>14. Security rules គឺជាការគ្រប់គ្រង access ពិតប្រាកដ</h2><p>កូដ client អាចត្រូវបានពិនិត្យ និងកែប្រែ ដូច្នេះរាល់ការដាក់កម្រិតត្រូវតែមាននៅក្នុង rules។ សរសេរវាព្រមជាមួយ feature មិនមែនក្រោយពេលរួចរាល់ទេ។</p><pre><code>rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tasks/{taskId} {
+      allow read: if request.auth != null
+        &amp;&amp; resource.data.ownerId == request.auth.uid;
+
+      allow create: if request.auth != null
+        &amp;&amp; request.resource.data.ownerId == request.auth.uid
+        &amp;&amp; request.resource.data.title is string;
+
+      allow update, delete: if request.auth != null
+        &amp;&amp; resource.data.ownerId == request.auth.uid;
+    }
+  }
+}</code></pre><p>កុំដាក់ចេញ test rules បើកចំហដែលអនុញ្ញាតឱ្យ read និង write ទាំងអស់។ សាកល្បង rules ជាមួយ emulator suite មុន deploy ដោយ <code>firebase deploy --only firestore:rules,storage</code>។</p><h2>15. Local Emulator Suite</h2><pre><code>firebase init emulators
+firebase emulators:start</code></pre><pre><code>if (kDebugMode) {
+  await FirebaseAuth.instance.useAuthEmulator('localhost', 9099);
+  FirebaseFirestore.instance.useFirestoreEmulator('localhost', 8080);
+  FirebaseFunctions.instance.useFunctionsEmulator('localhost', 5001);
+  await FirebaseStorage.instance.useStorageEmulator('localhost', 9199);
+}</code></pre><p>Emulators ដំណើរការ auth, Firestore, functions, storage និង rules នៅមូលដ្ឋាន៖ គ្មានការចំណាយ quota គ្មានហានិភ័យលើទិន្នន័យ production ហើយ rules failures បង្ហាញភ្លាមៗ។ Android emulator ភ្ជាប់ទៅម៉ាស៊ីន host តាម <code>10.0.2.2</code> ជំនួស <code>localhost</code>។</p><h2>16. Deploy Flutter web ទៅ Firebase Hosting</h2><pre><code>flutter build web --release
+firebase init hosting   # public directory: build/web, single-page app: yes
+firebase deploy --only hosting</code></pre><h2>17. រៀបចំកម្មវិធីតាម repositories</h2><p>កុំហៅ <code>FirebaseFirestore.instance</code> ពី widgets។ ដាក់សេវាកម្មនីមួយៗនៅក្រោយ class តូចមួយដែល return domain models និង streams រួច inject វាដោយ Provider, Riverpod ឬ get_it។ UI នៅតែអាច test បាន query logic នៅកន្លែងតែមួយ ហើយការប្តូរ ឬ mock backend មិនប៉ះ widget tree ឡើយ។</p><pre><code>class TaskRepository {
+  TaskRepository(this._firestore);
+
+  final FirebaseFirestore _firestore;
+
+  Stream&lt;List&lt;Task&gt;&gt; watchTasks(String uid) =&gt; _firestore
+      .collection('tasks')
+      .where('ownerId', isEqualTo: uid)
+      .orderBy('updatedAt', descending: true)
+      .snapshots()
+      .map((snapshot) =&gt;
+          snapshot.docs.map(Task.fromFirestore).toList());
+}</code></pre><h2>បញ្ជីពិនិត្យការកំណត់</h2><ul><li>បានរត់ <code>flutterfire configure</code> ហើយ <code>firebase_options.dart</code> ត្រូវបាន commit។</li><li><code>Firebase.initializeApp()</code> ត្រូវបាន await ក្នុង <code>main()</code> បន្ទាប់ពី <code>ensureInitialized()</code>។</li><li>Provider នីមួយៗដែលប្រើ ត្រូវបានបើកក្នុង console និងកំណត់លើគ្រប់ platform គោលដៅ។</li><li>Rules របស់ Firestore និង Storage បដិសេធតាម default និងមាន emulator tests គ្របដណ្តប់។</li><li>Queries មាន filter និង limit គ្មាន listener លើ collection ដែលគ្មានព្រំដែន។</li><li>Listeners និង controllers ត្រូវបាន cancel ក្នុង <code>dispose()</code>។</li><li>Crashlytics hooks ត្រូវបានដំឡើង និងផ្ទៀងផ្ទាត់ជាមួយ release build។</li><li>App Check ត្រូវបានបើក មុនកម្មវិធីបើកជាសាធារណៈ។</li><li>Service-account keys ត្រូវនៅលើ server ហើយមិនត្រូវដាក់បញ្ចូលក្នុងកម្មវិធីឡើយ។</li></ul><div class="doc__refs"><h2>ឯកសារយោងផ្លូវការ</h2><ul><li><a href="https://firebase.google.com/docs/flutter/setup" target="_blank" rel="noopener noreferrer">Add Firebase to your Flutter app</a></li><li><a href="https://firebase.flutter.dev/" target="_blank" rel="noopener noreferrer">FlutterFire documentation</a></li><li><a href="https://firebase.google.com/docs/auth/flutter/start" target="_blank" rel="noopener noreferrer">Firebase Authentication ក្នុង Flutter</a></li><li><a href="https://firebase.google.com/docs/firestore/quickstart" target="_blank" rel="noopener noreferrer">Cloud Firestore</a></li><li><a href="https://firebase.google.com/docs/storage/flutter/start" target="_blank" rel="noopener noreferrer">Cloud Storage</a></li><li><a href="https://firebase.google.com/docs/functions/callable" target="_blank" rel="noopener noreferrer">Callable Cloud Functions</a></li><li><a href="https://firebase.google.com/docs/cloud-messaging/flutter/client" target="_blank" rel="noopener noreferrer">Cloud Messaging</a></li><li><a href="https://firebase.google.com/docs/rules" target="_blank" rel="noopener noreferrer">Security rules</a></li><li><a href="https://firebase.google.com/docs/emulator-suite" target="_blank" rel="noopener noreferrer">Local Emulator Suite</a></li></ul></div>`}
+        />
+      ),
+    },
+  },
+  {
+    id: 'doc-22',
+    slug: 'firebase-cli-reference',
+    title: {
+      en: 'Firebase CLI Reference',
+      km: 'ឯកសារយោង Firebase CLI',
+    },
+    categoryId: 'development-tools',
+    body: {
+      en: (
+        <StaticDoc
+          html={`<p class="doc__lede">The Firebase CLI (<code>firebase-tools</code>) is the single command line entry point to every Firebase product: it creates and links projects, generates config, runs the local emulators, and deploys hosting, security rules, indexes, functions, extensions, and Remote Config templates. Everything the Firebase console does by hand, the CLI does reproducibly from a terminal or a CI job.</p><div class="doc__note">Two rules keep CLI work safe. Always know which project you are pointed at &mdash; run <code>firebase use</code> before anything destructive &mdash; and always narrow a deploy with <code>--only</code> so an unrelated part of the project is never overwritten.</div><h2>1. Install and update</h2><pre><code>npm install -g firebase-tools
+firebase --version</code></pre><p>This is the usual install and requires an active Node.js LTS release. On a machine without Node, use the standalone binary instead:</p><pre><code>curl -sL https://firebase.tools | bash</code></pre><p>The CLI changes often, and deploy errors are frequently just an old version. Update before debugging anything:</p><pre><code>npm install -g firebase-tools@latest</code></pre><h2>2. Sign in</h2><pre><code>firebase login
+firebase login:list
+firebase login --reauth
+firebase logout</code></pre><p><code>firebase login</code> opens a browser and stores the credential for every project on the machine. <code>login:list</code> shows which accounts are signed in, which is the first thing to check when a command returns a permission error. Use <code>--reauth</code> after changing password or two factor settings.</p><pre><code>firebase login --no-localhost</code></pre><p>Use <code>--no-localhost</code> from an SSH session, a container, or a Codespace, where the CLI cannot open a browser on the same machine: it prints a URL to paste elsewhere and accepts the code back.</p><h2>3. Projects and aliases</h2><pre><code>firebase projects:list
+firebase use --add
+firebase use staging
+firebase use
+firebase use --clear</code></pre><p><code>firebase use --add</code> picks a project and gives it a local alias, saved in <code>.firebaserc</code> at the repository root. Commit that file so every developer resolves the same names.</p><pre><code>{
+  "projects": {
+    "default": "my-app-dev",
+    "staging": "my-app-staging",
+    "production": "my-app-prod"
+  }
+}</code></pre><p>The active alias applies to every command in that directory. For one-off commands, or always in CI, pass the target explicitly instead of relying on state:</p><pre><code>firebase deploy --only hosting --project production</code></pre><h2>4. Initialize a project</h2><pre><code>firebase init</code></pre><p>Run this from the repository root. The prompt asks which products to set up, writes <code>firebase.json</code> and <code>.firebaserc</code>, and creates the rules, index, and functions files for the products chosen. Pass the products directly to skip the checklist:</p><pre><code>firebase init hosting
+firebase init firestore functions emulators</code></pre><p><code>firebase.json</code> is the deploy manifest. Every later command reads it:</p><pre><code>{
+  "hosting": {
+    "public": "build/web",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": { "rules": "storage.rules" },
+  "functions": [{ "source": "functions", "codebase": "default" }],
+  "emulators": {
+    "auth": { "port": 9099 },
+    "firestore": { "port": 8080 },
+    "functions": { "port": 5001 },
+    "ui": { "enabled": true }
+  }
+}</code></pre><h2>5. Deploy</h2><pre><code>firebase deploy</code></pre><p>A bare <code>firebase deploy</code> pushes every product configured in <code>firebase.json</code>. That is rarely what you want, because it can delete Cloud Functions that are deployed but missing from the current source tree. Scope it:</p><pre><code>firebase deploy --only hosting
+firebase deploy --only firestore:rules,firestore:indexes
+firebase deploy --only functions:api,functions:onUserCreate
+firebase deploy --except functions
+firebase deploy -m "Release 2.4.0" --project production</code></pre><p><code>--only</code> accepts products (<code>hosting</code>, <code>firestore</code>, <code>storage</code>, <code>functions</code>, <code>remoteconfig</code>, <code>extensions</code>), sub-targets such as <code>firestore:rules</code>, and individual function names. <code>-m</code> attaches a message visible in the console release history.</p><h2>6. Hosting</h2><pre><code>firebase deploy --only hosting
+firebase hosting:channel:deploy preview --expires 7d
+firebase hosting:channel:list
+firebase hosting:channel:delete preview</code></pre><p>Preview channels publish the same build to a temporary URL without touching production, which makes them the right way to review a change. They expire automatically; <code>--expires</code> accepts values such as <code>2h</code>, <code>7d</code>, or <code>30d</code>, up to the 30 day maximum.</p><h3>Multiple sites in one project</h3><pre><code>firebase hosting:sites:list
+firebase hosting:sites:create marketing-site
+firebase target:apply hosting marketing marketing-site
+firebase deploy --only hosting:marketing</code></pre><p>A deploy target is a stable name in <code>firebase.json</code> that maps to a real site id, so the config does not have to change when sites are renamed or added. Targets are stored in <code>.firebaserc</code>.</p><pre><code>firebase hosting:disable</code></pre><p><code>hosting:disable</code> stops serving the current content and returns a 404 page. Use it to take a site down without deleting the project.</p><h2>7. Cloud Firestore</h2><pre><code>firebase deploy --only firestore:rules
+firebase deploy --only firestore:indexes
+firebase firestore:indexes &gt; firestore.indexes.json
+firebase firestore:databases:list</code></pre><p>Rules and indexes live in version control and deploy like code. When the client logs a "requires an index" error, the message contains a console link; after creating the index there, run <code>firestore:indexes</code> to write the definition back into the repository so the next environment gets it too.</p><pre><code>firebase firestore:delete tasks --recursive
+firebase firestore:delete --all-collections</code></pre><div class="doc__note">Both delete commands are permanent and there is no undo. Confirm the active project with <code>firebase use</code> first, and prefer running them against the emulator or a throwaway project. <code>--force</code> skips the confirmation prompt and should only appear in scripts you have already tested.</div><h2>8. Realtime Database</h2><pre><code>firebase database:get /users --pretty
+firebase database:get /users --limit-to-first 10
+firebase database:set /config config.json
+firebase database:update /users/uid patch.json
+firebase database:push /logs entry.json
+firebase database:remove /temp
+firebase database:instances:list
+firebase database:profile -o profile.json</code></pre><p><code>database:set</code> replaces the whole path, <code>database:update</code> merges only the keys in the file, and <code>database:push</code> appends under a generated key. <code>database:profile</code> records live operations for a period and reports which paths cost the most, which is how you find an unindexed query.</p><h2>9. Cloud Storage</h2><pre><code>firebase deploy --only storage</code></pre><p>Storage has no data commands in the CLI; it deploys the rules file named under <code>"storage"</code> in <code>firebase.json</code>. Manage the objects themselves with <code>gsutil</code> or the Google Cloud CLI.</p><h2>10. Cloud Functions</h2><pre><code>firebase deploy --only functions
+firebase deploy --only functions:api
+firebase functions:list
+firebase functions:log
+firebase functions:log --only api --lines 100
+firebase functions:delete api --region us-central1</code></pre><p>Deploying a single function by name is much faster and avoids touching unrelated ones. <code>functions:delete</code> is the way to remove a function that no longer exists in source without running a full deploy.</p><h3>Secrets</h3><pre><code>firebase functions:secrets:set STRIPE_KEY
+firebase functions:secrets:access STRIPE_KEY
+firebase functions:secrets:destroy STRIPE_KEY
+firebase functions:secrets:prune</code></pre><p>Secrets are stored in Google Secret Manager and bound to a function at deploy time. Non-secret configuration belongs in a <code>.env</code> file next to the functions source. The old <code>functions:config:set</code> mechanism is legacy first-generation tooling; new code should not use it.</p><h2>11. Local Emulator Suite</h2><pre><code>firebase init emulators
+firebase emulators:start
+firebase emulators:start --only auth,firestore,functions</code></pre><p>The emulators run auth, Firestore, Realtime Database, functions, storage, hosting, and rules evaluation on your machine, with a web UI on port 4000. No quota is consumed and production data is never at risk.</p><pre><code>firebase emulators:start --import ./seed --export-on-exit ./seed
+firebase emulators:export ./seed</code></pre><p><code>--import</code> together with <code>--export-on-exit</code> gives a persistent local dataset across restarts, so you are not re-creating test accounts every morning.</p><pre><code>firebase emulators:exec "npm test"
+firebase emulators:exec --only firestore "npm run test:rules"</code></pre><p><code>emulators:exec</code> starts the emulators, runs the command, shuts everything down, and exits with the command's status code. This is the form to use in CI.</p><h2>12. App Distribution</h2><pre><code>firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk --app 1:1234567890:android:abc123 --groups "qa,designers" --release-notes "Fixes login crash"
+firebase appdistribution:testers:add tester@example.com
+firebase appdistribution:testers:list</code></pre><p>Find the <code>--app</code> value in the console under Project settings, or with <code>firebase apps:list</code>. Use <code>--release-notes-file</code> instead of <code>--release-notes</code> when the notes are generated from a changelog.</p><h2>13. Crashlytics</h2><pre><code>firebase crashlytics:symbols:upload --app=1:1234567890:ios:abc123 path/to/dSYMs</code></pre><p>The Gradle and Xcode build integrations upload symbols automatically. Reach for this command when a release was built outside the normal pipeline and stack traces come back unsymbolicated.</p><h2>14. Remote Config</h2><pre><code>firebase remoteconfig:get -o remoteconfig.template.json
+firebase remoteconfig:versions:list --limit 5
+firebase remoteconfig:rollback --version-number 42
+firebase deploy --only remoteconfig</code></pre><p>Exporting the template into the repository makes config changes reviewable in a pull request instead of being edited live in the console. <code>remoteconfig:rollback</code> is the fastest recovery when a bad flag reaches users.</p><h2>15. Extensions</h2><pre><code>firebase ext:list
+firebase ext:install firebase/firestore-send-email
+firebase ext:configure firestore-send-email
+firebase ext:update firestore-send-email
+firebase ext:uninstall firestore-send-email
+firebase ext:export
+firebase deploy --only extensions</code></pre><p><code>ext:export</code> writes already-installed extensions and their parameters into the local manifest, which brings a project that was configured through the console back under version control.</p><h2>16. Apps and SDK config</h2><pre><code>firebase apps:list
+firebase apps:create ANDROID "My App Android" --package-name com.example.app
+firebase apps:sdkconfig WEB 1:1234567890:web:abc123
+firebase apps:android:sha:list 1:1234567890:android:abc123
+firebase apps:android:sha:create 1:1234567890:android:abc123 AA:BB:CC:DD</code></pre><p><code>apps:sdkconfig</code> prints the config an SDK needs, which is how you regenerate <code>google-services.json</code> or the web config without opening the console. Android SHA fingerprints must be registered before Google sign-in, phone auth, or Dynamic Links will work on a given build.</p><h2>17. CI and automation</h2><p>Authenticate CI with a service account, not a personal login:</p><pre><code>export GOOGLE_APPLICATION_CREDENTIALS=/secure/service-account.json
+firebase deploy --only hosting --project production --non-interactive</code></pre><p>The older <code>firebase login:ci</code> flow that produces a <code>FIREBASE_TOKEN</code> still runs, but it is deprecated and ties deploys to one person's account. For GitHub repositories, the CLI can generate the workflow for you:</p><pre><code>firebase init hosting:github</code></pre><p>That sets up a service account secret, deploys a preview channel on every pull request, and deploys to live on merge.</p><h2>18. Flags worth knowing</h2><ul><li><code>--project &lt;id|alias&gt;</code> &mdash; target one project for this command, ignoring the active alias.</li><li><code>--only</code> / <code>--except</code> &mdash; narrow or exclude products, sub-targets, and function names.</li><li><code>--non-interactive</code> &mdash; fail instead of prompting; required in CI.</li><li><code>--force</code> &mdash; accept destructive confirmations automatically.</li><li><code>--json</code> &mdash; machine-readable output for scripts.</li><li><code>--debug</code> &mdash; verbose logging plus a <code>firebase-debug.log</code> file.</li><li><code>--config &lt;path&gt;</code> &mdash; use a <code>firebase.json</code> outside the current directory.</li><li><code>firebase help &lt;command&gt;</code> &mdash; the full flag list for any command.</li></ul><h2>19. Troubleshooting</h2><ul><li><strong>Permission denied or HTTP 403.</strong> Check <code>firebase login:list</code> and <code>firebase use</code>; you are usually on the wrong account or the wrong project, or the account lacks the IAM role for that product.</li><li><strong>A deploy removed functions.</strong> A full <code>firebase deploy</code> deletes deployed functions that are missing from source. Always deploy functions with <code>--only functions:name</code>.</li><li><strong>Functions deploy fails immediately.</strong> Confirm the <code>engines.node</code> version in <code>functions/package.json</code> is a runtime Firebase still supports, and that the project is on the Blaze plan if the code makes outbound network calls.</li><li><strong>Emulator port already in use.</strong> Change the port in the <code>emulators</code> block of <code>firebase.json</code> rather than killing processes blindly.</li><li><strong>Android emulator cannot reach the local suite.</strong> Use <code>10.0.2.2</code> instead of <code>localhost</code> from inside the emulator.</li><li><strong>Unexplained failure.</strong> Re-run with <code>--debug</code> and read <code>firebase-debug.log</code>, then update the CLI before investigating further.</li></ul><h2>Checklist</h2><ul><li><code>firebase --version</code> is current before debugging a deploy.</li><li><code>.firebaserc</code> is committed and its aliases match the real environments.</li><li>Every deploy in a script or CI job passes <code>--project</code> and <code>--only</code>.</li><li>Rules and indexes are deployed from version control, never edited in the console.</li><li>Destructive commands were tried against the emulator or a dev project first.</li><li>CI authenticates with a service account, not <code>FIREBASE_TOKEN</code>.</li><li>Secrets go through <code>functions:secrets:set</code>, not source files.</li><li>Tests run under <code>firebase emulators:exec</code> so they never touch production.</li></ul><div class="doc__refs"><h2>Official references</h2><ul><li><a href="https://firebase.google.com/docs/cli" target="_blank" rel="noopener noreferrer">Firebase CLI reference</a></li><li><a href="https://firebase.google.com/docs/cli#command_reference" target="_blank" rel="noopener noreferrer">Full command list</a></li><li><a href="https://firebase.google.com/docs/hosting/full-config" target="_blank" rel="noopener noreferrer">Configure Hosting behaviour</a></li><li><a href="https://firebase.google.com/docs/hosting/test-preview-deploy" target="_blank" rel="noopener noreferrer">Hosting preview channels</a></li><li><a href="https://firebase.google.com/docs/emulator-suite" target="_blank" rel="noopener noreferrer">Local Emulator Suite</a></li><li><a href="https://firebase.google.com/docs/functions/config-env" target="_blank" rel="noopener noreferrer">Functions environment and secrets</a></li><li><a href="https://firebase.google.com/docs/rules/manage-deploy" target="_blank" rel="noopener noreferrer">Deploy security rules</a></li><li><a href="https://firebase.google.com/docs/app-distribution" target="_blank" rel="noopener noreferrer">App Distribution</a></li><li><a href="https://github.com/firebase/firebase-tools" target="_blank" rel="noopener noreferrer">firebase-tools on GitHub</a></li></ul></div>`}
+        />
+      ),
+      km: (
+        <StaticDoc
+          html={`<p class="doc__lede">Firebase CLI (<code>firebase-tools</code>) គឺជាច្រកចូលតែមួយតាម command line ទៅកាន់គ្រប់ផលិតផលរបស់ Firebase៖ វាបង្កើត និងភ្ជាប់ projects បង្កើត config ដំណើរការ emulators នៅមូលដ្ឋាន និង deploy hosting, security rules, indexes, functions, extensions និង Remote Config templates។ អ្វីដែល Firebase console ធ្វើដោយដៃ CLI អាចធ្វើវាឡើងវិញបានពី terminal ឬពី CI job។</p><div class="doc__note">មានច្បាប់ពីរដែលធ្វើឱ្យការប្រើ CLI មានសុវត្ថិភាព។ ត្រូវដឹងជានិច្ចថាអ្នកកំពុងតម្រង់ទៅ project ណា &mdash; រត់ <code>firebase use</code> មុនធ្វើអ្វីដែលបំផ្លាញទិន្នន័យ &mdash; ហើយត្រូវកំណត់វិសាលភាព deploy ដោយ <code>--only</code> ជានិច្ច ដើម្បីកុំឱ្យផ្នែកផ្សេងនៃ project ត្រូវសរសេរជាន់លើ។</div><h2>1. ដំឡើង និងធ្វើបច្ចុប្បន្នភាព</h2><pre><code>npm install -g firebase-tools
+firebase --version</code></pre><p>នេះជាវិធីដំឡើងធម្មតា ហើយវាត្រូវការ Node.js LTS ដែលនៅដំណើរការ។ បើម៉ាស៊ីនគ្មាន Node ប្រើ binary ឈរតែឯងជំនួស៖</p><pre><code>curl -sL https://firebase.tools | bash</code></pre><p>CLI ផ្លាស់ប្តូរញឹកញាប់ ហើយកំហុស deploy ជាច្រើនគ្រាន់តែមកពី version ចាស់។ ធ្វើបច្ចុប្បន្នភាពមុននឹងចាប់ផ្តើមរកមូលហេតុ៖</p><pre><code>npm install -g firebase-tools@latest</code></pre><h2>2. ចូលគណនី</h2><pre><code>firebase login
+firebase login:list
+firebase login --reauth
+firebase logout</code></pre><p><code>firebase login</code> បើក browser ហើយរក្សាទុក credential សម្រាប់គ្រប់ project លើម៉ាស៊ីននោះ។ <code>login:list</code> បង្ហាញគណនីណាដែលបានចូល ដែលជារឿងដំបូងត្រូវពិនិត្យពេល command ត្រឡប់កំហុសសិទ្ធិ។ ប្រើ <code>--reauth</code> បន្ទាប់ពីប្តូរពាក្យសម្ងាត់ ឬការកំណត់ two factor។</p><pre><code>firebase login --no-localhost</code></pre><p>ប្រើ <code>--no-localhost</code> ពី SSH session, container ឬ Codespace ដែល CLI មិនអាចបើក browser លើម៉ាស៊ីនតែមួយបាន៖ វាបោះពុម្ព URL ឱ្យអ្នកបើកកន្លែងផ្សេង រួចទទួលយកកូដត្រឡប់មកវិញ។</p><h2>3. Projects និង aliases</h2><pre><code>firebase projects:list
+firebase use --add
+firebase use staging
+firebase use
+firebase use --clear</code></pre><p><code>firebase use --add</code> ជ្រើសរើស project មួយ ហើយដាក់ alias មូលដ្ឋានឱ្យវា ដែលរក្សាទុកក្នុង <code>.firebaserc</code> នៅ root នៃ repository។ Commit ឯកសារនោះ ដើម្បីឱ្យអ្នកអភិវឌ្ឍន៍គ្រប់គ្នាប្រើឈ្មោះដូចគ្នា។</p><pre><code>{
+  "projects": {
+    "default": "my-app-dev",
+    "staging": "my-app-staging",
+    "production": "my-app-prod"
+  }
+}</code></pre><p>Alias ដែលកំពុងសកម្មអនុវត្តលើគ្រប់ command ក្នុង directory នោះ។ សម្រាប់ command តែម្តង ឬជានិច្ចក្នុង CI ត្រូវបញ្ជាក់គោលដៅដោយផ្ទាល់ ជាជាងពឹងលើ state៖</p><pre><code>firebase deploy --only hosting --project production</code></pre><h2>4. ចាប់ផ្តើម project</h2><pre><code>firebase init</code></pre><p>រត់វាពី root នៃ repository។ ការសួរនឹងសួរថាត្រូវរៀបចំផលិតផលណាខ្លះ រួចសរសេរ <code>firebase.json</code> និង <code>.firebaserc</code> ព្រមទាំងបង្កើតឯកសារ rules, indexes និង functions សម្រាប់ផលិតផលដែលបានជ្រើស។ បញ្ជាក់ផលិតផលដោយផ្ទាល់ដើម្បីរំលងបញ្ជីសួរ៖</p><pre><code>firebase init hosting
+firebase init firestore functions emulators</code></pre><p><code>firebase.json</code> គឺជា manifest សម្រាប់ deploy។ គ្រប់ command ក្រោយៗអានវា៖</p><pre><code>{
+  "hosting": {
+    "public": "build/web",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": { "rules": "storage.rules" },
+  "functions": [{ "source": "functions", "codebase": "default" }],
+  "emulators": {
+    "auth": { "port": 9099 },
+    "firestore": { "port": 8080 },
+    "functions": { "port": 5001 },
+    "ui": { "enabled": true }
+  }
+}</code></pre><h2>5. Deploy</h2><pre><code>firebase deploy</code></pre><p><code>firebase deploy</code> ទទេនឹងរុញគ្រប់ផលិតផលដែលបានកំណត់ក្នុង <code>firebase.json</code>។ ជាទូទៅនោះមិនមែនជាអ្វីដែលអ្នកចង់បានទេ ព្រោះវាអាចលុប Cloud Functions ដែល deploy រួច តែមិនមានក្នុង source ពេលនេះ។ កំណត់វិសាលភាពវិញ៖</p><pre><code>firebase deploy --only hosting
+firebase deploy --only firestore:rules,firestore:indexes
+firebase deploy --only functions:api,functions:onUserCreate
+firebase deploy --except functions
+firebase deploy -m "Release 2.4.0" --project production</code></pre><p><code>--only</code> ទទួលយកផលិតផល (<code>hosting</code>, <code>firestore</code>, <code>storage</code>, <code>functions</code>, <code>remoteconfig</code>, <code>extensions</code>) sub-targets ដូចជា <code>firestore:rules</code> និងឈ្មោះ function នីមួយៗ។ <code>-m</code> ភ្ជាប់សារដែលមើលឃើញក្នុងប្រវត្តិ release នៅក្នុង console។</p><h2>6. Hosting</h2><pre><code>firebase deploy --only hosting
+firebase hosting:channel:deploy preview --expires 7d
+firebase hosting:channel:list
+firebase hosting:channel:delete preview</code></pre><p>Preview channels បោះពុម្ព build ដដែលទៅ URL បណ្តោះអាសន្នដោយមិនប៉ះ production ដែលធ្វើឱ្យវាជាវិធីត្រឹមត្រូវសម្រាប់ការត្រួតពិនិត្យ។ វាផុតកំណត់ដោយស្វ័យប្រវត្តិ។ <code>--expires</code> ទទួលតម្លៃដូចជា <code>2h</code>, <code>7d</code> ឬ <code>30d</code> រហូតដល់អតិបរមា 30 ថ្ងៃ។</p><h3>Sites ច្រើនក្នុង project តែមួយ</h3><pre><code>firebase hosting:sites:list
+firebase hosting:sites:create marketing-site
+firebase target:apply hosting marketing marketing-site
+firebase deploy --only hosting:marketing</code></pre><p>Deploy target គឺជាឈ្មោះថេរក្នុង <code>firebase.json</code> ដែលភ្ជាប់ទៅ site id ពិត ដូច្នេះ config មិនចាំបាច់ប្តូរពេល sites ត្រូវប្តូរឈ្មោះ ឬបន្ថែម។ Targets ត្រូវរក្សាទុកក្នុង <code>.firebaserc</code>។</p><pre><code>firebase hosting:disable</code></pre><p><code>hosting:disable</code> បញ្ឈប់ការបម្រើមាតិកាបច្ចុប្បន្ន ហើយត្រឡប់ទំព័រ 404។ ប្រើវាដើម្បីបិទ site ដោយមិនលុប project។</p><h2>7. Cloud Firestore</h2><pre><code>firebase deploy --only firestore:rules
+firebase deploy --only firestore:indexes
+firebase firestore:indexes &gt; firestore.indexes.json
+firebase firestore:databases:list</code></pre><p>Rules និង indexes ស្ថិតក្នុង version control ហើយ deploy ដូចកូដ។ ពេល client បង្ហាញកំហុស "requires an index" សារនោះមានតំណទៅ console។ បន្ទាប់ពីបង្កើត index នៅទីនោះរួច រត់ <code>firestore:indexes</code> ដើម្បីសរសេរនិយមន័យត្រឡប់ចូល repository វិញ ដើម្បីឱ្យបរិស្ថានបន្ទាប់ទទួលបានវាដែរ។</p><pre><code>firebase firestore:delete tasks --recursive
+firebase firestore:delete --all-collections</code></pre><div class="doc__note">Command លុបទាំងពីរនេះគឺអចិន្ត្រៃយ៍ ហើយគ្មានការត្រឡប់វិញទេ។ ផ្ទៀងផ្ទាត់ project សកម្មដោយ <code>firebase use</code> ជាមុនសិន ហើយគួររត់វាលើ emulator ឬ project សាកល្បង។ <code>--force</code> រំលងការសួរបញ្ជាក់ ហើយគួរលេចឡើងតែក្នុង scripts ដែលអ្នកបានសាកល្បងរួចប៉ុណ្ណោះ។</div><h2>8. Realtime Database</h2><pre><code>firebase database:get /users --pretty
+firebase database:get /users --limit-to-first 10
+firebase database:set /config config.json
+firebase database:update /users/uid patch.json
+firebase database:push /logs entry.json
+firebase database:remove /temp
+firebase database:instances:list
+firebase database:profile -o profile.json</code></pre><p><code>database:set</code> ជំនួសទាំងស្រុងនៅ path នោះ <code>database:update</code> បញ្ចូលតែ keys ដែលមានក្នុងឯកសារ ហើយ <code>database:push</code> បន្ថែមក្រោម key ដែលបង្កើតដោយស្វ័យប្រវត្តិ។ <code>database:profile</code> កត់ត្រាប្រតិបត្តិការផ្ទាល់ក្នុងរយៈពេលមួយ ហើយរាយការណ៍ថា path ណាចំណាយច្រើនជាងគេ ដែលជាវិធីរក query ដែលគ្មាន index។</p><h2>9. Cloud Storage</h2><pre><code>firebase deploy --only storage</code></pre><p>Storage គ្មាន command សម្រាប់ទិន្នន័យក្នុង CLI ទេ។ វា deploy តែឯកសារ rules ដែលមានឈ្មោះក្រោម <code>"storage"</code> ក្នុង <code>firebase.json</code>។ គ្រប់គ្រង objects ដោយ <code>gsutil</code> ឬ Google Cloud CLI។</p><h2>10. Cloud Functions</h2><pre><code>firebase deploy --only functions
+firebase deploy --only functions:api
+firebase functions:list
+firebase functions:log
+firebase functions:log --only api --lines 100
+firebase functions:delete api --region us-central1</code></pre><p>ការ deploy function តែមួយតាមឈ្មោះលឿនជាងច្រើន ហើយចៀសវាងប៉ះ functions ដទៃ។ <code>functions:delete</code> ជាវិធីលុប function ដែលលែងមានក្នុង source ដោយមិនចាំបាច់ deploy ទាំងអស់។</p><h3>Secrets</h3><pre><code>firebase functions:secrets:set STRIPE_KEY
+firebase functions:secrets:access STRIPE_KEY
+firebase functions:secrets:destroy STRIPE_KEY
+firebase functions:secrets:prune</code></pre><p>Secrets ត្រូវរក្សាទុកក្នុង Google Secret Manager ហើយភ្ជាប់ទៅ function ពេល deploy។ ការកំណត់ដែលមិនមែនជាការសម្ងាត់គួរនៅក្នុងឯកសារ <code>.env</code> ក្បែរ source របស់ functions។ យន្តការចាស់ <code>functions:config:set</code> ជាឧបករណ៍ជំនាន់ទីមួយ ហើយកូដថ្មីមិនគួរប្រើវាទេ។</p><h2>11. Local Emulator Suite</h2><pre><code>firebase init emulators
+firebase emulators:start
+firebase emulators:start --only auth,firestore,functions</code></pre><p>Emulators ដំណើរការ auth, Firestore, Realtime Database, functions, storage, hosting និងការវាយតម្លៃ rules នៅលើម៉ាស៊ីនរបស់អ្នក ជាមួយ web UI នៅ port 4000។ គ្មានការចំណាយ quota ហើយទិន្នន័យ production មិនប្រឈមហានិភ័យឡើយ។</p><pre><code>firebase emulators:start --import ./seed --export-on-exit ./seed
+firebase emulators:export ./seed</code></pre><p><code>--import</code> ជាមួយ <code>--export-on-exit</code> ផ្តល់ dataset មូលដ្ឋានដែលនៅជាប់ឆ្លងកាត់ការបើកឡើងវិញ ដូច្នេះអ្នកមិនចាំបាច់បង្កើតគណនីសាកល្បងឡើងវិញរាល់ព្រឹកទេ។</p><pre><code>firebase emulators:exec "npm test"
+firebase emulators:exec --only firestore "npm run test:rules"</code></pre><p><code>emulators:exec</code> បើក emulators រត់ command បិទអ្វីៗទាំងអស់ រួចចាកចេញដោយ status code របស់ command នោះ។ នេះជាទម្រង់ដែលត្រូវប្រើក្នុង CI។</p><h2>12. App Distribution</h2><pre><code>firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk --app 1:1234567890:android:abc123 --groups "qa,designers" --release-notes "Fixes login crash"
+firebase appdistribution:testers:add tester@example.com
+firebase appdistribution:testers:list</code></pre><p>រកតម្លៃ <code>--app</code> ក្នុង console នៅ Project settings ឬដោយ <code>firebase apps:list</code>។ ប្រើ <code>--release-notes-file</code> ជំនួស <code>--release-notes</code> ពេលកំណត់ចំណាំត្រូវបង្កើតពី changelog។</p><h2>13. Crashlytics</h2><pre><code>firebase crashlytics:symbols:upload --app=1:1234567890:ios:abc123 path/to/dSYMs</code></pre><p>ការភ្ជាប់ជាមួយ Gradle និង Xcode ផ្ទុក symbols ដោយស្វ័យប្រវត្តិរួចហើយ។ ប្រើ command នេះពេល release ត្រូវបាន build នៅក្រៅ pipeline ធម្មតា ហើយ stack traces ត្រឡប់មកវិញដោយគ្មាន symbol។</p><h2>14. Remote Config</h2><pre><code>firebase remoteconfig:get -o remoteconfig.template.json
+firebase remoteconfig:versions:list --limit 5
+firebase remoteconfig:rollback --version-number 42
+firebase deploy --only remoteconfig</code></pre><p>ការនាំចេញ template ចូល repository ធ្វើឱ្យការផ្លាស់ប្តូរ config អាចត្រួតពិនិត្យបានក្នុង pull request ជំនួសការកែផ្ទាល់ក្នុង console។ <code>remoteconfig:rollback</code> ជាការសង្គ្រោះលឿនបំផុតពេល flag ខូចទៅដល់អ្នកប្រើ។</p><h2>15. Extensions</h2><pre><code>firebase ext:list
+firebase ext:install firebase/firestore-send-email
+firebase ext:configure firestore-send-email
+firebase ext:update firestore-send-email
+firebase ext:uninstall firestore-send-email
+firebase ext:export
+firebase deploy --only extensions</code></pre><p><code>ext:export</code> សរសេរ extensions ដែលបានដំឡើងរួច និង parameters របស់វាចូលក្នុង manifest មូលដ្ឋាន ដែលនាំ project ដែលកំណត់តាម console ត្រឡប់មកក្រោម version control វិញ។</p><h2>16. Apps និង SDK config</h2><pre><code>firebase apps:list
+firebase apps:create ANDROID "My App Android" --package-name com.example.app
+firebase apps:sdkconfig WEB 1:1234567890:web:abc123
+firebase apps:android:sha:list 1:1234567890:android:abc123
+firebase apps:android:sha:create 1:1234567890:android:abc123 AA:BB:CC:DD</code></pre><p><code>apps:sdkconfig</code> បោះពុម្ព config ដែល SDK ត្រូវការ ដែលជាវិធីបង្កើត <code>google-services.json</code> ឬ config សម្រាប់ web ឡើងវិញដោយមិនបើក console។ SHA fingerprints របស់ Android ត្រូវចុះឈ្មោះមុន Google sign-in, phone auth ឬ Dynamic Links អាចដំណើរការលើ build នោះ។</p><h2>17. CI និងស្វ័យប្រវត្តិកម្ម</h2><p>ផ្ទៀងផ្ទាត់ CI ដោយ service account មិនមែនដោយការចូលគណនីផ្ទាល់ខ្លួនទេ៖</p><pre><code>export GOOGLE_APPLICATION_CREDENTIALS=/secure/service-account.json
+firebase deploy --only hosting --project production --non-interactive</code></pre><p>ដំណើរការចាស់ <code>firebase login:ci</code> ដែលបង្កើត <code>FIREBASE_TOKEN</code> នៅតែដំណើរការ ប៉ុន្តែវាត្រូវបានបោះបង់ ហើយចង deploys ទៅនឹងគណនីមនុស្សតែម្នាក់។ សម្រាប់ repositories លើ GitHub, CLI អាចបង្កើត workflow ជូនអ្នក៖</p><pre><code>firebase init hosting:github</code></pre><p>វារៀបចំ secret សម្រាប់ service account, deploy preview channel លើគ្រប់ pull request និង deploy ទៅ live ពេល merge។</p><h2>18. Flags ដែលគួរដឹង</h2><ul><li><code>--project &lt;id|alias&gt;</code> &mdash; តម្រង់ទៅ project មួយសម្រាប់ command នេះ ដោយមិនគិត alias សកម្ម។</li><li><code>--only</code> / <code>--except</code> &mdash; កំណត់ ឬដកផលិតផល sub-targets និងឈ្មោះ functions។</li><li><code>--non-interactive</code> &mdash; បរាជ័យជំនួសការសួរ ដែលចាំបាច់ក្នុង CI។</li><li><code>--force</code> &mdash; ទទួលយកការបញ្ជាក់ដែលបំផ្លាញទិន្នន័យដោយស្វ័យប្រវត្តិ។</li><li><code>--json</code> &mdash; លទ្ធផលដែលម៉ាស៊ីនអានបាន សម្រាប់ scripts។</li><li><code>--debug</code> &mdash; log លម្អិត បូកនឹងឯកសារ <code>firebase-debug.log</code>។</li><li><code>--config &lt;path&gt;</code> &mdash; ប្រើ <code>firebase.json</code> នៅក្រៅ directory បច្ចុប្បន្ន។</li><li><code>firebase help &lt;command&gt;</code> &mdash; បញ្ជី flags ពេញលេញសម្រាប់ command ណាមួយ។</li></ul><h2>19. ការដោះស្រាយបញ្ហា</h2><ul><li><strong>Permission denied ឬ HTTP 403។</strong> ពិនិត្យ <code>firebase login:list</code> និង <code>firebase use</code>។ ជាទូទៅអ្នកនៅលើគណនីខុស ឬ project ខុស ឬគណនីខ្វះ IAM role សម្រាប់ផលិតផលនោះ។</li><li><strong>Deploy បានលុប functions។</strong> <code>firebase deploy</code> ពេញលេញលុប functions ដែល deploy រួច តែមិនមានក្នុង source។ ត្រូវ deploy functions ដោយ <code>--only functions:name</code> ជានិច្ច។</li><li><strong>Functions deploy បរាជ័យភ្លាមៗ។</strong> ផ្ទៀងផ្ទាត់ថា <code>engines.node</code> ក្នុង <code>functions/package.json</code> ជា runtime ដែល Firebase នៅទ្រទ្រង់ ហើយ project នៅលើគម្រោង Blaze បើកូដហៅបណ្តាញខាងក្រៅ។</li><li><strong>Port របស់ emulator ត្រូវប្រើរួច។</strong> ប្តូរ port ក្នុងផ្នែក <code>emulators</code> នៃ <code>firebase.json</code> ជាជាងសម្លាប់ processes ដោយងងឹត។</li><li><strong>Android emulator មិនអាចទៅដល់ suite មូលដ្ឋាន។</strong> ប្រើ <code>10.0.2.2</code> ជំនួស <code>localhost</code> ពីខាងក្នុង emulator។</li><li><strong>បរាជ័យដោយគ្មានការពន្យល់។</strong> រត់ឡើងវិញដោយ <code>--debug</code> ហើយអាន <code>firebase-debug.log</code> រួចធ្វើបច្ចុប្បន្នភាព CLI មុននឹងស៊ើបអង្កេតបន្ត។</li></ul><h2>បញ្ជីពិនិត្យ</h2><ul><li><code>firebase --version</code> ជា version ថ្មី មុននឹងរកមូលហេតុនៃ deploy។</li><li><code>.firebaserc</code> ត្រូវបាន commit ហើយ aliases ត្រូវនឹងបរិស្ថានពិត។</li><li>រាល់ deploy ក្នុង script ឬ CI job បញ្ជូន <code>--project</code> និង <code>--only</code>។</li><li>Rules និង indexes ត្រូវ deploy ពី version control មិនមែនកែក្នុង console ទេ។</li><li>Command ដែលបំផ្លាញទិន្នន័យត្រូវសាកល្បងលើ emulator ឬ project សាកល្បងជាមុន។</li><li>CI ផ្ទៀងផ្ទាត់ដោយ service account មិនមែន <code>FIREBASE_TOKEN</code> ទេ។</li><li>Secrets ឆ្លងកាត់ <code>functions:secrets:set</code> មិនមែនក្នុងឯកសារ source ទេ។</li><li>Tests រត់ក្រោម <code>firebase emulators:exec</code> ដូច្នេះវាមិនប៉ះ production ឡើយ។</li></ul><div class="doc__refs"><h2>ឯកសារយោងផ្លូវការ</h2><ul><li><a href="https://firebase.google.com/docs/cli" target="_blank" rel="noopener noreferrer">Firebase CLI reference</a></li><li><a href="https://firebase.google.com/docs/cli#command_reference" target="_blank" rel="noopener noreferrer">បញ្ជី command ពេញលេញ</a></li><li><a href="https://firebase.google.com/docs/hosting/full-config" target="_blank" rel="noopener noreferrer">កំណត់ឥរិយាបថ Hosting</a></li><li><a href="https://firebase.google.com/docs/hosting/test-preview-deploy" target="_blank" rel="noopener noreferrer">Hosting preview channels</a></li><li><a href="https://firebase.google.com/docs/emulator-suite" target="_blank" rel="noopener noreferrer">Local Emulator Suite</a></li><li><a href="https://firebase.google.com/docs/functions/config-env" target="_blank" rel="noopener noreferrer">Environment និង secrets របស់ Functions</a></li><li><a href="https://firebase.google.com/docs/rules/manage-deploy" target="_blank" rel="noopener noreferrer">Deploy security rules</a></li><li><a href="https://firebase.google.com/docs/app-distribution" target="_blank" rel="noopener noreferrer">App Distribution</a></li><li><a href="https://github.com/firebase/firebase-tools" target="_blank" rel="noopener noreferrer">firebase-tools នៅលើ GitHub</a></li></ul></div>`}
+        />
+      ),
+    },
+  },
+  {
+    id: 'doc-23',
+    slug: 'free-icon-libraries',
+    title: {
+      en: 'Free Icon Libraries for Developers',
+      km: 'បណ្ណាល័យរូបតំណាងឥតគិតថ្លៃសម្រាប់អ្នកអភិវឌ្ឍន៍',
+    },
+    categoryId: 'react-design',
+    body: {
+      en: (
+        <StaticDoc
+          html={`<p class="doc__lede">Icons come from two different worlds, and mixing them up is the most common reason an interface looks assembled instead of designed. Brand marks &mdash; the VS Code, GitHub, Android Studio, React, and Docker logos &mdash; are fixed artwork you reproduce exactly. UI icons &mdash; search, settings, trash &mdash; are a drawing style you commit to, and they only look right when every icon on the screen comes from the same set. The eight sources below are all free, and each one is the correct answer to a different question.</p><h2>1. Comparison at a glance</h2><div class="doc__table"><table><thead><tr><th>Website</th><th>Best for</th><th>Free</th></tr></thead><tbody><tr><td>Simple Icons</td><td>Brand logos (VS Code, GitHub, Android Studio, React, Docker, and similar)</td><td>Yes &mdash; CC0, monochrome only</td></tr><tr><td>Iconify</td><td>A unified API over 200,000+ icons from more than 150 libraries</td><td>Yes &mdash; per-set licences</td></tr><tr><td>Devicon</td><td>Programming languages, frameworks, IDEs, and developer tools</td><td>Yes &mdash; MIT</td></tr><tr><td>Icons8</td><td>High-quality app and software icons in many matching styles</td><td>Yes, with limits &mdash; free tier requires attribution</td></tr><tr><td>Font Awesome</td><td>General UI icons, especially in non-React stacks</td><td>Yes &mdash; free tier; Pro is paid</td></tr><tr><td>Lucide</td><td>Clean, modern open-source UI icons</td><td>Yes &mdash; ISC</td></tr><tr><td>Tabler Icons</td><td>Minimal stroke SVG icons with very broad coverage</td><td>Yes &mdash; MIT</td></tr><tr><td>Heroicons</td><td>Tailwind CSS projects</td><td>Yes &mdash; MIT</td></tr></tbody></table></div><div class="doc__note">Pick <strong>one</strong> UI set for the whole product and stay on it. Lucide, Tabler, Heroicons, and Font Awesome are each internally consistent but drawn on different grids and stroke weights, so an interface that borrows from two of them reads as slightly broken even to users who cannot say why. Brand logos are the exception: they always come from a brand source, never from your UI set.</div><h2>2. Simple Icons</h2><p>Over 3,000 SVG logos for brands, products, and open-source projects, released under CC0. Every icon is a single monochrome path plus the brand&rsquo;s official hex colour, which is exactly what a footer, a tech-stack row, or a README badge needs.</p><p>The CDN needs no install at all &mdash; the slug is the lowercased brand name:</p><pre><code>&lt;img src="https://cdn.simpleicons.org/github" width="24" alt="GitHub" /&gt;
+&lt;img src="https://cdn.simpleicons.org/docker/2496ED" width="24" alt="Docker" /&gt;
+&lt;img src="https://cdn.simpleicons.org/react/61DAFB/white" width="24" alt="React" /&gt;</code></pre><p>The first colour argument sets the fill; the second is used when the viewer prefers a dark colour scheme, so one tag covers both themes. For a bundled build, install the package and read the path data directly:</p><pre><code>npm install simple-icons</code></pre><pre><code>import { siGithub } from 'simple-icons'
+
+// siGithub.path -> the SVG path string
+// siGithub.hex  -> '181717'
+// siGithub.title, siGithub.source</code></pre><p>The icons are CC0, but the trademarks are not. Use a logo to point at the real product, and do not restyle it or imply that the brand endorses you.</p><h2>3. Iconify</h2><p>Iconify is not an icon set &mdash; it is a single interface in front of more than 150 of them, upwards of 200,000 icons, all addressed by a <code>prefix:name</code> string. It is the right choice when you do not yet know which set you want, or when a project legitimately needs icons from several.</p><pre><code>npm install @iconify/react</code></pre><pre><code>import { Icon } from '@iconify/react'
+
+&lt;Icon icon="lucide:settings" width={20} /&gt;
+&lt;Icon icon="simple-icons:docker" width={20} color="#2496ED" /&gt;
+&lt;Icon icon="devicon:flutter" width={20} /&gt;</code></pre><p>Outside React, the framework-agnostic web component behaves the same way:</p><pre><code>npm install iconify-icon</code></pre><pre><code>&lt;iconify-icon icon="tabler:search" width="20"&gt;&lt;/iconify-icon&gt;</code></pre><p>By default icons are fetched on demand from the public Iconify API and cached in the browser, so nothing you do not render is ever downloaded. That also means the first paint depends on a third-party request. For offline builds, air-gapped environments, or strict CSP, install <code>@iconify/json</code> and bundle only the icons you use.</p><p>Iconify itself is open source, but each set keeps its own licence &mdash; check the one you actually ship.</p><h2>4. Devicon</h2><p>Devicon covers the developer world specifically: languages, frameworks, databases, IDEs, and tooling, in roughly 150 families with several variants each (<code>original</code>, <code>plain</code>, <code>line</code>, <code>wordmark</code>) and an optional <code>colored</code> modifier. It is MIT licensed and the standard choice for a README tech stack or a portfolio skills grid.</p><p>Load the icon font from a CDN and use classes:</p><pre><code>&lt;link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+/&gt;
+
+&lt;i class="devicon-flutter-plain colored"&gt;&lt;/i&gt;
+&lt;i class="devicon-react-original colored"&gt;&lt;/i&gt;
+&lt;i class="devicon-docker-plain-wordmark colored"&gt;&lt;/i&gt;</code></pre><p>Or skip the font and link the raw SVG, which is what a Markdown README should do:</p><pre><code>&lt;img
+  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg"
+  width="40"
+  alt="Flutter"
+/&gt;</code></pre><p>Devicon and Simple Icons overlap, and the difference matters: Devicon gives you the full-colour official mark, Simple Icons gives you a single-colour silhouette you can tint. Use Devicon when the logo is the content, Simple Icons when the logo has to match surrounding text.</p><h2>5. Icons8</h2><p>The largest catalogue here, and the only commercial one. Icons8 ships the same icon in many parallel styles &mdash; iOS, Material, Fluent, glyph, 3D, animated &mdash; so a designer can hold one visual language across a whole product, and it includes illustrations and photos alongside icons.</p><pre><code>&lt;img src="https://img.icons8.com/fluency/48/settings.png" width="24" alt="Settings" /&gt;</code></pre><p>The free tier is real but conditional: it requires a visible link back to icons8.com on any page or screen that uses the icons, and paid plans exist mainly to remove that requirement. Read the current terms before shipping to a client &mdash; this is the one source on the list where &ldquo;free&rdquo; has strings attached. Also stay inside a single style; the styles are deliberately different visual systems, not variants of one.</p><h2>6. Font Awesome</h2><p>The oldest and most widely deployed general-purpose set. The free tier is around 2,000 icons in solid, regular, and brand styles; Pro adds far more plus additional weights. Icons are CC BY 4.0, the fonts SIL OFL 1.1, and the code MIT.</p><pre><code>&lt;link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"
+/&gt;
+
+&lt;i class="fa-solid fa-download"&gt;&lt;/i&gt;
+&lt;i class="fa-brands fa-github"&gt;&lt;/i&gt;</code></pre><p>In React, import only the icons you use so the bundle stays small:</p><pre><code>npm install @fortawesome/react-fontawesome @fortawesome/fontawesome-svg-core @fortawesome/free-solid-svg-icons</code></pre><pre><code>import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faDownload } from '@fortawesome/free-solid-svg-icons'
+
+&lt;FontAwesomeIcon icon={faDownload} /&gt;</code></pre><p>Its strength is reach &mdash; a class name in any template, in any framework, with no build step. Its weakness is that the drawing style is heavier and older than Lucide or Tabler, and the free set is the smallest of the open sets here.</p><h2>7. Lucide</h2><p>A community-maintained fork of Feather, ISC licensed, around 1,600 icons drawn on a 24&times;24 grid with a 2px stroke. It is the default modern choice: small, consistent, and tuned for interfaces rather than decoration.</p><pre><code>npm install lucide-react</code></pre><pre><code>import { Camera, Search, Settings } from 'lucide-react'
+
+&lt;Search size={20} /&gt;
+&lt;Settings size={20} strokeWidth={1.75} /&gt;</code></pre><p>Because every icon is a real SVG component, <code>size</code>, <code>strokeWidth</code>, and <code>color</code> are props rather than CSS overrides, and unused icons are tree-shaken out. Official packages exist for Vue, Svelte, Solid, Angular, and plain static SVG. Lower <code>strokeWidth</code> to about 1.5 for dense UI &mdash; the 2px default is heavy at 16px.</p><h2>8. Tabler Icons</h2><p>Over 5,000 MIT-licensed icons, also 24&times;24 stroke-based, in outline and filled variants. Same visual family as Lucide but with far broader coverage, which is what decides it: if you keep hitting gaps in Lucide, Tabler almost certainly has the icon.</p><pre><code>npm install @tabler/icons-react</code></pre><pre><code>import { IconSearch, IconSettings } from '@tabler/icons-react'
+
+&lt;IconSearch size={20} stroke={1.5} /&gt;</code></pre><p>Note the prop is <code>stroke</code>, not <code>strokeWidth</code>. Lucide and Tabler are close enough that they look almost interchangeable side by side &mdash; which is exactly why you should still pick one.</p><h2>9. Heroicons</h2><p>Made by the Tailwind CSS team, MIT licensed, deliberately small: a few hundred icons in 24px outline, 24px solid, 20px solid, and 16px micro. Each size is drawn separately for that size rather than scaled, so a 16px icon is not a shrunken 24px one.</p><pre><code>npm install @heroicons/react</code></pre><pre><code>import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
+import { CheckCircleIcon } from '@heroicons/react/20/solid'
+
+&lt;MagnifyingGlassIcon className="size-5 text-zinc-500" /&gt;</code></pre><p>The icons carry no fixed dimensions, so they size and colour purely through Tailwind utility classes. Import from the path that matches the rendered size &mdash; using a 24px icon at 16px is the mistake this set exists to prevent. The small catalogue is the trade-off: it covers common product UI well and runs out quickly on anything specialised.</p><h2>10. Choosing</h2><ul><li><strong>A brand or product logo in text or a footer.</strong> Simple Icons &mdash; monochrome, tintable, CC0.</li><li><strong>A tech stack in a README or portfolio.</strong> Devicon, for the full-colour official marks.</li><li><strong>General UI in a React app.</strong> Lucide, and Tabler when Lucide lacks the icon.</li><li><strong>A Tailwind project.</strong> Heroicons, since the sizes and classes are designed together.</li><li><strong>A server-rendered template with no build step.</strong> Font Awesome via CDN classes.</li><li><strong>Icons from several sets, or a set not yet chosen.</strong> Iconify as the single API in front of everything.</li><li><strong>A designer-led product needing one style across many surfaces.</strong> Icons8, with its attribution terms understood.</li></ul><h2>11. Licences and attribution</h2><ul><li><strong>MIT / ISC</strong> (Devicon, Lucide, Tabler, Heroicons) &mdash; use commercially, keep the licence file in your dependency tree, no visible credit needed.</li><li><strong>CC0</strong> (Simple Icons) &mdash; no restrictions on the artwork, but trademark law still governs the logos themselves.</li><li><strong>CC BY 4.0</strong> (Font Awesome free icons) &mdash; attribution is required; the usual form is a credit in your project&rsquo;s licence or about page.</li><li><strong>Free-with-link</strong> (Icons8) &mdash; a visible link is required on the free tier, on every page that uses the icons.</li><li><strong>Per-set</strong> (Iconify) &mdash; the aggregator grants nothing; check the licence of each set you actually bundle.</li></ul><h2>Checklist</h2><ul><li>One UI icon set is chosen for the whole product, and only brand logos come from elsewhere.</li><li>Icons are imported individually, not as a whole-library barrel import.</li><li>Stroke width and size are set consistently &mdash; not per icon, by hand.</li><li>Icons that convey meaning have <code>aria-label</code>; purely decorative ones have <code>aria-hidden="true"</code>.</li><li>Brand logos use official colours and are not restyled or recomposed.</li><li>Any Icons8 usage carries the required attribution link, or the plan covers it.</li><li>For Iconify, the licence of each bundled set has been checked, and offline builds use <code>@iconify/json</code> rather than the public API.</li></ul><div class="doc__refs"><h2>Official references</h2><ul><li><a href="https://simpleicons.org" target="_blank" rel="noopener noreferrer">Simple Icons</a></li><li><a href="https://iconify.design" target="_blank" rel="noopener noreferrer">Iconify</a></li><li><a href="https://devicon.dev" target="_blank" rel="noopener noreferrer">Devicon</a></li><li><a href="https://icons8.com" target="_blank" rel="noopener noreferrer">Icons8</a></li><li><a href="https://fontawesome.com" target="_blank" rel="noopener noreferrer">Font Awesome</a></li><li><a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a></li><li><a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer">Tabler Icons</a></li><li><a href="https://heroicons.com" target="_blank" rel="noopener noreferrer">Heroicons</a></li></ul></div>`}
+        />
+      ),
+      km: (
+        <StaticDoc
+          html={`<p class="doc__lede">រូបតំណាងមកពីពិភពពីរផ្សេងគ្នា ហើយការច្រឡំវាជាមូលហេតុទូទៅបំផុតដែលធ្វើឱ្យ interface មើលទៅដូចជាការដាក់បញ្ចូលគ្នាជាជាងការរចនា។ និមិត្តសញ្ញាម៉ាក &mdash; logo របស់ VS Code, GitHub, Android Studio, React និង Docker &mdash; ជាស្នាដៃថេរដែលអ្នកត្រូវផលិតឡើងវិញឱ្យត្រឹមត្រូវ។ រូបតំណាង UI &mdash; search, settings, trash &mdash; ជារចនាបថគំនូរដែលអ្នកត្រូវប្តេជ្ញាប្រើ ហើយវាមើលទៅល្អតែពេលរូបតំណាងទាំងអស់លើអេក្រង់មកពី set តែមួយ។ ប្រភពទាំងប្រាំបីខាងក្រោមសុទ្ធតែឥតគិតថ្លៃ ហើយនីមួយៗជាចម្លើយត្រឹមត្រូវសម្រាប់សំណួរផ្សេងគ្នា។</p><h2>1. តារាងប្រៀបធៀប</h2><div class="doc__table"><table><thead><tr><th>Website</th><th>សមស្របសម្រាប់</th><th>ឥតគិតថ្លៃ</th></tr></thead><tbody><tr><td>Simple Icons</td><td>Logo ម៉ាក (VS Code, GitHub, Android Studio, React, Docker និងផ្សេងទៀត)</td><td>បាទ &mdash; CC0, ពណ៌តែមួយ</td></tr><tr><td>Iconify</td><td>API តែមួយសម្រាប់រូបតំណាងជាង 200,000 ពីបណ្ណាល័យជាង 150</td><td>បាទ &mdash; licence តាម set នីមួយៗ</td></tr><tr><td>Devicon</td><td>ភាសា programming, frameworks, IDEs និងឧបករណ៍អភិវឌ្ឍន៍</td><td>បាទ &mdash; MIT</td></tr><tr><td>Icons8</td><td>រូបតំណាង app និង software គុណភាពខ្ពស់ក្នុងរចនាបថច្រើនដែលត្រូវគ្នា</td><td>បាទ ប៉ុន្តែមានលក្ខខណ្ឌ &mdash; កម្រិតឥតគិតថ្លៃទាមទារ attribution</td></tr><tr><td>Font Awesome</td><td>រូបតំណាង UI ទូទៅ ជាពិសេសក្នុង stack ដែលមិនមែន React</td><td>បាទ &mdash; កម្រិតឥតគិតថ្លៃ; Pro ត្រូវបង់ថ្លៃ</td></tr><tr><td>Lucide</td><td>រូបតំណាង UI open-source ស្អាត និងទំនើប</td><td>បាទ &mdash; ISC</td></tr><tr><td>Tabler Icons</td><td>រូបតំណាង SVG សាមញ្ញបែប stroke ដែលគ្របដណ្តប់ទូលាយ</td><td>បាទ &mdash; MIT</td></tr><tr><td>Heroicons</td><td>គម្រោងដែលប្រើ Tailwind CSS</td><td>បាទ &mdash; MIT</td></tr></tbody></table></div><div class="doc__note">ជ្រើសរើស UI set <strong>តែមួយ</strong> សម្រាប់ផលិតផលទាំងមូល ហើយប្រកាន់ខ្ជាប់នឹងវា។ Lucide, Tabler, Heroicons និង Font Awesome សុទ្ធតែមានភាពស៊ីគ្នាក្នុងខ្លួនឯង ប៉ុន្តែគូរលើ grid និងកម្រាស់ stroke ខុសគ្នា ដូច្នេះ interface ដែលខ្ចីពីពីរក្នុងចំណោមនោះ មើលទៅដូចមានអ្វីមួយខុស ទោះអ្នកប្រើមិនអាចប្រាប់ថាខុសត្រង់ណាក៏ដោយ។ Logo ម៉ាកជាករណីលើកលែង៖ វាតែងតែមកពីប្រភពម៉ាក មិនមែនពី UI set របស់អ្នកទេ។</div><h2>2. Simple Icons</h2><p>Logo SVG ជាង 3,000 សម្រាប់ម៉ាក ផលិតផល និងគម្រោង open-source ចេញផ្សាយក្រោម CC0។ រូបតំណាងនីមួយៗជា path ពណ៌តែមួយ បូកនឹងលេខ hex ពណ៌ផ្លូវការរបស់ម៉ាក ដែលជាអ្វីដែល footer, ជួរ tech stack ឬ badge ក្នុង README ត្រូវការពិតប្រាកដ។</p><p>CDN មិនត្រូវការការដំឡើងអ្វីទាំងអស់ &mdash; slug ជាឈ្មោះម៉ាកជាអក្សរតូច៖</p><pre><code>&lt;img src="https://cdn.simpleicons.org/github" width="24" alt="GitHub" /&gt;
+&lt;img src="https://cdn.simpleicons.org/docker/2496ED" width="24" alt="Docker" /&gt;
+&lt;img src="https://cdn.simpleicons.org/react/61DAFB/white" width="24" alt="React" /&gt;</code></pre><p>អាគុយម៉ង់ពណ៌ទីមួយកំណត់ fill; ទីពីរប្រើពេលអ្នកមើលចូលចិត្ត color scheme ងងឹត ដូច្នេះ tag តែមួយគ្របដណ្តប់ទាំងពីរ theme។ សម្រាប់ build ដែល bundle, ដំឡើង package ហើយអាន path data ដោយផ្ទាល់៖</p><pre><code>npm install simple-icons</code></pre><pre><code>import { siGithub } from 'simple-icons'
+
+// siGithub.path -> ខ្សែអក្សរ SVG path
+// siGithub.hex  -> '181717'
+// siGithub.title, siGithub.source</code></pre><p>រូបតំណាងជា CC0 ប៉ុន្តែ trademark មិនមែនទេ។ ប្រើ logo ដើម្បីចង្អុលទៅផលិតផលពិត ហើយកុំកែរចនាបថវា ឬធ្វើឱ្យគេយល់ថាម៉ាកនោះគាំទ្រអ្នក។</p><h2>3. Iconify</h2><p>Iconify មិនមែនជា icon set ទេ &mdash; វាជា interface តែមួយនៅពីមុខ set ជាង 150 រូបតំណាងលើសពី 200,000 ដែលហៅដោយខ្សែអក្សរ <code>prefix:name</code>។ វាជាជម្រើសត្រឹមត្រូវពេលអ្នកមិនទាន់ដឹងថាចង់បាន set ណា ឬពេលគម្រោងត្រូវការរូបតំណាងពីច្រើន set ពិតប្រាកដ។</p><pre><code>npm install @iconify/react</code></pre><pre><code>import { Icon } from '@iconify/react'
+
+&lt;Icon icon="lucide:settings" width={20} /&gt;
+&lt;Icon icon="simple-icons:docker" width={20} color="#2496ED" /&gt;
+&lt;Icon icon="devicon:flutter" width={20} /&gt;</code></pre><p>នៅក្រៅ React, web component ដែលមិនអាស្រ័យ framework ដំណើរការដូចគ្នា៖</p><pre><code>npm install iconify-icon</code></pre><pre><code>&lt;iconify-icon icon="tabler:search" width="20"&gt;&lt;/iconify-icon&gt;</code></pre><p>តាមលំនាំដើម រូបតំណាងត្រូវបានទាញតាមតម្រូវការពី Iconify API សាធារណៈ ហើយរក្សាទុកក្នុង browser ដូច្នេះអ្វីដែលអ្នកមិន render មិនដែលត្រូវទាញយកទេ។ នេះក៏មានន័យថា paint ដំបូងអាស្រ័យលើសំណើពីភាគីទីបី។ សម្រាប់ build offline, បរិស្ថានផ្តាច់បណ្តាញ ឬ CSP តឹងរឹង ត្រូវដំឡើង <code>@iconify/json</code> ហើយ bundle តែរូបតំណាងដែលអ្នកប្រើ។</p><p>Iconify ខ្លួនវាជា open source ប៉ុន្តែ set នីមួយៗរក្សា licence ផ្ទាល់ខ្លួន &mdash; ត្រូវពិនិត្យ licence នៃ set ដែលអ្នក ship ពិត។</p><h2>4. Devicon</h2><p>Devicon គ្របដណ្តប់ពិភពអភិវឌ្ឍន៍ជាក់លាក់៖ ភាសា, frameworks, databases, IDEs និងឧបករណ៍ ប្រហែល 150 គ្រួសារ ដែលនីមួយៗមានវ៉ារ្យ៉ង់ច្រើន (<code>original</code>, <code>plain</code>, <code>line</code>, <code>wordmark</code>) និង modifier <code>colored</code> ជាជម្រើស។ វាមាន licence MIT ហើយជាជម្រើសស្តង់ដារសម្រាប់ tech stack ក្នុង README ឬ grid ជំនាញក្នុង portfolio។</p><p>ផ្ទុក icon font ពី CDN ហើយប្រើ classes៖</p><pre><code>&lt;link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+/&gt;
+
+&lt;i class="devicon-flutter-plain colored"&gt;&lt;/i&gt;
+&lt;i class="devicon-react-original colored"&gt;&lt;/i&gt;
+&lt;i class="devicon-docker-plain-wordmark colored"&gt;&lt;/i&gt;</code></pre><p>ឬរំលង font ហើយភ្ជាប់ SVG ដើមផ្ទាល់ ដែលជាអ្វីដែល README បែប Markdown គួរធ្វើ៖</p><pre><code>&lt;img
+  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg"
+  width="40"
+  alt="Flutter"
+/&gt;</code></pre><p>Devicon និង Simple Icons ត្រួតគ្នាខ្លះ ហើយភាពខុសគ្នាមានសារៈសំខាន់៖ Devicon ផ្តល់និមិត្តសញ្ញាផ្លូវការពេញពណ៌ ចំណែក Simple Icons ផ្តល់រូបស្រមោលពណ៌តែមួយដែលអ្នកអាចដាក់ពណ៌បាន។ ប្រើ Devicon ពេល logo ជាខ្លឹមសារ និង Simple Icons ពេល logo ត្រូវស៊ីគ្នានឹងអក្សរជុំវិញ។</p><h2>5. Icons8</h2><p>កាតាឡុកធំបំផុតនៅទីនេះ និងជាមួយតែមួយគត់ដែលជាពាណិជ្ជកម្ម។ Icons8 ផ្តល់រូបតំណាងតែមួយក្នុងរចនាបថស្របគ្នាច្រើន &mdash; iOS, Material, Fluent, glyph, 3D, animated &mdash; ដូច្នេះអ្នករចនាអាចរក្សាភាសាមើលឃើញតែមួយពេញផលិតផល ហើយវាមានទាំង illustrations និងរូបថតក្រៅពីរូបតំណាង។</p><pre><code>&lt;img src="https://img.icons8.com/fluency/48/settings.png" width="24" alt="Settings" /&gt;</code></pre><p>កម្រិតឥតគិតថ្លៃមានពិត តែមានលក្ខខណ្ឌ៖ វាទាមទារតំណភ្ជាប់ដែលមើលឃើញត្រឡប់ទៅ icons8.com លើគ្រប់ទំព័រ ឬអេក្រង់ដែលប្រើរូបតំណាង ហើយគម្រោងបង់ថ្លៃមានជាចម្បងដើម្បីលុបលក្ខខណ្ឌនោះ។ អានលក្ខខណ្ឌបច្ចុប្បន្នមុននឹង ship ទៅអតិថិជន &mdash; នេះជាប្រភពតែមួយក្នុងបញ្ជីនេះដែល &ldquo;ឥតគិតថ្លៃ&rdquo; មានលក្ខខណ្ឌភ្ជាប់។ ហើយត្រូវនៅក្នុងរចនាបថតែមួយ; រចនាបថទាំងនោះជាប្រព័ន្ធមើលឃើញខុសគ្នាដោយចេតនា មិនមែនជាវ៉ារ្យ៉ង់នៃប្រព័ន្ធតែមួយទេ។</p><h2>6. Font Awesome</h2><p>Set ទូទៅចាស់បំផុត និងប្រើទូលំទូលាយបំផុត។ កម្រិតឥតគិតថ្លៃមានប្រហែល 2,000 រូបតំណាងក្នុងរចនាបថ solid, regular និង brands; Pro បន្ថែមច្រើនជាងនេះ បូកនឹងកម្រាស់បន្ថែម។ រូបតំណាងជា CC BY 4.0, fonts ជា SIL OFL 1.1 និងកូដជា MIT។</p><pre><code>&lt;link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"
+/&gt;
+
+&lt;i class="fa-solid fa-download"&gt;&lt;/i&gt;
+&lt;i class="fa-brands fa-github"&gt;&lt;/i&gt;</code></pre><p>ក្នុង React, import តែរូបតំណាងដែលអ្នកប្រើ ដើម្បីឱ្យ bundle នៅតូច៖</p><pre><code>npm install @fortawesome/react-fontawesome @fortawesome/fontawesome-svg-core @fortawesome/free-solid-svg-icons</code></pre><pre><code>import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faDownload } from '@fortawesome/free-solid-svg-icons'
+
+&lt;FontAwesomeIcon icon={faDownload} /&gt;</code></pre><p>ចំណុចខ្លាំងរបស់វាគឺវិសាលភាព &mdash; ឈ្មោះ class មួយក្នុង template ណាក៏បាន ក្នុង framework ណាក៏បាន ដោយគ្មានជំហាន build។ ចំណុចខ្សោយគឺរចនាបថគំនូរធ្ងន់ និងចាស់ជាង Lucide ឬ Tabler ហើយ set ឥតគិតថ្លៃតូចជាងគេក្នុងចំណោម set បើកចំហនៅទីនេះ។</p><h2>7. Lucide</h2><p>Fork ដែលថែទាំដោយសហគមន៍ចេញពី Feather, licence ISC, ប្រហែល 1,600 រូបតំណាងគូរលើ grid 24&times;24 ជាមួយ stroke 2px។ វាជាជម្រើសទំនើបលំនាំដើម៖ តូច ស៊ីគ្នា និងសម្រួលសម្រាប់ interface ជាជាងការតុបតែង។</p><pre><code>npm install lucide-react</code></pre><pre><code>import { Camera, Search, Settings } from 'lucide-react'
+
+&lt;Search size={20} /&gt;
+&lt;Settings size={20} strokeWidth={1.75} /&gt;</code></pre><p>ដោយសាររូបតំណាងនីមួយៗជា SVG component ពិត <code>size</code>, <code>strokeWidth</code> និង <code>color</code> ជា props ជាជាងការសរសេរជាន់ពីលើដោយ CSS ហើយរូបតំណាងដែលមិនប្រើត្រូវបាន tree-shake ចេញ។ មាន package ផ្លូវការសម្រាប់ Vue, Svelte, Solid, Angular និង SVG ធម្មតា។ បន្ថយ <code>strokeWidth</code> មកប្រហែល 1.5 សម្រាប់ UI ក្រាស់ &mdash; លំនាំដើម 2px ធ្ងន់ពេកនៅទំហំ 16px។</p><h2>8. Tabler Icons</h2><p>រូបតំណាងជាង 5,000 ក្រោម licence MIT ក៏ជាបែប stroke 24&times;24 ដែរ ក្នុងវ៉ារ្យ៉ង់ outline និង filled។ គ្រួសាររូបភាពដូច Lucide ប៉ុន្តែគ្របដណ្តប់ទូលាយជាង ដែលជាចំណុចសម្រេច៖ បើអ្នកជួបចន្លោះខ្វះខាតក្នុង Lucide ជាញឹកញាប់ Tabler ស្ទើរតែប្រាកដជាមានរូបតំណាងនោះ។</p><pre><code>npm install @tabler/icons-react</code></pre><pre><code>import { IconSearch, IconSettings } from '@tabler/icons-react'
+
+&lt;IconSearch size={20} stroke={1.5} /&gt;</code></pre><p>ចំណាំថា prop ជា <code>stroke</code> មិនមែន <code>strokeWidth</code> ទេ។ Lucide និង Tabler ស្រដៀងគ្នាល្មមដែលមើលទៅស្ទើរតែជំនួសគ្នាបាន &mdash; ហើយនោះជាមូលហេតុពិតប្រាកដដែលអ្នកនៅតែត្រូវជ្រើសរើសតែមួយ។</p><h2>9. Heroicons</h2><p>បង្កើតដោយក្រុម Tailwind CSS, licence MIT, តូចដោយចេតនា៖ រូបតំណាងប៉ុន្មានរយក្នុង outline 24px, solid 24px, solid 20px និង micro 16px។ ទំហំនីមួយៗត្រូវបានគូរដាច់ដោយឡែកសម្រាប់ទំហំនោះ ជាជាងការបង្រួម ដូច្នេះរូបតំណាង 16px មិនមែនជារូប 24px ដែលបង្រួមទេ។</p><pre><code>npm install @heroicons/react</code></pre><pre><code>import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
+import { CheckCircleIcon } from '@heroicons/react/20/solid'
+
+&lt;MagnifyingGlassIcon className="size-5 text-zinc-500" /&gt;</code></pre><p>រូបតំណាងមិនមានទំហំថេរទេ ដូច្នេះវាកំណត់ទំហំ និងពណ៌តាម utility classes របស់ Tailwind សុទ្ធសាធ។ Import ពី path ដែលត្រូវនឹងទំហំដែល render &mdash; ការប្រើរូបតំណាង 24px នៅទំហំ 16px ជាកំហុសដែល set នេះមានវត្តមានដើម្បីការពារ។ កាតាឡុកតូចជាការដោះដូរ៖ វាគ្របដណ្តប់ UI ផលិតផលទូទៅបានល្អ តែអស់លឿនលើអ្វីដែលឯកទេស។</p><h2>10. របៀបជ្រើសរើស</h2><ul><li><strong>Logo ម៉ាក ឬផលិតផលក្នុងអក្សរ ឬ footer។</strong> Simple Icons &mdash; ពណ៌តែមួយ ដាក់ពណ៌បាន និង CC0។</li><li><strong>Tech stack ក្នុង README ឬ portfolio។</strong> Devicon សម្រាប់និមិត្តសញ្ញាផ្លូវការពេញពណ៌។</li><li><strong>UI ទូទៅក្នុង app React។</strong> Lucide និង Tabler ពេល Lucide ខ្វះរូបតំណាង។</li><li><strong>គម្រោង Tailwind។</strong> Heroicons ព្រោះទំហំនិង classes ត្រូវបានរចនាជាមួយគ្នា។</li><li><strong>Template ដែល render លើ server ដោយគ្មានជំហាន build។</strong> Font Awesome តាម classes ពី CDN។</li><li><strong>រូបតំណាងពីច្រើន set ឬ set ដែលមិនទាន់ជ្រើស។</strong> Iconify ជា API តែមួយនៅពីមុខទាំងអស់។</li><li><strong>ផលិតផលដឹកនាំដោយអ្នករចនា ដែលត្រូវការរចនាបថតែមួយលើផ្ទៃច្រើន។</strong> Icons8 ដោយយល់ច្បាស់អំពីលក្ខខណ្ឌ attribution។</li></ul><h2>11. Licence និង attribution</h2><ul><li><strong>MIT / ISC</strong> (Devicon, Lucide, Tabler, Heroicons) &mdash; ប្រើក្នុងពាណិជ្ជកម្មបាន រក្សាឯកសារ licence ក្នុង dependency tree មិនត្រូវការ credit ដែលមើលឃើញទេ។</li><li><strong>CC0</strong> (Simple Icons) &mdash; គ្មានការរឹតបន្តឹងលើស្នាដៃ ប៉ុន្តែច្បាប់ trademark នៅតែគ្រប់គ្រង logo ខ្លួនឯង។</li><li><strong>CC BY 4.0</strong> (រូបតំណាងឥតគិតថ្លៃរបស់ Font Awesome) &mdash; ត្រូវការ attribution; ទម្រង់ធម្មតាគឺ credit ក្នុង licence ឬទំព័រ about នៃគម្រោង។</li><li><strong>ឥតគិតថ្លៃដោយមានតំណ</strong> (Icons8) &mdash; ត្រូវការតំណភ្ជាប់ដែលមើលឃើញលើកម្រិតឥតគិតថ្លៃ លើគ្រប់ទំព័រដែលប្រើរូបតំណាង។</li><li><strong>តាម set</strong> (Iconify) &mdash; អ្នកប្រមូលផ្តុំមិនផ្តល់សិទ្ធិអ្វីទេ; ត្រូវពិនិត្យ licence នៃ set នីមួយៗដែលអ្នក bundle ពិត។</li></ul><h2>បញ្ជីពិនិត្យ</h2><ul><li>ជ្រើស UI icon set តែមួយសម្រាប់ផលិតផលទាំងមូល ហើយមានតែ logo ម៉ាកទេដែលមកពីកន្លែងផ្សេង។</li><li>Import រូបតំណាងម្តងមួយៗ មិនមែន import បណ្ណាល័យទាំងមូលទេ។</li><li>កម្រាស់ stroke និងទំហំកំណត់ឱ្យស៊ីគ្នា &mdash; មិនមែនកំណត់ដោយដៃតាមរូបតំណាងនីមួយៗទេ។</li><li>រូបតំណាងដែលបញ្ជូនអត្ថន័យត្រូវមាន <code>aria-label</code>; រូបតំណាងតុបតែងសុទ្ធត្រូវមាន <code>aria-hidden="true"</code>។</li><li>Logo ម៉ាកប្រើពណ៌ផ្លូវការ ហើយមិនត្រូវកែរចនាបថ ឬតម្រៀបឡើងវិញទេ។</li><li>ការប្រើ Icons8 ណាមួយមានតំណ attribution ដែលទាមទារ ឬគម្រោងបង់ថ្លៃគ្របដណ្តប់រួច។</li><li>សម្រាប់ Iconify, licence នៃ set នីមួយៗដែល bundle ត្រូវបានពិនិត្យ ហើយ build offline ប្រើ <code>@iconify/json</code> ជាជាង API សាធារណៈ។</li></ul><div class="doc__refs"><h2>ឯកសារយោងផ្លូវការ</h2><ul><li><a href="https://simpleicons.org" target="_blank" rel="noopener noreferrer">Simple Icons</a></li><li><a href="https://iconify.design" target="_blank" rel="noopener noreferrer">Iconify</a></li><li><a href="https://devicon.dev" target="_blank" rel="noopener noreferrer">Devicon</a></li><li><a href="https://icons8.com" target="_blank" rel="noopener noreferrer">Icons8</a></li><li><a href="https://fontawesome.com" target="_blank" rel="noopener noreferrer">Font Awesome</a></li><li><a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a></li><li><a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer">Tabler Icons</a></li><li><a href="https://heroicons.com" target="_blank" rel="noopener noreferrer">Heroicons</a></li></ul></div>`}
+        />
+      ),
+    },
+  },
   githubCommandsDoc,
 ]
