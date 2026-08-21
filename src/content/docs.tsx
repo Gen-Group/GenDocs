@@ -7440,5 +7440,214 @@ import { CheckCircleIcon } from '@heroicons/react/20/solid'
       ),
     },
   },
+  {
+    id: 'doc-24',
+    slug: 'lottiefiles-free-animations',
+    title: {
+      en: 'LottieFiles Free Animations',
+      km: 'ចលនាឥតគិតថ្លៃ LottieFiles',
+    },
+    categoryId: 'react-design',
+    body: {
+      en: (
+        <StaticDoc
+          html={`<p class="doc__lede">A Lottie is a vector animation stored as JSON &mdash; usually exported from After Effects &mdash; that a runtime redraws at the device's own resolution. That is why a loading spinner ships as a 30 KB file instead of a 2 MB video, stays sharp on every screen, and can be recoloured or paused in code. <a href="https://lottiefiles.com/free-animations" target="_blank" rel="noopener noreferrer">lottiefiles.com/free-animations</a> is the public catalogue of those files. The two skills worth learning are telling free work apart from premium work, and picking the right export format &mdash; the same animation is offered as a 273 KB JSON file or a 34 KB dotLottie, and most people download the large one by habit.</p><h2>1. What the page is</h2><p>The page opens on <strong>Explore Free Lottie Animations</strong>: a search field, a row of tag chips, and an endless grid of community uploads &mdash; over three thousand pages of them. The secondary navigation splits the site into <code>Animations</code>, <code>Motion templates</code>, <code>Hire Lottie Animators</code>, <code>Marketplace</code>, <code>Categories</code>, <code>Collections</code> and <code>Publish animation</code>. Everything in this guide concerns the first one.</p><p>Uploads come from designers, not from LottieFiles staff, so quality varies more than it does in a curated icon set. The download counter printed on each card is the most honest quality signal on the page: an animation with several thousand downloads has been through other people's builds already.</p><h2>2. Free and premium share one grid</h2><p>The grid mixes both tiers. A <strong>gold crown badge</strong> in the top-right corner of a card marks a premium animation; cards without it are free. Two controls sit above the grid on the right:</p><ul><li><strong>Free &amp; Premium</strong> &mdash; a dropdown that narrows the grid to free animations only. Set it first and you never open a detail page you cannot use.</li><li><strong>Colour swatch</strong> &mdash; filters by dominant palette, which is the fastest way to find something that already matches your brand instead of recolouring it later.</li></ul><p class="doc__note">Free animation and free <em>format</em> are different things. Even on a free animation, the two starred entries in the download list &mdash; <strong>Optimized dotLottie</strong> and <strong>Optimized Lottie JSON</strong> &mdash; are paid conveniences. The unstarred dotLottie and Lottie JSON below them are the free downloads, and they are the ones this guide uses.</p><h2>3. Finding the right animation</h2><p>Three ways in, in increasing order of precision:</p><ul><li><strong>Tag chips</strong> under the search box &mdash; <code>loading</code>, <code>loader</code>, <code>icon</code>, <code>ui</code>, <code>arrow</code>, <code>success</code>, <code>check</code>, <code>confetti</code>, <code>interactivity</code>, <code>theming</code>. Good for browsing when you do not know what you want.</li><li><strong>Search</strong> &mdash; each keyword is also a real URL, so you can jump straight to a topic and bookmark it: <code>https://lottiefiles.com/free-animations/loading</code>, <code>.../success</code>, <code>.../confetti</code>.</li><li><strong>Related animations</strong> at the bottom of any detail page &mdash; this is the underused one. Animated illustrations from different authors clash exactly the way icons from two different icon sets clash. Find one drawing you like, then take the rest of the set from the same author through the related strip.</li></ul><p>The <strong>Featured</strong>, <strong>Popular</strong> and <strong>Recent</strong> tabs re-sort the grid. Popular is the useful default for production work; Recent surfaces uploads nobody has stress-tested yet.</p><h2>4. Reading the animation panel</h2><p>Clicking a card opens a detail panel with a live player and three tabs: <strong>Download</strong>, <strong>Asset &amp; Embed</strong> and <strong>Comments</strong>. Under <em>Asset &amp; Embed</em> sits an <strong>Animation info</strong> block that is worth reading before you commit:</p><ul><li><strong>Frame rate</strong> and <strong>Frames</strong> give the real duration &mdash; 601 frames at 60 FPS is a ten-second loop, which is far too long for a button state and fine for an empty-state illustration.</li><li><strong>Layers</strong> is the rough per-frame cost. A seven-layer loader is free on any device; a two-hundred-layer illustration will drop frames on a mid-range Android phone.</li><li><strong>Resolution</strong> is the artboard the animation was drawn on. It scales as vector, but the aspect ratio is fixed &mdash; a 1080&times;608 animation will never sit neatly in a square avatar slot.</li><li><strong>Created with</strong> and <strong>Player</strong> tell you what produced the file and which runtime version it was authored against.</li></ul><p>The player itself has a palette control, so you can preview a recolour before downloading anything.</p><h2>5. Choosing a download format</h2><div class="doc__table"><table><thead><tr><th>Format</th><th>What it is</th><th>Reach for it when</th></tr></thead><tbody><tr><td>dotLottie (<code>.lottie</code>)</td><td>A zipped bundle holding the animation plus its images and themes. In a typical listing, 34 KB against 273 KB for the same animation.</td><td>Web, React, Vue and any modern runtime. The default choice.</td></tr><tr><td>Lottie JSON (<code>.json</code>)</td><td>The plain, standard Lottie file. Largest of the two, widest runtime support.</td><td>Flutter, React Native, and any older player. Also when you need to hand-edit the file.</td></tr><tr><td>Optimized dotLottie / JSON</td><td>Same animation, machine-compressed further. Marked with a star.</td><td>Only on a paid plan.</td></tr><tr><td>MP4, WebM, MOV</td><td>Rasterised video at a fixed size.</td><td>Video edits, slide decks, app-store previews. Never for interface work.</td></tr><tr><td>GIF</td><td>Rasterised, 8-bit, dithered, large.</td><td>A README or a chat message, nothing else.</td></tr><tr><td>SVG</td><td>A single still frame.</td><td>A static fallback or a thumbnail.</td></tr></tbody></table></div><p>The rule of thumb: <strong>dotLottie unless the runtime cannot read it</strong>. It is one file rather than a JSON plus loose images, and the size difference is roughly eight-fold.</p><h2>6. The licence</h2><p>Free animations are released under the <strong>Lottie Simple License</strong>, stated on each detail panel as &ldquo;Free to use under the Lottie Simple License&rdquo;. In practice it lets you download, reproduce, modify, publish, distribute and publicly display the file, <strong>including commercially</strong> &mdash; a paid app, a client website, a product demo are all fine.</p><ul><li><strong>Attribution is not required</strong>, but crediting the animator is encouraged. If you do credit them, put it somewhere end users can actually see.</li><li><strong>You may modify the file</strong> &mdash; recolour it, retime it, strip layers.</li><li><strong>You may not compile the catalogue.</strong> The licence does not grant the right to collect LottieFiles animations in order to build a competing or similar service; redistributing the animation as your own stock asset is the case it exists to block.</li><li><strong>Premium animations are not covered.</strong> They carry a separate licence tied to a subscription.</li></ul><p>Anything you are unsure about &mdash; a logo lookalike, an obviously traced brand character &mdash; is worth checking against the <a href="https://lottiefiles.com/page/license" target="_blank" rel="noopener noreferrer">licence page</a>. Uploads are community-submitted, and each panel carries a <em>Report animation</em> link for a reason.</p><h2>7. Using it in Flutter</h2><p>Flutter's <code>lottie</code> package reads Lottie JSON directly, so download the <strong>Lottie JSON</strong> export for Flutter targets. Add the dependency:</p><pre><code>dependencies:
+  flutter:
+    sdk: flutter
+  lottie: ^3.5.1</code></pre><p>Drop the file into an assets folder and declare it:</p><pre><code>flutter:
+  assets:
+    - assets/lottie/</code></pre><p>The simplest render loops forever on its own:</p><pre><code>import 'package:lottie/lottie.dart';
+
+Lottie.asset(
+  'assets/lottie/loading.json',
+  width: 160,
+  height: 160,
+  repeat: true,
+)</code></pre><p>For a one-shot animation &mdash; a success check, a like button &mdash; drive it with a controller so you decide when it plays. Take the duration from the composition rather than hard-coding it, or your animation will run at the wrong speed the moment you swap the file:</p><pre><code>class SuccessCheck extends StatefulWidget {
+  const SuccessCheck({super.key});
+
+  @override
+  State&lt;SuccessCheck&gt; createState() =&gt; _SuccessCheckState();
+}
+
+class _SuccessCheckState extends State&lt;SuccessCheck&gt;
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller =
+      AnimationController(vsync: this);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Lottie.asset(
+      'assets/lottie/success.json',
+      controller: _controller,
+      onLoaded: (composition) {
+        _controller
+          ..duration = composition.duration
+          ..forward();
+      },
+    );
+  }
+}</code></pre><p>If you would rather ship the smaller dotLottie file, the package can read it with a decoder that picks the JSON out of the archive:</p><pre><code>import 'package:collection/collection.dart';
+import 'package:lottie/lottie.dart';
+
+Future&lt;LottieComposition?&gt; dotLottieDecoder(List&lt;int&gt; bytes) {
+  return LottieComposition.decodeZip(
+    bytes,
+    filePicker: (files) =&gt; files.firstWhereOrNull(
+      (f) =&gt; f.name.startsWith('animations/') &amp;&amp; f.name.endsWith('.json'),
+    ),
+  );
+}
+
+Lottie.asset(
+  'assets/lottie/loading.lottie',
+  decoder: dotLottieDecoder,
+)</code></pre><h2>8. Using it in React</h2><p>The current player is <code>@lottiefiles/dotlottie-react</code>, a WebAssembly runtime that plays both <code>.lottie</code> and <code>.json</code>:</p><pre><code>npm install @lottiefiles/dotlottie-react</code></pre><pre><code>import { DotLottieReact } from '@lottiefiles/dotlottie-react'
+
+export function Loader() {
+  return (
+    &lt;DotLottieReact
+      src="/animations/loading.lottie"
+      autoplay
+      loop
+      style={{ width: 160, height: 160 }}
+    /&gt;
+  )
+}</code></pre><p>To control playback yourself, capture the player instance through <code>dotLottieRefCallback</code> and call <code>play()</code>, <code>pause()</code>, <code>stop()</code> or <code>setFrame()</code> on it:</p><pre><code>import { useState } from 'react'
+import { DotLottieReact } from '@lottiefiles/dotlottie-react'
+
+export function HoverPlay() {
+  const [player, setPlayer] = useState(null)
+
+  return (
+    &lt;button
+      onMouseEnter={() =&gt; player?.play()}
+      onMouseLeave={() =&gt; player?.stop()}
+    &gt;
+      &lt;DotLottieReact
+        src="/animations/arrow.lottie"
+        dotLottieRefCallback={setPlayer}
+      /&gt;
+    &lt;/button&gt;
+  )
+}</code></pre><p>Serve the file from your own <code>public/</code> folder. Pointing <code>src</code> at someone else's CDN URL means your interface breaks the day that file moves.</p><h2>9. Using it on a plain page</h2><p>Outside a framework, the same runtime ships as a custom element:</p><pre><code>npm install @lottiefiles/dotlottie-wc</code></pre><pre><code>import '@lottiefiles/dotlottie-wc'</code></pre><pre><code>&lt;dotlottie-wc
+  src="/animations/loading.lottie"
+  autoplay
+  loop
+  style="width: 160px; height: 160px"
+&gt;&lt;/dotlottie-wc&gt;</code></pre><p>Give the element an explicit width and height. Without them the animation loads at its artboard size and the page reflows once it arrives.</p><h2>10. Editing before you ship</h2><p>Two buttons on the detail panel do more than they look like:</p><ul><li><strong>Edit</strong> opens the animation in LottieFiles' web editor, where you can recolour layers, trim the timeline and re-export. Recolouring here beats filtering in CSS, because the exported file carries the new palette on every platform.</li><li><strong>Save animation</strong> puts the file in your workspace, which is what unlocks the <em>Asset link &amp; Embed</em> panel &mdash; a hosted URL you can point at from React, Vue, iOS, Android, Framer, Webflow, Wix or Notion, and update in place without redeploying. It needs an account, and it makes your animation dependent on their uptime; for anything on a critical path, download the file and ship it as an asset instead.</li></ul><h2>11. Before you ship the animation</h2><ul><li><strong>Budget the size.</strong> A loader or a button state should stay under about 50 KB. Empty-state illustrations can be larger, but check them on a slow connection first.</li><li><strong>Check the layer count</strong> on anything that plays during a scroll or a transition. High layer counts are the usual cause of Lottie jank on low-end devices.</li><li><strong>Honour reduced motion.</strong> Looping animation is exactly what that setting is about:</li></ul><pre><code>@media (prefers-reduced-motion: reduce) {
+  .hero-animation {
+    display: none;
+  }
+}</code></pre><ul><li><strong>Do not loop decoration forever.</strong> A permanently animating illustration next to body text costs attention on every visit. Loop loaders; play everything else once.</li><li><strong>Keep one visual family.</strong> Same author, or at least the same line weight and palette, exactly as you would with an icon set.</li><li><strong>Give it a text alternative.</strong> A Lottie is decorative to a screen reader; if it carries meaning &mdash; a success state, a progress indicator &mdash; the meaning has to exist in text too.</li></ul><div class="doc__refs"><h2>Official references</h2><ul><li><a href="https://lottiefiles.com/free-animations" target="_blank" rel="noopener noreferrer">LottieFiles &mdash; Free Animations</a></li><li><a href="https://lottiefiles.com/page/license" target="_blank" rel="noopener noreferrer">Lottie Simple License</a></li><li><a href="https://pub.dev/packages/lottie" target="_blank" rel="noopener noreferrer">lottie &mdash; Flutter package</a></li><li><a href="https://www.npmjs.com/package/@lottiefiles/dotlottie-react" target="_blank" rel="noopener noreferrer">@lottiefiles/dotlottie-react</a></li><li><a href="https://developers.lottiefiles.com" target="_blank" rel="noopener noreferrer">LottieFiles Developer Portal</a></li></ul></div>`}
+        />
+      ),
+      km: (
+        <StaticDoc
+          html={`<p class="doc__lede">Lottie គឺជាចលនា vector ដែលរក្សាទុកជា JSON &mdash; ជាធម្មតា export ចេញពី After Effects &mdash; ហើយ runtime គូរវាឡើងវិញតាមគុណភាពបង្ហាញរបស់ឧបករណ៍។ នេះជាមូលហេតុដែល loading spinner មានទំហំត្រឹម ៣០ KB ជំនួសឲ្យវីដេអូ ២ MB, នៅតែច្បាស់លើគ្រប់អេក្រង់ និងអាចប្តូរពណ៌ ឬផ្អាកបានក្នុង code។ <a href="https://lottiefiles.com/free-animations" target="_blank" rel="noopener noreferrer">lottiefiles.com/free-animations</a> គឺជាកាតាឡុកសាធារណៈនៃឯកសារទាំងនោះ។ ជំនាញពីរដែលគួររៀនគឺ ការបែងចែកស្នាដៃឥតគិតថ្លៃពីស្នាដៃ premium និងការជ្រើសរើសទ្រង់ទ្រាយ export ឲ្យត្រូវ &mdash; ចលនាតែមួយត្រូវបានផ្តល់ជាឯកសារ JSON ២៧៣ KB ឬជា dotLottie ៣៤ KB ហើយមនុស្សភាគច្រើនទាញយកមួយធំដោយទម្លាប់។</p><h2>១. ទំព័រនេះជាអ្វី</h2><p>ទំព័របើកជាមួយ <strong>Explore Free Lottie Animations</strong>៖ ប្រអប់ស្វែងរក, ជួរ tag chips និង grid នៃការ upload ពីសហគមន៍ដែលមិនចេះចប់ &mdash; ជាង បីពាន់ទំព័រ។ ការរុករករងបែងចែកគេហទំព័រជា <code>Animations</code>, <code>Motion templates</code>, <code>Hire Lottie Animators</code>, <code>Marketplace</code>, <code>Categories</code>, <code>Collections</code> និង <code>Publish animation</code>។ មគ្គុទ្ទេសក៍នេះនិយាយអំពីមួយទីមួយ។</p><p>ការ upload មកពីអ្នករចនា មិនមែនពីបុគ្គលិក LottieFiles ទេ ដូច្នេះគុណភាពប្រែប្រួលច្រើនជាង icon set ដែលបានជ្រើសរើសរួច។ លេខរាប់ការទាញយកដែលបោះពុម្ពលើកាតនីមួយៗ គឺជាសញ្ញាគុណភាពដែលស្មោះត្រង់បំផុតលើទំព័រនេះ៖ ចលនាដែលមានការទាញយករាប់ពាន់ ធ្លាប់ឆ្លងកាត់ build របស់អ្នកដទៃរួចមកហើយ។</p><h2>២. ឥតគិតថ្លៃ និង premium នៅក្នុង grid តែមួយ</h2><p>Grid លាយបញ្ចូលគ្នាទាំងពីរកម្រិត។ <strong>ស្លាកមកុដពណ៌មាស</strong> នៅជ្រុងខាងលើស្តាំនៃកាត បង្ហាញថាជាចលនា premium ចំណែកកាតដែលគ្មានវាគឺឥតគិតថ្លៃ។ មានឧបករណ៍ពីរនៅខាងលើ grid ខាងស្តាំ៖</p><ul><li><strong>Free &amp; Premium</strong> &mdash; dropdown ដែលបង្រួម grid ត្រឹមចលនាឥតគិតថ្លៃប៉ុណ្ណោះ។ កំណត់វាមុនគេ នោះអ្នកនឹងមិនបើកទំព័រលម្អិតដែលអ្នកប្រើមិនបានឡើយ។</li><li><strong>គំរូពណ៌</strong> &mdash; ត្រងតាមពណ៌លេចធ្លោ ដែលជាវិធីលឿនបំផុតដើម្បីរកអ្វីមួយដែលសមនឹង brand របស់អ្នកស្រាប់ ជំនួសឲ្យការប្តូរពណ៌ពេលក្រោយ។</li></ul><p class="doc__note">ចលនាឥតគិតថ្លៃ និង <em>ទ្រង់ទ្រាយ</em> ឥតគិតថ្លៃ គឺជារឿងពីរផ្សេងគ្នា។ ទោះលើចលនាឥតគិតថ្លៃក៏ដោយ ធាតុពីរដែលមានផ្កាយក្នុងបញ្ជីទាញយក &mdash; <strong>Optimized dotLottie</strong> និង <strong>Optimized Lottie JSON</strong> &mdash; ជាភាពងាយស្រួលដែលត្រូវបង់ប្រាក់។ dotLottie និង Lottie JSON ដែលគ្មានផ្កាយនៅខាងក្រោមគឺជាការទាញយកឥតគិតថ្លៃ ហើយវាជាអ្វីដែលមគ្គុទ្ទេសក៍នេះប្រើ។</p><h2>៣. ការស្វែងរកចលនាដែលត្រូវការ</h2><p>មានវិធីបី តាមលំដាប់ភាពជាក់លាក់កើនឡើង៖</p><ul><li><strong>Tag chips</strong> ក្រោមប្រអប់ស្វែងរក &mdash; <code>loading</code>, <code>loader</code>, <code>icon</code>, <code>ui</code>, <code>arrow</code>, <code>success</code>, <code>check</code>, <code>confetti</code>, <code>interactivity</code>, <code>theming</code>។ ល្អសម្រាប់រុករកពេលអ្នកមិនទាន់ដឹងថាចង់បានអ្វី។</li><li><strong>ការស្វែងរក</strong> &mdash; ពាក្យគន្លឹះនីមួយៗក៏ជា URL ពិតដែរ ដូច្នេះអ្នកអាចលោតត្រង់ទៅប្រធានបទ និង bookmark វា៖ <code>https://lottiefiles.com/free-animations/loading</code>, <code>.../success</code>, <code>.../confetti</code>។</li><li><strong>Related animations</strong> នៅខាងក្រោមទំព័រលម្អិត &mdash; នេះជាមុខងារដែលគេប្រើមិនសូវគ្រប់គ្រាន់។ រូបភាពចលនាពីអ្នកនិពន្ធផ្សេងគ្នាមិនស៊ីគ្នា ដូចរូបតំណាងពី icon set ពីរផ្សេងគ្នាមិនស៊ីគ្នាដែរ។ រកគំនូរមួយដែលអ្នកចូលចិត្ត រួចយកឯកសារដែលនៅសល់ពីអ្នកនិពន្ធតែមួយតាមរយៈជួរ related។</li></ul><p>ផ្ទាំង <strong>Featured</strong>, <strong>Popular</strong> និង <strong>Recent</strong> តម្រៀប grid ឡើងវិញ។ Popular ជាជម្រើសលំនាំដើមដ៏មានប្រយោជន៍សម្រាប់ការងារផលិតកម្ម ចំណែក Recent បង្ហាញការ upload ដែលគ្មាននរណាសាកល្បងនៅឡើយ។</p><h2>៤. ការអានផ្ទាំងព័ត៌មានចលនា</h2><p>ចុចលើកាតនឹងបើកផ្ទាំងលម្អិតដែលមាន player ផ្ទាល់ និងផ្ទាំងបី៖ <strong>Download</strong>, <strong>Asset &amp; Embed</strong> និង <strong>Comments</strong>។ ក្រោម <em>Asset &amp; Embed</em> មាន block <strong>Animation info</strong> ដែលគួរអានមុនពេលសម្រេចចិត្ត៖</p><ul><li><strong>Frame rate</strong> និង <strong>Frames</strong> ផ្តល់រយៈពេលពិត &mdash; ៦០១ frames ក្នុង ៦០ FPS គឺជា loop ដប់វិនាទី ដែលវែងពេកសម្រាប់ស្ថានភាពប៊ូតុង តែសមរម្យសម្រាប់រូបភាព empty-state។</li><li><strong>Layers</strong> គឺជាថ្លៃដើមប្រហាក់ប្រហែលក្នុងមួយ frame។ Loader ប្រាំពីរ layer មិនអស់ថវិកាលើឧបករណ៍ណាទេ ចំណែករូបភាពពីររយ layer នឹងធ្លាក់ frame លើទូរសព្ទ Android កម្រិតមធ្យម។</li><li><strong>Resolution</strong> គឺជា artboard ដែលចលនាត្រូវបានគូរលើ។ វាពង្រីកបានជា vector ប៉ុន្តែសមាមាត្រត្រូវបានកំណត់ &mdash; ចលនា 1080&times;608 នឹងមិនដែលដាក់បានស្អាតក្នុងប្រអប់ avatar ការ៉េឡើយ។</li><li><strong>Created with</strong> និង <strong>Player</strong> ប្រាប់អ្នកពីអ្វីដែលបង្កើតឯកសារ និង runtime កំណែណាដែលវាត្រូវបានសរសេរសម្រាប់។</li></ul><p>Player ខ្លួនឯងមានឧបករណ៍ប្តូរពណ៌ ដូច្នេះអ្នកអាចមើលការប្តូរពណ៌ជាមុនមុននឹងទាញយកអ្វីទាំងអស់។</p><h2>៥. ការជ្រើសរើសទ្រង់ទ្រាយទាញយក</h2><div class="doc__table"><table><thead><tr><th>ទ្រង់ទ្រាយ</th><th>វាជាអ្វី</th><th>ប្រើពេលណា</th></tr></thead><tbody><tr><td>dotLottie (<code>.lottie</code>)</td><td>កញ្ចប់ zip ដែលផ្ទុកចលនាបូកនឹងរូបភាព និង theme របស់វា។ ក្នុងបញ្ជីធម្មតា ៣៤ KB ធៀបនឹង ២៧៣ KB សម្រាប់ចលនាតែមួយ។</td><td>Web, React, Vue និង runtime ទំនើបណាមួយ។ ជាជម្រើសលំនាំដើម។</td></tr><tr><td>Lottie JSON (<code>.json</code>)</td><td>ឯកសារ Lottie ស្តង់ដារធម្មតា។ ធំជាងក្នុងចំណោមពីរ តែគាំទ្រ runtime ទូលំទូលាយបំផុត។</td><td>Flutter, React Native និង player ចាស់ណាមួយ។ ក៏ប្រើពេលអ្នកត្រូវកែឯកសារដោយដៃ។</td></tr><tr><td>Optimized dotLottie / JSON</td><td>ចលនាដដែល បង្ហាប់បន្ថែមដោយម៉ាស៊ីន។ សម្គាល់ដោយផ្កាយ។</td><td>តែលើគម្រោងបង់ប្រាក់ប៉ុណ្ណោះ។</td></tr><tr><td>MP4, WebM, MOV</td><td>វីដេអូ raster ក្នុងទំហំថេរ។</td><td>ការកាត់តវីដេអូ, slide deck, ការមើលជាមុនលើ app store។ កុំប្រើសម្រាប់ការងារ interface។</td></tr><tr><td>GIF</td><td>Raster, ៨ bit, dither, ទំហំធំ។</td><td>README ឬសារជជែក គ្មានអ្វីផ្សេងទៀត។</td></tr><tr><td>SVG</td><td>Frame ស្ថិតតែមួយ។</td><td>ជម្រើសបម្រុងស្ថិត ឬ thumbnail។</td></tr></tbody></table></div><p>គោលការណ៍មេដៃ៖ <strong>ប្រើ dotLottie លុះត្រាតែ runtime អានវាមិនបាន</strong>។ វាជាឯកសារតែមួយ ជំនួស JSON បូករូបភាពរាយប៉ាយ ហើយភាពខុសគ្នានៃទំហំប្រហែលប្រាំបីដង។</p><h2>៦. អាជ្ញាបណ្ណ</h2><p>ចលនាឥតគិតថ្លៃត្រូវបានចេញផ្សាយក្រោម <strong>Lottie Simple License</strong> ដែលបញ្ជាក់លើផ្ទាំងលម្អិតនីមួយៗថា &ldquo;Free to use under the Lottie Simple License&rdquo;។ ជាក់ស្តែង វាអនុញ្ញាតឲ្យអ្នកទាញយក, ផលិតឡើងវិញ, កែប្រែ, បោះពុម្ពផ្សាយ, ចែកចាយ និងបង្ហាញជាសាធារណៈនូវឯកសារនោះ <strong>រួមទាំងក្នុងគោលបំណងពាណិជ្ជកម្ម</strong> &mdash; កម្មវិធីបង់ប្រាក់, គេហទំព័រអតិថិជន, ការបង្ហាញផលិតផល សុទ្ធតែបានទាំងអស់។</p><ul><li><strong>មិនតម្រូវឲ្យដាក់ឈ្មោះអ្នកនិពន្ធទេ</strong> ប៉ុន្តែការផ្តល់កិត្តិយសដល់អ្នកធ្វើចលនាត្រូវបានលើកទឹកចិត្ត។ បើអ្នកដាក់ ត្រូវដាក់កន្លែងដែលអ្នកប្រើប្រាស់មើលឃើញពិតប្រាកដ។</li><li><strong>អ្នកអាចកែប្រែឯកសារបាន</strong> &mdash; ប្តូរពណ៌, កែពេលវេលា, ដក layer។</li><li><strong>អ្នកមិនអាចប្រមូលកាតាឡុកបានទេ។</strong> អាជ្ញាបណ្ណមិនផ្តល់សិទ្ធិប្រមូលចលនា LottieFiles ដើម្បីបង្កើតសេវាកម្មប្រកួតប្រជែង ឬស្រដៀងគ្នាឡើយ ហើយការចែកចាយចលនាឡើងវិញជា stock asset របស់ខ្លួន គឺជាករណីដែលវាមានបំណងហាមឃាត់។</li><li><strong>ចលនា premium មិនស្ថិតក្នុងនេះទេ។</strong> វាមានអាជ្ញាបណ្ណដាច់ដោយឡែកភ្ជាប់នឹងការជាវ។</li></ul><p>អ្វីដែលអ្នកមិនប្រាកដ &mdash; រូបស្រដៀង logo, តួអង្គ brand ដែលច្បាស់ថាត្រូវបានចម្លង &mdash; គួរពិនិត្យធៀបនឹង <a href="https://lottiefiles.com/page/license" target="_blank" rel="noopener noreferrer">ទំព័រអាជ្ញាបណ្ណ</a>។ ការ upload មកពីសហគមន៍ ហើយផ្ទាំងនីមួយៗមានតំណ <em>Report animation</em> ដោយមានមូលហេតុ។</p><h2>៧. ការប្រើក្នុង Flutter</h2><p>Package <code>lottie</code> របស់ Flutter អាន Lottie JSON ដោយផ្ទាល់ ដូច្នេះសម្រាប់គោលដៅ Flutter ត្រូវទាញយក export <strong>Lottie JSON</strong>។ បន្ថែម dependency៖</p><pre><code>dependencies:
+  flutter:
+    sdk: flutter
+  lottie: ^3.5.1</code></pre><p>ដាក់ឯកសារក្នុងថត assets ហើយប្រកាសវា៖</p><pre><code>flutter:
+  assets:
+    - assets/lottie/</code></pre><p>ការបង្ហាញសាមញ្ញបំផុត loop ដោយខ្លួនឯងរហូត៖</p><pre><code>import 'package:lottie/lottie.dart';
+
+Lottie.asset(
+  'assets/lottie/loading.json',
+  width: 160,
+  height: 160,
+  repeat: true,
+)</code></pre><p>សម្រាប់ចលនាលេងតែម្តង &mdash; សញ្ញាធីកជោគជ័យ, ប៊ូតុង like &mdash; ត្រូវបញ្ជាវាដោយ controller ដើម្បីឲ្យអ្នកសម្រេចថាពេលណាវាលេង។ យករយៈពេលពី composition ជំនួសការសរសេរតម្លៃថេរ បើមិនដូច្នេះទេចលនានឹងលេងខុសល្បឿនភ្លាមពេលអ្នកប្តូរឯកសារ៖</p><pre><code>class SuccessCheck extends StatefulWidget {
+  const SuccessCheck({super.key});
+
+  @override
+  State&lt;SuccessCheck&gt; createState() =&gt; _SuccessCheckState();
+}
+
+class _SuccessCheckState extends State&lt;SuccessCheck&gt;
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller =
+      AnimationController(vsync: this);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Lottie.asset(
+      'assets/lottie/success.json',
+      controller: _controller,
+      onLoaded: (composition) {
+        _controller
+          ..duration = composition.duration
+          ..forward();
+      },
+    );
+  }
+}</code></pre><p>បើអ្នកចង់ដាក់ឯកសារ dotLottie តូចជាង package អាចអានវាបានដោយប្រើ decoder ដែលជ្រើសយក JSON ចេញពី archive៖</p><pre><code>import 'package:collection/collection.dart';
+import 'package:lottie/lottie.dart';
+
+Future&lt;LottieComposition?&gt; dotLottieDecoder(List&lt;int&gt; bytes) {
+  return LottieComposition.decodeZip(
+    bytes,
+    filePicker: (files) =&gt; files.firstWhereOrNull(
+      (f) =&gt; f.name.startsWith('animations/') &amp;&amp; f.name.endsWith('.json'),
+    ),
+  );
+}
+
+Lottie.asset(
+  'assets/lottie/loading.lottie',
+  decoder: dotLottieDecoder,
+)</code></pre><h2>៨. ការប្រើក្នុង React</h2><p>Player បច្ចុប្បន្នគឺ <code>@lottiefiles/dotlottie-react</code> ដែលជា runtime WebAssembly លេងបានទាំង <code>.lottie</code> និង <code>.json</code>៖</p><pre><code>npm install @lottiefiles/dotlottie-react</code></pre><pre><code>import { DotLottieReact } from '@lottiefiles/dotlottie-react'
+
+export function Loader() {
+  return (
+    &lt;DotLottieReact
+      src="/animations/loading.lottie"
+      autoplay
+      loop
+      style={{ width: 160, height: 160 }}
+    /&gt;
+  )
+}</code></pre><p>ដើម្បីបញ្ជាការលេងដោយខ្លួនឯង ចាប់យក instance របស់ player តាម <code>dotLottieRefCallback</code> រួចហៅ <code>play()</code>, <code>pause()</code>, <code>stop()</code> ឬ <code>setFrame()</code> លើវា៖</p><pre><code>import { useState } from 'react'
+import { DotLottieReact } from '@lottiefiles/dotlottie-react'
+
+export function HoverPlay() {
+  const [player, setPlayer] = useState(null)
+
+  return (
+    &lt;button
+      onMouseEnter={() =&gt; player?.play()}
+      onMouseLeave={() =&gt; player?.stop()}
+    &gt;
+      &lt;DotLottieReact
+        src="/animations/arrow.lottie"
+        dotLottieRefCallback={setPlayer}
+      /&gt;
+    &lt;/button&gt;
+  )
+}</code></pre><p>បម្រើឯកសារពីថត <code>public/</code> របស់អ្នកផ្ទាល់។ ការចង្អុល <code>src</code> ទៅ URL CDN របស់អ្នកដទៃ មានន័យថា interface របស់អ្នកនឹងខូចនៅថ្ងៃដែលឯកសារនោះផ្លាស់ទី។</p><h2>៩. ការប្រើលើទំព័រធម្មតា</h2><p>នៅក្រៅ framework runtime ដដែលមកជា custom element៖</p><pre><code>npm install @lottiefiles/dotlottie-wc</code></pre><pre><code>import '@lottiefiles/dotlottie-wc'</code></pre><pre><code>&lt;dotlottie-wc
+  src="/animations/loading.lottie"
+  autoplay
+  loop
+  style="width: 160px; height: 160px"
+&gt;&lt;/dotlottie-wc&gt;</code></pre><p>ត្រូវផ្តល់ទទឹង និងកម្ពស់ច្បាស់លាស់ដល់ element។ បើគ្មានទេ ចលនាផ្ទុកតាមទំហំ artboard របស់វា ហើយទំព័រនឹងរៀបចំឡើងវិញពេលវាមកដល់។</p><h2>១០. ការកែសម្រួលមុនដាក់ប្រើ</h2><p>ប៊ូតុងពីរនៅលើផ្ទាំងលម្អិតធ្វើបានច្រើនជាងមើលទៅ៖</p><ul><li><strong>Edit</strong> បើកចលនាក្នុង web editor របស់ LottieFiles ជាកន្លែងដែលអ្នកអាចប្តូរពណ៌ layer, កាត់ timeline និង export ឡើងវិញ។ ការប្តូរពណ៌នៅទីនេះល្អជាងការត្រងក្នុង CSS ព្រោះឯកសារដែល export ចេញយកពណ៌ថ្មីទៅគ្រប់ platform។</li><li><strong>Save animation</strong> ដាក់ឯកសារក្នុង workspace របស់អ្នក ដែលជាអ្វីដែលបើក panel <em>Asset link &amp; Embed</em> &mdash; URL ដែល host រួច អ្នកអាចចង្អុលទៅពី React, Vue, iOS, Android, Framer, Webflow, Wix ឬ Notion និងធ្វើបច្ចុប្បន្នភាពនៅនឹងកន្លែងដោយមិនចាំបាច់ deploy ឡើងវិញ។ វាត្រូវការគណនី ហើយធ្វើឲ្យចលនារបស់អ្នកអាស្រ័យលើដំណើរការម៉ាស៊ីនមេរបស់ពួកគេ។ សម្រាប់អ្វីដែលស្ថិតលើផ្លូវសំខាន់ ត្រូវទាញយកឯកសារ ហើយដាក់វាជា asset ជំនួសវិញ។</li></ul><h2>១១. មុនពេលដាក់ចលនាដំណើរការ</h2><ul><li><strong>កំណត់ថវិកាទំហំ។</strong> Loader ឬស្ថានភាពប៊ូតុងគួរនៅក្រោមប្រហែល ៥០ KB។ រូបភាព empty-state អាចធំជាង តែត្រូវសាកល្បងលើការតភ្ជាប់យឺតជាមុនសិន។</li><li><strong>ពិនិត្យចំនួន layer</strong> លើអ្វីដែលលេងកំឡុងពេល scroll ឬ transition។ ចំនួន layer ច្រើនជាមូលហេតុធម្មតានៃការញាក់របស់ Lottie លើឧបករណ៍កម្រិតទាប។</li><li><strong>គោរពការកាត់បន្ថយចលនា។</strong> ចលនាដែល loop រហូតគឺជាអ្វីដែលការកំណត់នោះនិយាយអំពី៖</li></ul><pre><code>@media (prefers-reduced-motion: reduce) {
+  .hero-animation {
+    display: none;
+  }
+}</code></pre><ul><li><strong>កុំ loop គ្រឿងតុបតែងរហូត។</strong> រូបភាពដែលចលនាមិនឈប់នៅក្បែរអត្ថបទ ចំណាយការផ្តោតអារម្មណ៍គ្រប់ដងដែលចូលមើល។ Loop តែ loader ចំណែកអ្វីផ្សេងទៀតលេងតែម្តង។</li><li><strong>រក្សាគ្រួសារមើលឃើញតែមួយ។</strong> អ្នកនិពន្ធតែមួយ ឬយ៉ាងហោចណាស់កម្រាស់បន្ទាត់ និងពណ៌ដូចគ្នា ដូចអ្វីដែលអ្នកធ្វើជាមួយ icon set។</li><li><strong>ផ្តល់ជម្រើសអត្ថបទ។</strong> Lottie គឺជាគ្រឿងតុបតែងសម្រាប់ screen reader បើវាផ្ទុកអត្ថន័យ &mdash; ស្ថានភាពជោគជ័យ, សូចនាករវឌ្ឍនភាព &mdash; អត្ថន័យនោះត្រូវតែមានជាអត្ថបទផងដែរ។</li></ul><div class="doc__refs"><h2>ឯកសារយោងផ្លូវការ</h2><ul><li><a href="https://lottiefiles.com/free-animations" target="_blank" rel="noopener noreferrer">LottieFiles &mdash; Free Animations</a></li><li><a href="https://lottiefiles.com/page/license" target="_blank" rel="noopener noreferrer">Lottie Simple License</a></li><li><a href="https://pub.dev/packages/lottie" target="_blank" rel="noopener noreferrer">lottie &mdash; Flutter package</a></li><li><a href="https://www.npmjs.com/package/@lottiefiles/dotlottie-react" target="_blank" rel="noopener noreferrer">@lottiefiles/dotlottie-react</a></li><li><a href="https://developers.lottiefiles.com" target="_blank" rel="noopener noreferrer">LottieFiles Developer Portal</a></li></ul></div>`}
+        />
+      ),
+    },
+  },
   githubCommandsDoc,
 ]

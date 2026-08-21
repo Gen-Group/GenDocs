@@ -32,4 +32,8 @@ export const links: ExternalLink[] = [
     title: 'Firebase CLI reference',
     url: 'https://firebase.google.com/docs/cli',
   },
+  {
+    title: 'LottieFiles Free Animations',
+    url: 'https://lottiefiles.com/free-animations',
+  },
 ]
