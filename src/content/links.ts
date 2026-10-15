@@ -36,4 +36,8 @@ export const links: ExternalLink[] = [
     title: 'LottieFiles Free Animations',
     url: 'https://lottiefiles.com/free-animations',
   },
+  {
+    title: 'Docker Docs',
+    url: 'https://docs.docker.com/',
+  },
 ]
