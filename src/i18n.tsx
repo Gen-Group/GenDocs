@@ -85,6 +85,9 @@ interface UIStrings {
   searchDocs: string
   noSearchResults: string
   onThisPage: string
+  lessonNav: string
+  previousLesson: string
+  nextLesson: string
   download: string
   browseGuides: string
   downloadsTitle: string
@@ -120,6 +123,9 @@ export const ui: Localized<UIStrings> = {
     searchDocs: 'Search documentation',
     noSearchResults: 'No documents match your search.',
     onThisPage: 'On this page',
+    lessonNav: 'Lesson navigation',
+    previousLesson: 'Previous',
+    nextLesson: 'Next',
     download: 'Download',
     browseGuides: 'Browse guides',
     downloadsTitle: 'Install GenNal on your device',
@@ -154,6 +160,9 @@ export const ui: Localized<UIStrings> = {
     searchDocs: 'ស្វែងរកឯកសារ',
     noSearchResults: 'គ្មានឯកសារដែលត្រូវនឹងការស្វែងរករបស់អ្នកទេ។',
     onThisPage: 'នៅលើទំព័រនេះ',
+    lessonNav: 'ការរុករកមេរៀន',
+    previousLesson: 'មេរៀនមុន',
+    nextLesson: 'មេរៀនបន្ទាប់',
     download: 'ទាញយក',
     browseGuides: 'មើលមគ្គុទេសក៍',
     downloadsTitle: 'ដំឡើង GenNal លើឧបករណ៍របស់អ្នក',

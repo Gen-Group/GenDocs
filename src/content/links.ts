@@ -40,4 +40,8 @@ export const links: ExternalLink[] = [
     title: 'Docker Docs',
     url: 'https://docs.docker.com/',
   },
+  {
+    title: 'Git Reference',
+    url: 'https://git-scm.com/docs/git',
+  },
 ]

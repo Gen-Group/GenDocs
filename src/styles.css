@@ -933,6 +933,14 @@ main:focus {
   margin: 3.2rem 0 1rem;
   text-wrap: balance;
 }
+.doc__body h3 {
+  font-size: 1.1rem;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  font-weight: 660;
+  margin: 2.2rem 0 0.75rem;
+  text-wrap: balance;
+}
 .doc__body ul,
 .doc__body ol {
   max-width: 65ch;
@@ -1052,6 +1060,57 @@ main:focus {
 }
 .doc__table tbody tr:last-child td {
   border-bottom: 0;
+}
+
+.doc__pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 3.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+.doc__body .doc__pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+.doc__body .doc__pager-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+.doc__pager-link--next {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: right;
+}
+.doc__pager-label {
+  color: var(--text-faint);
+  font-size: 0.72rem;
+  font-weight: 660;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.doc__pager-title {
+  color: var(--text);
+  font-weight: 640;
+}
+@media (max-width: 560px) {
+  .doc__pager {
+    grid-template-columns: 1fr;
+  }
+  .doc__pager-link--next {
+    grid-column: auto;
+  }
 }
 .doc__table td:first-child {
   color: var(--text);
@@ -1351,7 +1410,8 @@ main:focus {
 
 :root[lang="km"] .hero__title,
 :root[lang="km"] .doc__title,
-:root[lang="km"] .doc__body h2 {
+:root[lang="km"] .doc__body h2,
+:root[lang="km"] .doc__body h3 {
   line-height: 1.35;
   letter-spacing: -0.025em;
 }
