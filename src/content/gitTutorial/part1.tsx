@@ -1210,7 +1210,7 @@ core.editor=code --wait`}</code>
             To read one value, give only the key:
           </p>
           <pre>
-            <code>{`git config user.name
+            <code>{`$ git config user.name
 Your Name`}</code>
           </pre>
           <p>
@@ -1548,7 +1548,7 @@ core.editor=code --wait`}</code>
             ដើម្បីអានតម្លៃតែមួយ សូមផ្តល់តែ key ប៉ុណ្ណោះ៖
           </p>
           <pre>
-            <code>{`git config user.name
+            <code>{`$ git config user.name
 Your Name`}</code>
           </pre>
           <p>
@@ -2453,7 +2453,7 @@ A tiny website for learning Git.`}</code>
             that both files are there:
           </p>
           <pre>
-            <code>{`ls
+            <code>{`$ ls
 README.md  index.html`}</code>
           </pre>
 
@@ -2545,13 +2545,13 @@ nothing added to commit but untracked files present (use "git add" to track)`}</
             <code>.env</code> file containing a secret:
           </p>
           <pre>
-            <code>{`ls
+            <code>{`$ ls
 README.md  index.html
 
-ls -a
+$ ls -a
 .  ..  .env  .git  README.md  index.html
 
-git status --short
+$ git status --short
 ?? .env
 ?? README.md
 ?? index.html`}</code>
@@ -2694,7 +2694,7 @@ A tiny website for learning Git.`}</code>
             នៅខាងក្រោមបញ្ជីឯកសាររបស់វា។ ពិនិត្យថាឯកសារទាំងពីរមាន៖
           </p>
           <pre>
-            <code>{`ls
+            <code>{`$ ls
 README.md  index.html`}</code>
           </pre>
 
@@ -2788,13 +2788,13 @@ nothing added to commit but untracked files present (use "git add" to track)`}</
             ប្រសិនបើឧបករណ៍មួយបានបង្កើតឯកសារ <code>.env</code> ដែលមាន secret៖
           </p>
           <pre>
-            <code>{`ls
+            <code>{`$ ls
 README.md  index.html
 
-ls -a
+$ ls -a
 .  ..  .env  .git  README.md  index.html
 
-git status --short
+$ git status --short
 ?? .env
 ?? README.md
 ?? index.html`}</code>
@@ -2934,7 +2934,7 @@ Untracked files:
             shows the same thing:
           </p>
           <pre>
-            <code>{`git status --short
+            <code>{`$ git status --short
 A  index.html
 ?? README.md`}</code>
           </pre>
@@ -2959,7 +2959,7 @@ A  index.html
   </head>`}</code>
           </pre>
           <pre>
-            <code>{`git status --short
+            <code>{`$ git status --short
 AM index.html
 ?? README.md`}</code>
           </pre>
@@ -3138,8 +3138,8 @@ index 0000000..1581ce6
 }`}</code>
           </pre>
           <pre>
-            <code>{`git add .
-git status --short
+            <code>{`$ git add .
+$ git status --short
 A  README.md
 A  index.html
 A  style.css`}</code>
@@ -3215,15 +3215,15 @@ git restore --staged style.css`}</code>
             names the right command. Try it, then stage the file again:
           </p>
           <pre>
-            <code>{`git rm --cached style.css
+            <code>{`$ git rm --cached style.css
 rm 'style.css'
 
-git status --short
+$ git status --short
 A  README.md
 A  index.html
 ?? style.css
 
-git add style.css`}</code>
+$ git add style.css`}</code>
           </pre>
           <p>
             Older guides use <code>git reset HEAD &lt;file&gt;</code>, which does
@@ -3385,7 +3385,7 @@ Untracked files:
             នៅតែជា untracked។ Status ខ្លីបង្ហាញរឿងដដែល៖
           </p>
           <pre>
-            <code>{`git status --short
+            <code>{`$ git status --short
 A  index.html
 ?? README.md`}</code>
           </pre>
@@ -3411,7 +3411,7 @@ A  index.html
   </head>`}</code>
           </pre>
           <pre>
-            <code>{`git status --short
+            <code>{`$ git status --short
 AM index.html
 ?? README.md`}</code>
           </pre>
@@ -3591,8 +3591,8 @@ index 0000000..1581ce6
 }`}</code>
           </pre>
           <pre>
-            <code>{`git add .
-git status --short
+            <code>{`$ git add .
+$ git status --short
 A  README.md
 A  index.html
 A  style.css`}</code>
@@ -3669,15 +3669,15 @@ git restore --staged style.css`}</code>
             តែងតែប្រាប់ពី command ត្រឹមត្រូវ។ សាកល្បងវា រួច stage ឯកសារនោះម្តងទៀត៖
           </p>
           <pre>
-            <code>{`git rm --cached style.css
+            <code>{`$ git rm --cached style.css
 rm 'style.css'
 
-git status --short
+$ git status --short
 A  README.md
 A  index.html
 ?? style.css
 
-git add style.css`}</code>
+$ git add style.css`}</code>
           </pre>
           <p>
             មគ្គុទ្ទេសក៍ចាស់ៗប្រើ <code>git reset HEAD &lt;file&gt;</code>{' '}
@@ -3847,7 +3847,7 @@ git add style.css`}</code>
             <code>create mode 100644</code> means a new, ordinary file.
           </p>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch main
 nothing to commit, working tree clean`}</code>
           </pre>
@@ -3973,18 +3973,18 @@ Open index.html in a browser to see the page.`}</code>
 - First version of the home page.`}</code>
           </pre>
           <pre>
-            <code>{`git status --short
+            <code>{`$ git status --short
  M README.md
  M index.html
 ?? CHANGELOG.md`}</code>
           </pre>
           <p>Now commit with <code>-a</code>:</p>
           <pre>
-            <code>{`git commit -a -m "Add intro paragraph and run instructions"
+            <code>{`$ git commit -a -m "Add intro paragraph and run instructions"
 [main ee839c0] Add intro paragraph and run instructions
  2 files changed, 3 insertions(+)
 
-git status --short
+$ git status --short
 ?? CHANGELOG.md`}</code>
           </pre>
           <p>
@@ -4225,7 +4225,7 @@ Date:   Tue Nov 3 08:38:40 2026 +0700
             <code>create mode 100644</code> មានន័យថាជាឯកសារធម្មតាថ្មីមួយ។
           </p>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch main
 nothing to commit, working tree clean`}</code>
           </pre>
@@ -4353,18 +4353,18 @@ Open index.html in a browser to see the page.`}</code>
 - First version of the home page.`}</code>
           </pre>
           <pre>
-            <code>{`git status --short
+            <code>{`$ git status --short
  M README.md
  M index.html
 ?? CHANGELOG.md`}</code>
           </pre>
           <p>ឥឡូវ commit ជាមួយ <code>-a</code>៖</p>
           <pre>
-            <code>{`git commit -a -m "Add intro paragraph and run instructions"
+            <code>{`$ git commit -a -m "Add intro paragraph and run instructions"
 [main ee839c0] Add intro paragraph and run instructions
  2 files changed, 3 insertions(+)
 
-git status --short
+$ git status --short
 ?? CHANGELOG.md`}</code>
           </pre>
           <p>
@@ -4742,7 +4742,7 @@ ee839c0 Add intro paragraph and run instructions
 5035bfa (tag: v0.1.0) Add home page, stylesheet and README`}</code>
           </pre>
           <pre>
-            <code>{`git tag -n
+            <code>{`$ git tag -n
 v0.1.0          First draft of the home page
 v1.0.0          First public version of hello-git`}</code>
           </pre>
@@ -4776,11 +4776,11 @@ git push origin --tags`}</code>
           <p>To delete a tag, remove it locally and, if you pushed it, on the remote:</p>
           <pre>
             <code>{`# Delete the local tag
-git tag -d v0.1.0
+$ git tag -d v0.1.0
 Deleted tag 'v0.1.0' (was d43aa08)
 
 # Delete the tag on the remote
-git push origin --delete v0.1.0
+$ git push origin --delete v0.1.0
 To github.com:your-username/hello-git.git
  - [deleted]         v0.1.0`}</code>
           </pre>
@@ -5063,7 +5063,7 @@ ee839c0 Add intro paragraph and run instructions
 5035bfa (tag: v0.1.0) Add home page, stylesheet and README`}</code>
           </pre>
           <pre>
-            <code>{`git tag -n
+            <code>{`$ git tag -n
 v0.1.0          First draft of the home page
 v1.0.0          First public version of hello-git`}</code>
           </pre>
@@ -5101,11 +5101,11 @@ git push origin --tags`}</code>
           </p>
           <pre>
             <code>{`# Delete the local tag
-git tag -d v0.1.0
+$ git tag -d v0.1.0
 Deleted tag 'v0.1.0' (was d43aa08)
 
 # Delete the tag on the remote
-git push origin --delete v0.1.0
+$ git push origin --delete v0.1.0
 To github.com:your-username/hello-git.git
  - [deleted]         v0.1.0`}</code>
           </pre>

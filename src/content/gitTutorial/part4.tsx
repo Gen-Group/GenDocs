@@ -693,7 +693,7 @@ git remote set-head origin -a`}</code>
             branch:
           </p>
           <pre>
-            <code>{`git fetch
+            <code>{`$ git fetch
 From github.com:your-username/hello-git
  * [new branch]      fix/readme-typo -> origin/fix/readme-typo`}</code>
           </pre>
@@ -710,12 +710,12 @@ From github.com:your-username/hello-git
             both:
           </p>
           <pre>
-            <code>{`git branch -r
+            <code>{`$ git branch -r
   origin/HEAD -> origin/main
   origin/fix/readme-typo
   origin/main
 
-git branch -a
+$ git branch -a
 * main
   remotes/origin/HEAD -> origin/main
   remotes/origin/fix/readme-typo
@@ -731,7 +731,7 @@ git branch -a
             To work on <code>fix/readme-typo</code>, switch to it by name:
           </p>
           <pre>
-            <code>{`git switch fix/readme-typo
+            <code>{`$ git switch fix/readme-typo
 Switched to a new branch 'fix/readme-typo'
 branch 'fix/readme-typo' set up to track 'origin/fix/readme-typo'.`}</code>
           </pre>
@@ -745,7 +745,7 @@ branch 'fix/readme-typo' set up to track 'origin/fix/readme-typo'.`}</code>
             with. <code>git branch -vv</code> shows the upstream in brackets:
           </p>
           <pre>
-            <code>{`git branch -vv
+            <code>{`$ git branch -vv
 * fix/readme-typo ccaf8fc [origin/fix/readme-typo] Fix wording in README
   main            3e5271f [origin/main] Add first version of the site`}</code>
           </pre>
@@ -769,7 +769,7 @@ branch 'fix/readme-typo' set up to track 'origin/fix/readme-typo'.`}</code>
             <code>-c</code> together with <code>--track</code>:
           </p>
           <pre>
-            <code>{`git switch -c readme-work --track origin/fix/readme-typo
+            <code>{`$ git switch -c readme-work --track origin/fix/readme-typo
 Switched to a new branch 'readme-work'
 branch 'readme-work' set up to track 'origin/fix/readme-typo'.`}</code>
           </pre>
@@ -793,7 +793,7 @@ branch 'readme-work' set up to track 'origin/fix/readme-typo'.`}</code>
             status still says everything is up to date:
           </p>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch fix/readme-typo
 Your branch is up to date with 'origin/fix/readme-typo'.`}</code>
           </pre>
@@ -802,7 +802,7 @@ Your branch is up to date with 'origin/fix/readme-typo'.`}</code>
             into your current branch:
           </p>
           <pre>
-            <code>{`git pull
+            <code>{`$ git pull
 From github.com:your-username/hello-git
    ccaf8fc..fffb383  fix/readme-typo -> origin/fix/readme-typo
 Updating ccaf8fc..fffb383
@@ -826,12 +826,12 @@ Fast-forward
             remove remote-tracking branches whose GitHub branch is gone:
           </p>
           <pre>
-            <code>{`git fetch --prune
+            <code>{`$ git fetch --prune
 From github.com:your-username/hello-git
  - [deleted]         (none)     -> origin/fix/readme-typo
    3e5271f..dfbd90a  main       -> origin/main
 
-git branch -vv
+$ git branch -vv
 * fix/readme-typo fffb383 [origin/fix/readme-typo: gone] Explain how to open the site
   main            3e5271f [origin/main: behind 3] Add first version of the site`}</code>
           </pre>
@@ -841,9 +841,9 @@ git branch -vv
             merged work, then delete the local branch:
           </p>
           <pre>
-            <code>{`git switch main
-git pull
-git branch -d fix/readme-typo
+            <code>{`$ git switch main
+$ git pull
+$ git branch -d fix/readme-typo
 Deleted branch fix/readme-typo (was fffb383).`}</code>
           </pre>
           <p>
@@ -973,7 +973,7 @@ Deleted branch fix/readme-typo (was fffb383).`}</code>
             <code>origin</code> ដោយមិនប្ដូរ files ឬ branch បច្ចុប្បន្នរបស់អ្នកឡើយ៖
           </p>
           <pre>
-            <code>{`git fetch
+            <code>{`$ git fetch
 From github.com:your-username/hello-git
  * [new branch]      fix/readme-typo -> origin/fix/readme-typo`}</code>
           </pre>
@@ -990,12 +990,12 @@ From github.com:your-username/hello-git
             សម្រាប់ទាំងពីរ៖
           </p>
           <pre>
-            <code>{`git branch -r
+            <code>{`$ git branch -r
   origin/HEAD -> origin/main
   origin/fix/readme-typo
   origin/main
 
-git branch -a
+$ git branch -a
 * main
   remotes/origin/HEAD -> origin/main
   remotes/origin/fix/readme-typo
@@ -1012,7 +1012,7 @@ git branch -a
             ទៅវាតាមឈ្មោះ៖
           </p>
           <pre>
-            <code>{`git switch fix/readme-typo
+            <code>{`$ git switch fix/readme-typo
 Switched to a new branch 'fix/readme-typo'
 branch 'fix/readme-typo' set up to track 'origin/fix/readme-typo'.`}</code>
           </pre>
@@ -1026,7 +1026,7 @@ branch 'fix/readme-typo' set up to track 'origin/fix/readme-typo'.`}</code>
             អ្វី។ <code>git branch -vv</code> បង្ហាញ upstream ក្នុងវង់ក្រចក៖
           </p>
           <pre>
-            <code>{`git branch -vv
+            <code>{`$ git branch -vv
 * fix/readme-typo ccaf8fc [origin/fix/readme-typo] Fix wording in README
   main            3e5271f [origin/main] Add first version of the site`}</code>
           </pre>
@@ -1050,7 +1050,7 @@ branch 'fix/readme-typo' set up to track 'origin/fix/readme-typo'.`}</code>
             សូមប្រើ <code>-c</code> រួមជាមួយ <code>--track</code>៖
           </p>
           <pre>
-            <code>{`git switch -c readme-work --track origin/fix/readme-typo
+            <code>{`$ git switch -c readme-work --track origin/fix/readme-typo
 Switched to a new branch 'readme-work'
 branch 'readme-work' set up to track 'origin/fix/readme-typo'.`}</code>
           </pre>
@@ -1074,7 +1074,7 @@ branch 'readme-work' set up to track 'origin/fix/readme-typo'.`}</code>
             push commit ថ្មី status នៅតែនិយាយថាអ្វីៗទាន់សម័យ៖
           </p>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch fix/readme-typo
 Your branch is up to date with 'origin/fix/readme-typo'.`}</code>
           </pre>
@@ -1083,7 +1083,7 @@ Your branch is up to date with 'origin/fix/readme-typo'.`}</code>
             បច្ចុប្បន្នរបស់អ្នក៖
           </p>
           <pre>
-            <code>{`git pull
+            <code>{`$ git pull
 From github.com:your-username/hello-git
    ccaf8fc..fffb383  fix/readme-typo -> origin/fix/readme-typo
 Updating ccaf8fc..fffb383
@@ -1109,12 +1109,12 @@ Fast-forward
             របស់វាលែងមានហើយ៖
           </p>
           <pre>
-            <code>{`git fetch --prune
+            <code>{`$ git fetch --prune
 From github.com:your-username/hello-git
  - [deleted]         (none)     -> origin/fix/readme-typo
    3e5271f..dfbd90a  main       -> origin/main
 
-git branch -vv
+$ git branch -vv
 * fix/readme-typo fffb383 [origin/fix/readme-typo: gone] Explain how to open the site
   main            3e5271f [origin/main: behind 3] Add first version of the site`}</code>
           </pre>
@@ -1124,9 +1124,9 @@ git branch -vv
             ដើម្បីឱ្យវាមានការងារដែលបាន merge រួចលុប local branch៖
           </p>
           <pre>
-            <code>{`git switch main
-git pull
-git branch -d fix/readme-typo
+            <code>{`$ git switch main
+$ git pull
+$ git branch -d fix/readme-typo
 Deleted branch fix/readme-typo (was fffb383).`}</code>
           </pre>
           <p>
@@ -1284,8 +1284,8 @@ git switch -c feature/contact-page`}</code>
           </pre>
           <p>Stage and commit it as usual:</p>
           <pre>
-            <code>{`git add contact.html
-git commit -m "Add contact page"
+            <code>{`$ git add contact.html
+$ git commit -m "Add contact page"
 [feature/contact-page 625a353] Add contact page
  1 file changed, 11 insertions(+)
  create mode 100644 contact.html`}</code>
@@ -1304,7 +1304,7 @@ git commit -m "Add contact page"
             upstream:
           </p>
           <pre>
-            <code>{`git push -u origin feature/contact-page
+            <code>{`$ git push -u origin feature/contact-page
 Enumerating objects: 4, done.
 Counting objects: 100% (4/4), done.
 Compressing objects: 100% (3/3), done.
@@ -1354,7 +1354,7 @@ branch 'feature/contact-page' set up to track 'origin/feature/contact-page'.`}</
             does not know where to send it. Git stops and tells you what to run:
           </p>
           <pre>
-            <code>{`git push
+            <code>{`$ git push
 fatal: The current branch feature/contact-page has no upstream branch.
 To push the current branch and set the remote as upstream, use
 
@@ -1378,12 +1378,12 @@ upstream, see 'push.autoSetupRemote' in 'git help config'.`}</code>
 git commit -am "Add reply time to contact page"`}</code>
           </pre>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch feature/contact-page
 Your branch is ahead of 'origin/feature/contact-page' by 1 commit.
   (use "git push" to publish your local commits)
 
-git push
+$ git push
 To github.com:your-username/hello-git.git
    625a353..af9192b  feature/contact-page -> feature/contact-page`}</code>
           </pre>
@@ -1413,7 +1413,7 @@ git switch -c fix/readme-typo
 git commit -am "Mention GitHub in README"`}</code>
           </pre>
           <pre>
-            <code>{`git push
+            <code>{`$ git push
 To github.com:your-username/hello-git.git
  * [new branch]      fix/readme-typo -> fix/readme-typo
 branch 'fix/readme-typo' set up to track 'origin/fix/readme-typo'.`}</code>
@@ -1431,7 +1431,7 @@ branch 'fix/readme-typo' set up to track 'origin/fix/readme-typo'.`}</code>
             pull request is merged, delete it from the terminal:
           </p>
           <pre>
-            <code>{`git push origin --delete fix/readme-typo
+            <code>{`$ git push origin --delete fix/readme-typo
 To github.com:your-username/hello-git.git
  - [deleted]         fix/readme-typo`}</code>
           </pre>
@@ -1441,7 +1441,7 @@ To github.com:your-username/hello-git.git
             <code>gone</code>:
           </p>
           <pre>
-            <code>{`git branch -vv
+            <code>{`$ git branch -vv
   feature/contact-page af9192b [origin/feature/contact-page] Add reply time to contact page
 * fix/readme-typo      b03cb50 [origin/fix/readme-typo: gone] Mention GitHub in README
   main                 3e5271f [origin/main] Add first version of the site`}</code>
@@ -1569,8 +1569,8 @@ git switch -c feature/contact-page`}</code>
           </pre>
           <p>Stage ហើយ commit វាដូចធម្មតា៖</p>
           <pre>
-            <code>{`git add contact.html
-git commit -m "Add contact page"
+            <code>{`$ git add contact.html
+$ git commit -m "Add contact page"
 [feature/contact-page 625a353] Add contact page
  1 file changed, 11 insertions(+)
  create mode 100644 contact.html`}</code>
@@ -1588,7 +1588,7 @@ git commit -m "Add contact page"
             របស់ branch ផងដែរ៖
           </p>
           <pre>
-            <code>{`git push -u origin feature/contact-page
+            <code>{`$ git push -u origin feature/contact-page
 Enumerating objects: 4, done.
 Counting objects: 100% (4/4), done.
 Compressing objects: 100% (3/3), done.
@@ -1638,7 +1638,7 @@ branch 'feature/contact-page' set up to track 'origin/feature/contact-page'.`}</
             ធម្មតាមិនដឹងថាត្រូវផ្ញើទៅណា។ Git ឈប់ ហើយប្រាប់អ្នកថាត្រូវរត់អ្វី៖
           </p>
           <pre>
-            <code>{`git push
+            <code>{`$ git push
 fatal: The current branch feature/contact-page has no upstream branch.
 To push the current branch and set the remote as upstream, use
 
@@ -1662,12 +1662,12 @@ upstream, see 'push.autoSetupRemote' in 'git help config'.`}</code>
 git commit -am "Add reply time to contact page"`}</code>
           </pre>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch feature/contact-page
 Your branch is ahead of 'origin/feature/contact-page' by 1 commit.
   (use "git push" to publish your local commits)
 
-git push
+$ git push
 To github.com:your-username/hello-git.git
    625a353..af9192b  feature/contact-page -> feature/contact-page`}</code>
           </pre>
@@ -1697,7 +1697,7 @@ git switch -c fix/readme-typo
 git commit -am "Mention GitHub in README"`}</code>
           </pre>
           <pre>
-            <code>{`git push
+            <code>{`$ git push
 To github.com:your-username/hello-git.git
  * [new branch]      fix/readme-typo -> fix/readme-typo
 branch 'fix/readme-typo' set up to track 'origin/fix/readme-typo'.`}</code>
@@ -1715,7 +1715,7 @@ branch 'fix/readme-typo' set up to track 'origin/fix/readme-typo'.`}</code>
             របស់វាត្រូវបាន merge សូមលុបវាពី terminal៖
           </p>
           <pre>
-            <code>{`git push origin --delete fix/readme-typo
+            <code>{`$ git push origin --delete fix/readme-typo
 To github.com:your-username/hello-git.git
  - [deleted]         fix/readme-typo`}</code>
           </pre>
@@ -1725,7 +1725,7 @@ To github.com:your-username/hello-git.git
             <code>gone</code>៖
           </p>
           <pre>
-            <code>{`git branch -vv
+            <code>{`$ git branch -vv
   feature/contact-page af9192b [origin/feature/contact-page] Add reply time to contact page
 * fix/readme-typo      b03cb50 [origin/fix/readme-typo: gone] Mention GitHub in README
   main                 3e5271f [origin/main] Add first version of the site`}</code>
@@ -2000,11 +2000,11 @@ git fetch --prune`}</code>
           </pre>
           <p>The commands in step 9 print output like this:</p>
           <pre>
-            <code>{`git switch main
+            <code>{`$ git switch main
 Switched to branch 'main'
 Your branch is up to date with 'origin/main'.
 
-git pull
+$ git pull
 From github.com:your-username/hello-git
    3e5271f..8479e9f  main       -> origin/main
 Updating 3e5271f..8479e9f
@@ -2013,10 +2013,10 @@ Fast-forward
  1 file changed, 10 insertions(+)
  create mode 100644 about.html
 
-git branch -d feature/about-page
+$ git branch -d feature/about-page
 Deleted branch feature/about-page (was 5a3a652).
 
-git fetch --prune
+$ git fetch --prune
 From github.com:your-username/hello-git
  - [deleted]         (none)     -> origin/feature/about-page`}</code>
           </pre>
@@ -2027,7 +2027,7 @@ From github.com:your-username/hello-git
             history now looks like this:
           </p>
           <pre>
-            <code>{`git log --oneline --graph
+            <code>{`$ git log --oneline --graph
 *   8479e9f (HEAD -> main, origin/main, origin/HEAD) Merge pull request #2 from your-username/feature/about-page
 |\\
 | * 5a3a652 Add about page
@@ -2326,11 +2326,11 @@ git fetch --prune`}</code>
           </pre>
           <p>Commands ក្នុងជំហានទី 9 បង្ហាញលទ្ធផលប្រហែលនេះ៖</p>
           <pre>
-            <code>{`git switch main
+            <code>{`$ git switch main
 Switched to branch 'main'
 Your branch is up to date with 'origin/main'.
 
-git pull
+$ git pull
 From github.com:your-username/hello-git
    3e5271f..8479e9f  main       -> origin/main
 Updating 3e5271f..8479e9f
@@ -2339,10 +2339,10 @@ Fast-forward
  1 file changed, 10 insertions(+)
  create mode 100644 about.html
 
-git branch -d feature/about-page
+$ git branch -d feature/about-page
 Deleted branch feature/about-page (was 5a3a652).
 
-git fetch --prune
+$ git fetch --prune
 From github.com:your-username/hello-git
  - [deleted]         (none)     -> origin/feature/about-page`}</code>
           </pre>
@@ -2353,7 +2353,7 @@ From github.com:your-username/hello-git
             នោះ។ ឥឡូវ history មើលទៅដូចនេះ៖
           </p>
           <pre>
-            <code>{`git log --oneline --graph
+            <code>{`$ git log --oneline --graph
 *   8479e9f (HEAD -> main, origin/main, origin/HEAD) Merge pull request #2 from your-username/feature/about-page
 |\\
 | * 5a3a652 Add about page
@@ -2604,14 +2604,14 @@ git push`}</code>
             folder:
           </p>
           <pre>
-            <code>{`touch .nojekyll
-git add .nojekyll
-git commit -m "Turn off Jekyll processing for GitHub Pages"
+            <code>{`$ touch .nojekyll
+$ git add .nojekyll
+$ git commit -m "Turn off Jekyll processing for GitHub Pages"
 [main ab1feb2] Turn off Jekyll processing for GitHub Pages
  1 file changed, 0 insertions(+), 0 deletions(-)
  create mode 100644 .nojekyll
 
-git push
+$ git push
 To github.com:your-username/hello-git.git
    3e5271f..ab1feb2  main -> main`}</code>
           </pre>
@@ -2632,8 +2632,8 @@ git add index.html
 git commit -m "Add personal home page"`}</code>
           </pre>
           <pre>
-            <code>{`git remote add origin git@github.com:your-username/your-username.github.io.git
-git push -u origin main
+            <code>{`$ git remote add origin git@github.com:your-username/your-username.github.io.git
+$ git push -u origin main
 To github.com:your-username/your-username.github.io.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.`}</code>
@@ -2913,14 +2913,14 @@ git push`}</code>
             នៅថ្នាក់ខាងលើនៃ folder ដែលបង្ហោះ៖
           </p>
           <pre>
-            <code>{`touch .nojekyll
-git add .nojekyll
-git commit -m "Turn off Jekyll processing for GitHub Pages"
+            <code>{`$ touch .nojekyll
+$ git add .nojekyll
+$ git commit -m "Turn off Jekyll processing for GitHub Pages"
 [main ab1feb2] Turn off Jekyll processing for GitHub Pages
  1 file changed, 0 insertions(+), 0 deletions(-)
  create mode 100644 .nojekyll
 
-git push
+$ git push
 To github.com:your-username/hello-git.git
    3e5271f..ab1feb2  main -> main`}</code>
           </pre>
@@ -2941,8 +2941,8 @@ git add index.html
 git commit -m "Add personal home page"`}</code>
           </pre>
           <pre>
-            <code>{`git remote add origin git@github.com:your-username/your-username.github.io.git
-git push -u origin main
+            <code>{`$ git remote add origin git@github.com:your-username/your-username.github.io.git
+$ git push -u origin main
 To github.com:your-username/your-username.github.io.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.`}</code>
@@ -3195,7 +3195,7 @@ git gui blame index.html`}</code>
             terminal shows with:
           </p>
           <pre>
-            <code>{`git log --oneline --graph --all
+            <code>{`$ git log --oneline --graph --all
 * 14c7871 (HEAD -> feature/contact-page) Add contact page
 *   8479e9f (main) Merge pull request #2 from your-username/feature/about-page
 |\\
@@ -3540,7 +3540,7 @@ git gui blame index.html`}</code>
             បង្ហាញដោយ៖
           </p>
           <pre>
-            <code>{`git log --oneline --graph --all
+            <code>{`$ git log --oneline --graph --all
 * 14c7871 (HEAD -> feature/contact-page) Add contact page
 *   8479e9f (main) Merge pull request #2 from your-username/feature/about-page
 |\\
@@ -3964,29 +3964,29 @@ git gui blame index.html`}</code>
             called <code>upstream</code>, then fetch from it and merge:
           </p>
           <pre>
-            <code>{`git remote add upstream https://github.com/example-org/web-guide.git
-git remote -v
+            <code>{`$ git remote add upstream https://github.com/example-org/web-guide.git
+$ git remote -v
 origin	git@github.com:your-username/web-guide.git (fetch)
 origin	git@github.com:your-username/web-guide.git (push)
 upstream	https://github.com/example-org/web-guide.git (fetch)
 upstream	https://github.com/example-org/web-guide.git (push)
 
-git fetch upstream
+$ git fetch upstream
 From https://github.com/example-org/web-guide
  * [new branch]      main       -> upstream/main
 
-git switch main
+$ git switch main
 Already on 'main'
 Your branch is up to date with 'origin/main'.
 
-git merge upstream/main
+$ git merge upstream/main
 Updating 54ee407..9034784
 Fast-forward
  css-basics.md | 3 +++
  1 file changed, 3 insertions(+)
  create mode 100644 css-basics.md
 
-git push origin main
+$ git push origin main
 To github.com:your-username/web-guide.git
    54ee407..9034784  main -> main`}</code>
           </pre>
@@ -4251,29 +4251,29 @@ To github.com:your-username/web-guide.git
             ឈ្មោះ <code>upstream</code> រួច fetch ពីវា ហើយ merge៖
           </p>
           <pre>
-            <code>{`git remote add upstream https://github.com/example-org/web-guide.git
-git remote -v
+            <code>{`$ git remote add upstream https://github.com/example-org/web-guide.git
+$ git remote -v
 origin	git@github.com:your-username/web-guide.git (fetch)
 origin	git@github.com:your-username/web-guide.git (push)
 upstream	https://github.com/example-org/web-guide.git (fetch)
 upstream	https://github.com/example-org/web-guide.git (push)
 
-git fetch upstream
+$ git fetch upstream
 From https://github.com/example-org/web-guide
  * [new branch]      main       -> upstream/main
 
-git switch main
+$ git switch main
 Already on 'main'
 Your branch is up to date with 'origin/main'.
 
-git merge upstream/main
+$ git merge upstream/main
 Updating 54ee407..9034784
 Fast-forward
  css-basics.md | 3 +++
  1 file changed, 3 insertions(+)
  create mode 100644 css-basics.md
 
-git push origin main
+$ git push origin main
 To github.com:your-username/web-guide.git
    54ee407..9034784  main -> main`}</code>
           </pre>
@@ -4445,11 +4445,11 @@ git clone git@github.com:your-username/hello-git.git`}</code>
           <h2>2. Choose the folder name and branch</h2>
           <pre>
             <code>{`# Clone into a folder called my-site instead of hello-git
-git clone git@github.com:your-username/hello-git.git my-site
+$ git clone git@github.com:your-username/hello-git.git my-site
 Cloning into 'my-site'...
 
 # Clone into the current folder (it must be empty)
-git clone https://github.com/your-username/hello-git.git .
+$ git clone https://github.com/your-username/hello-git.git .
 Cloning into '.'...`}</code>
           </pre>
           <p>
@@ -4465,15 +4465,15 @@ Cloning into '.'...`}</code>
           <h2>3. What clone sets up for you</h2>
           <p>Move into the new folder and look around:</p>
           <pre>
-            <code>{`cd hello-git
-git remote -v
+            <code>{`$ cd hello-git
+$ git remote -v
 origin	https://github.com/your-username/hello-git.git (fetch)
 origin	https://github.com/your-username/hello-git.git (push)
 
-git branch -vv
+$ git branch -vv
 * main 7dc9e76 [origin/main] Add contact page
 
-git branch -a
+$ git branch -a
 * main
   remotes/origin/HEAD -> origin/main
   remotes/origin/main`}</code>
@@ -4504,7 +4504,7 @@ git branch -a
             <code>.git/config</code> file:
           </p>
           <pre>
-            <code>{`git config --get-regexp "^(remote|branch)\\."
+            <code>{`$ git config --get-regexp "^(remote|branch)\\."
 remote.origin.url https://github.com/your-username/hello-git.git
 remote.origin.fetch +refs/heads/*:refs/remotes/origin/*
 branch.main.remote origin
@@ -4527,11 +4527,11 @@ branch.main.merge refs/heads/main`}</code>
             the original as <code>upstream</code>:
           </p>
           <pre>
-            <code>{`git clone git@github.com:your-username/web-guide.git
+            <code>{`$ git clone git@github.com:your-username/web-guide.git
 Cloning into 'web-guide'...
-cd web-guide
-git remote add upstream https://github.com/example-org/web-guide.git
-git remote -v
+$ cd web-guide
+$ git remote add upstream https://github.com/example-org/web-guide.git
+$ git remote -v
 origin	git@github.com:your-username/web-guide.git (fetch)
 origin	git@github.com:your-username/web-guide.git (push)
 upstream	https://github.com/example-org/web-guide.git (fetch)
@@ -4553,10 +4553,10 @@ upstream	https://github.com/example-org/web-guide.git (push)`}</code>
             just the most recent commit:
           </p>
           <pre>
-            <code>{`git clone --depth 1 https://github.com/your-username/hello-git.git
+            <code>{`$ git clone --depth 1 https://github.com/your-username/hello-git.git
 Cloning into 'hello-git'...
-cd hello-git
-git log --oneline
+$ cd hello-git
+$ git log --oneline
 7dc9e76 (grafted, HEAD -> main, origin/main, origin/HEAD) Add contact page`}</code>
           </pre>
           <p>
@@ -4722,11 +4722,11 @@ git clone git@github.com:your-username/hello-git.git`}</code>
           <h2>2. ជ្រើសឈ្មោះ folder និង branch</h2>
           <pre>
             <code>{`# Clone into a folder called my-site instead of hello-git
-git clone git@github.com:your-username/hello-git.git my-site
+$ git clone git@github.com:your-username/hello-git.git my-site
 Cloning into 'my-site'...
 
 # Clone into the current folder (it must be empty)
-git clone https://github.com/your-username/hello-git.git .
+$ git clone https://github.com/your-username/hello-git.git .
 Cloning into '.'...`}</code>
           </pre>
           <p>
@@ -4742,15 +4742,15 @@ Cloning into '.'...`}</code>
           <h2>3. អ្វីដែល clone រៀបចំឱ្យអ្នក</h2>
           <p>ចូលទៅក្នុង folder ថ្មី ហើយមើលជុំវិញ៖</p>
           <pre>
-            <code>{`cd hello-git
-git remote -v
+            <code>{`$ cd hello-git
+$ git remote -v
 origin	https://github.com/your-username/hello-git.git (fetch)
 origin	https://github.com/your-username/hello-git.git (push)
 
-git branch -vv
+$ git branch -vv
 * main 7dc9e76 [origin/main] Add contact page
 
-git branch -a
+$ git branch -a
 * main
   remotes/origin/HEAD -> origin/main
   remotes/origin/main`}</code>
@@ -4781,7 +4781,7 @@ git branch -a
             របស់ repository៖
           </p>
           <pre>
-            <code>{`git config --get-regexp "^(remote|branch)\\."
+            <code>{`$ git config --get-regexp "^(remote|branch)\\."
 remote.origin.url https://github.com/your-username/hello-git.git
 remote.origin.fetch +refs/heads/*:refs/remotes/origin/*
 branch.main.remote origin
@@ -4804,11 +4804,11 @@ branch.main.merge refs/heads/main`}</code>
             push បាន។ បន្ទាប់មកបន្ថែម repository ដើមជា <code>upstream</code>៖
           </p>
           <pre>
-            <code>{`git clone git@github.com:your-username/web-guide.git
+            <code>{`$ git clone git@github.com:your-username/web-guide.git
 Cloning into 'web-guide'...
-cd web-guide
-git remote add upstream https://github.com/example-org/web-guide.git
-git remote -v
+$ cd web-guide
+$ git remote add upstream https://github.com/example-org/web-guide.git
+$ git remote -v
 origin	git@github.com:your-username/web-guide.git (fetch)
 origin	git@github.com:your-username/web-guide.git (push)
 upstream	https://github.com/example-org/web-guide.git (fetch)
@@ -4829,10 +4829,10 @@ upstream	https://github.com/example-org/web-guide.git (push)`}</code>
             ចុងក្រោយបំផុតប៉ុណ្ណោះ៖
           </p>
           <pre>
-            <code>{`git clone --depth 1 https://github.com/your-username/hello-git.git
+            <code>{`$ git clone --depth 1 https://github.com/your-username/hello-git.git
 Cloning into 'hello-git'...
-cd hello-git
-git log --oneline
+$ cd hello-git
+$ git log --oneline
 7dc9e76 (grafted, HEAD -> main, origin/main, origin/HEAD) Add contact page`}</code>
           </pre>
           <p>
@@ -5018,11 +5018,11 @@ git fetch upstream`}</code>
             <code>html-basics.md</code>:
           </p>
           <pre>
-            <code>{`git switch -c fix/html-basics-typo
+            <code>{`$ git switch -c fix/html-basics-typo
 Switched to a new branch 'fix/html-basics-typo'
 
 # fix the typo, then check the change:
-git diff
+$ git diff
 diff --git a/html-basics.md b/html-basics.md
 index b6fce6e..08c9c8d 100644
 --- a/html-basics.md
@@ -5035,12 +5035,12 @@ index b6fce6e..08c9c8d 100644
 +The main heading is written with the h1 element.`}</code>
           </pre>
           <pre>
-            <code>{`git add html-basics.md
-git commit -m "Fix typo in HTML basics chapter"
+            <code>{`$ git add html-basics.md
+$ git commit -m "Fix typo in HTML basics chapter"
 [fix/html-basics-typo 28fcce4] Fix typo in HTML basics chapter
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-git push -u origin fix/html-basics-typo
+$ git push -u origin fix/html-basics-typo
 To github.com:your-username/web-guide.git
  * [new branch]      fix/html-basics-typo -> fix/html-basics-typo
 branch 'fix/html-basics-typo' set up to track 'origin/fix/html-basics-typo'.`}</code>
@@ -5152,12 +5152,12 @@ Closes #7`}</code>
           </p>
           <pre>
             <code>{`# edit html-basics.md as the reviewer asked, then:
-git add html-basics.md
-git commit -m "Format h1 as inline code"
+$ git add html-basics.md
+$ git commit -m "Format h1 as inline code"
 [fix/html-basics-typo d2badc7] Format h1 as inline code
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-git push
+$ git push
 To github.com:your-username/web-guide.git
    28fcce4..d2badc7  fix/html-basics-typo -> fix/html-basics-typo`}</code>
           </pre>
@@ -5228,11 +5228,11 @@ To github.com:your-username/web-guide.git
             your computer and your fork:
           </p>
           <pre>
-            <code>{`git switch main
+            <code>{`$ git switch main
 Switched to branch 'main'
 Your branch is up to date with 'origin/main'.
 
-git pull upstream main
+$ git pull upstream main
 From https://github.com/example-org/web-guide
  * branch            main       -> FETCH_HEAD
    d9f5706..ad20ebb  main       -> upstream/main
@@ -5241,14 +5241,14 @@ Fast-forward
  html-basics.md | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-git push origin main
+$ git push origin main
 To github.com:your-username/web-guide.git
    d9f5706..ad20ebb  main -> main
 
-git branch -d fix/html-basics-typo
+$ git branch -d fix/html-basics-typo
 Deleted branch fix/html-basics-typo (was d2badc7).
 
-git fetch --prune origin
+$ git fetch --prune origin
 From github.com:your-username/web-guide
  - [deleted]         (none)     -> origin/fix/html-basics-typo`}</code>
           </pre>
@@ -5448,11 +5448,11 @@ git fetch upstream`}</code>
             <code>html-basics.md</code>៖
           </p>
           <pre>
-            <code>{`git switch -c fix/html-basics-typo
+            <code>{`$ git switch -c fix/html-basics-typo
 Switched to a new branch 'fix/html-basics-typo'
 
 # fix the typo, then check the change:
-git diff
+$ git diff
 diff --git a/html-basics.md b/html-basics.md
 index b6fce6e..08c9c8d 100644
 --- a/html-basics.md
@@ -5465,12 +5465,12 @@ index b6fce6e..08c9c8d 100644
 +The main heading is written with the h1 element.`}</code>
           </pre>
           <pre>
-            <code>{`git add html-basics.md
-git commit -m "Fix typo in HTML basics chapter"
+            <code>{`$ git add html-basics.md
+$ git commit -m "Fix typo in HTML basics chapter"
 [fix/html-basics-typo 28fcce4] Fix typo in HTML basics chapter
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-git push -u origin fix/html-basics-typo
+$ git push -u origin fix/html-basics-typo
 To github.com:your-username/web-guide.git
  * [new branch]      fix/html-basics-typo -> fix/html-basics-typo
 branch 'fix/html-basics-typo' set up to track 'origin/fix/html-basics-typo'.`}</code>
@@ -5581,12 +5581,12 @@ Closes #7`}</code>
           </p>
           <pre>
             <code>{`# edit html-basics.md as the reviewer asked, then:
-git add html-basics.md
-git commit -m "Format h1 as inline code"
+$ git add html-basics.md
+$ git commit -m "Format h1 as inline code"
 [fix/html-basics-typo d2badc7] Format h1 as inline code
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-git push
+$ git push
 To github.com:your-username/web-guide.git
    28fcce4..d2badc7  fix/html-basics-typo -> fix/html-basics-typo`}</code>
           </pre>
@@ -5658,11 +5658,11 @@ To github.com:your-username/web-guide.git
             កុំព្យូទ័រ និង fork របស់អ្នក៖
           </p>
           <pre>
-            <code>{`git switch main
+            <code>{`$ git switch main
 Switched to branch 'main'
 Your branch is up to date with 'origin/main'.
 
-git pull upstream main
+$ git pull upstream main
 From https://github.com/example-org/web-guide
  * branch            main       -> FETCH_HEAD
    d9f5706..ad20ebb  main       -> upstream/main
@@ -5671,14 +5671,14 @@ Fast-forward
  html-basics.md | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-git push origin main
+$ git push origin main
 To github.com:your-username/web-guide.git
    d9f5706..ad20ebb  main -> main
 
-git branch -d fix/html-basics-typo
+$ git branch -d fix/html-basics-typo
 Deleted branch fix/html-basics-typo (was d2badc7).
 
-git fetch --prune origin
+$ git fetch --prune origin
 From github.com:your-username/web-guide
  - [deleted]         (none)     -> origin/fix/html-basics-typo`}</code>
           </pre>

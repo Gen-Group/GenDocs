@@ -53,7 +53,7 @@ no changes added to commit (use "git add" and/or "git commit -a")`}</code>
           </p>
           <pre>
             <code>{`$ git stash
-Saved working directory and index state WIP on main: f1536d1 Fix README wording
+Saved working directory and index state WIP on main: 008c37c Add changelog
 
 $ git status
 On branch main
@@ -67,7 +67,7 @@ nothing to commit, working tree clean`}</code>
           </p>
           <pre>
             <code>{`# edit README.md, then:
-git commit -am "Explain how to open the site"`}</code>
+git commit -am "Fix README wording"`}</code>
           </pre>
           <p>
             When you are ready to continue, bring the menu back with{' '}
@@ -84,10 +84,10 @@ Changes not staged for commit:
         modified:   style.css
 
 no changes added to commit (use "git add" and/or "git commit -a")
-Dropped refs/stash@{0} (4a34b5b4de5c198fab851c187506882bd95b6558)`}</code>
+Dropped refs/stash@{0} (89b49c5b996fce38e00fd4c15d0424988dc1ac03)`}</code>
           </pre>
           <div className="doc__note">
-            Commit hashes such as <code>f1536d1</code> will be different on your
+            Commit hashes such as <code>008c37c</code> will be different on your
             computer. Also note that <code>pop</code> restores everything as
             unstaged, even files you had staged with <code>git add</code>. Use{' '}
             <code>git stash pop --index</code> to restore the staging area as
@@ -104,7 +104,7 @@ Dropped refs/stash@{0} (4a34b5b4de5c198fab851c187506882bd95b6558)`}</code>
 Saved working directory and index state On main: Navigation menu, half done`}</code>
           </pre>
           <p>
-            Now say you start an About page: you add a link to the footer of{' '}
+            Now say you start an About page: you add a footer with an About link to{' '}
             <code>index.html</code> and create a new file,{' '}
             <code>about.html</code>:
           </p>
@@ -150,31 +150,33 @@ stash@{1}: On main: Navigation menu, half done`}</code>
           <pre>
             <code>{`$ git stash show stash@{1}
  index.html | 1 +
- style.css  | 1 +
- 2 files changed, 2 insertions(+)
+ style.css  | 3 +++
+ 2 files changed, 4 insertions(+)
 
 $ git stash show -p stash@{1}
 diff --git a/index.html b/index.html
-index 3cae404..c270ec2 100644
+index dfec758..3ed97b7 100644
 --- a/index.html
 +++ b/index.html
-@@ -5,6 +5,7 @@
-   <link rel="stylesheet" href="style.css">
- </head>
- <body>
-+  <nav><a href="index.html">Home</a></nav>
-   <h1>Hello, Git!</h1>
-   <footer>Made while learning Git</footer>
- </body>
+@@ -6,6 +6,7 @@
+     <link rel="stylesheet" href="style.css">
+   </head>
+   <body>
++    <nav><a href="index.html">Home</a></nav>
+     <h1>Hello, Git!</h1>
+     <p>This page is tracked by Git.</p>
+   </body>
 diff --git a/style.css b/style.css
-index 04580f2..01fbd31 100644
+index c122d88..582a760 100644
 --- a/style.css
 +++ b/style.css
-@@ -1,3 +1,4 @@
- body { font-family: sans-serif; }
- h1 { color: navy; }
- footer { color: gray; }
-+nav a { margin-right: 1rem; }`}</code>
+@@ -2,3 +2,6 @@ body {
+   font-family: sans-serif;
+   margin: 2rem;
+ }
++nav a {
++  margin-right: 1rem;
++}`}</code>
           </pre>
           <p>
             For a stash made with <code>-u</code>, add{' '}
@@ -225,8 +227,8 @@ Changes not staged for commit:
 no changes added to commit (use "git add" and/or "git commit -a")
 
 $ git commit -am "Add a navigation menu"
-[main f931a85] Add a navigation menu
- 2 files changed, 2 insertions(+)
+[main 3485f0c] Add a navigation menu
+ 2 files changed, 4 insertions(+)
 
 $ git stash list
 stash@{0}: On main: About page draft
@@ -249,7 +251,7 @@ stash@{1}: On main: Navigation menu, half done`}</code>
           </p>
           <pre>
             <code>{`$ git stash drop stash@{1}
-Dropped stash@{1} (f1fa62d11ecfad4bfb1127d1ca09f0e3eb5c77c5)
+Dropped stash@{1} (8137840f73963ef4e48e63f5573ebd81f230df45)
 
 $ git stash list
 stash@{0}: On main: About page draft
@@ -289,7 +291,7 @@ Untracked files:
         about.html
 
 no changes added to commit (use "git add" and/or "git commit -a")
-Dropped refs/stash@{0} (86c7fe9f29df5a6fc323cae87e6004613833164e)`}</code>
+Dropped refs/stash@{0} (87a2d7dcee8c92c8f56d69cf48050ebab03ae1be)`}</code>
           </pre>
           <p>
             Because the new branch starts from the commit the stash was based
@@ -298,6 +300,21 @@ Dropped refs/stash@{0} (86c7fe9f29df5a6fc323cae87e6004613833164e)`}</code>
             longer applies to your current branch. Branches are explained in{' '}
             <Link to="/docs/git-branch">Git Branch</Link>.
           </p>
+          <p>
+            Finish the draft another day. For now, commit it on its new branch
+            and go back to <code>main</code>; you will merge it in{' '}
+            <Link to="/docs/git-merge">Git Merge</Link>:
+          </p>
+          <pre>
+            <code>{`$ git add about.html index.html
+$ git commit -m "Add about page"
+[feature/about-page 8d7706c] Add about page
+ 2 files changed, 3 insertions(+)
+ create mode 100644 about.html
+
+$ git switch main
+Switched to branch 'main'`}</code>
+          </pre>
 
           <h2>Summary</h2>
           <div className="doc__table">
@@ -432,7 +449,7 @@ no changes added to commit (use "git add" and/or "git commit -a")`}</code>
           </p>
           <pre>
             <code>{`$ git stash
-Saved working directory and index state WIP on main: f1536d1 Fix README wording
+Saved working directory and index state WIP on main: 008c37c Add changelog
 
 $ git status
 On branch main
@@ -445,7 +462,7 @@ nothing to commit, working tree clean`}</code>
           </p>
           <pre>
             <code>{`# edit README.md, then:
-git commit -am "Explain how to open the site"`}</code>
+git commit -am "Fix README wording"`}</code>
           </pre>
           <p>
             ពេលអ្នករួចរាល់ដើម្បីបន្តការងារ សូមយក menu មកវិញដោយ{' '}
@@ -462,10 +479,10 @@ Changes not staged for commit:
         modified:   style.css
 
 no changes added to commit (use "git add" and/or "git commit -a")
-Dropped refs/stash@{0} (4a34b5b4de5c198fab851c187506882bd95b6558)`}</code>
+Dropped refs/stash@{0} (89b49c5b996fce38e00fd4c15d0424988dc1ac03)`}</code>
           </pre>
           <div className="doc__note">
-            Commit hashes ដូចជា <code>f1536d1</code> នឹងខុសគ្នានៅលើកុំព្យូទ័ររបស់អ្នក។
+            Commit hashes ដូចជា <code>008c37c</code> នឹងខុសគ្នានៅលើកុំព្យូទ័ររបស់អ្នក។
             សូមចំណាំផងដែរថា <code>pop</code> ស្ដារអ្វីៗទាំងអស់ជា unstaged សូម្បីតែ files
             ដែលអ្នកបាន stage ដោយ <code>git add</code> ក៏ដោយ។ ប្រើ{' '}
             <code>git stash pop --index</code> ដើម្បីស្ដារ staging area ផងដែរ។
@@ -481,8 +498,8 @@ Dropped refs/stash@{0} (4a34b5b4de5c198fab851c187506882bd95b6558)`}</code>
 Saved working directory and index state On main: Navigation menu, half done`}</code>
           </pre>
           <p>
-            ឥឡូវឧបមាថាអ្នកចាប់ផ្ដើមធ្វើទំព័រ About៖ អ្នកបន្ថែម link មួយទៅក្នុង footer
-            នៃ <code>index.html</code> ហើយបង្កើត file ថ្មីមួយឈ្មោះ{' '}
+            ឥឡូវឧបមាថាអ្នកចាប់ផ្ដើមធ្វើទំព័រ About៖ អ្នកបន្ថែម footer ដែលមាន link ទៅទំព័រ About
+            ក្នុង <code>index.html</code> ហើយបង្កើត file ថ្មីមួយឈ្មោះ{' '}
             <code>about.html</code>៖
           </p>
           <pre>
@@ -527,31 +544,33 @@ stash@{1}: On main: Navigation menu, half done`}</code>
           <pre>
             <code>{`$ git stash show stash@{1}
  index.html | 1 +
- style.css  | 1 +
- 2 files changed, 2 insertions(+)
+ style.css  | 3 +++
+ 2 files changed, 4 insertions(+)
 
 $ git stash show -p stash@{1}
 diff --git a/index.html b/index.html
-index 3cae404..c270ec2 100644
+index dfec758..3ed97b7 100644
 --- a/index.html
 +++ b/index.html
-@@ -5,6 +5,7 @@
-   <link rel="stylesheet" href="style.css">
- </head>
- <body>
-+  <nav><a href="index.html">Home</a></nav>
-   <h1>Hello, Git!</h1>
-   <footer>Made while learning Git</footer>
- </body>
+@@ -6,6 +6,7 @@
+     <link rel="stylesheet" href="style.css">
+   </head>
+   <body>
++    <nav><a href="index.html">Home</a></nav>
+     <h1>Hello, Git!</h1>
+     <p>This page is tracked by Git.</p>
+   </body>
 diff --git a/style.css b/style.css
-index 04580f2..01fbd31 100644
+index c122d88..582a760 100644
 --- a/style.css
 +++ b/style.css
-@@ -1,3 +1,4 @@
- body { font-family: sans-serif; }
- h1 { color: navy; }
- footer { color: gray; }
-+nav a { margin-right: 1rem; }`}</code>
+@@ -2,3 +2,6 @@ body {
+   font-family: sans-serif;
+   margin: 2rem;
+ }
++nav a {
++  margin-right: 1rem;
++}`}</code>
           </pre>
           <p>
             សម្រាប់ stash ដែលបង្កើតដោយ <code>-u</code> សូមបន្ថែម{' '}
@@ -602,8 +621,8 @@ Changes not staged for commit:
 no changes added to commit (use "git add" and/or "git commit -a")
 
 $ git commit -am "Add a navigation menu"
-[main f931a85] Add a navigation menu
- 2 files changed, 2 insertions(+)
+[main 3485f0c] Add a navigation menu
+ 2 files changed, 4 insertions(+)
 
 $ git stash list
 stash@{0}: On main: About page draft
@@ -626,7 +645,7 @@ stash@{1}: On main: Navigation menu, half done`}</code>
           </p>
           <pre>
             <code>{`$ git stash drop stash@{1}
-Dropped stash@{1} (f1fa62d11ecfad4bfb1127d1ca09f0e3eb5c77c5)
+Dropped stash@{1} (8137840f73963ef4e48e63f5573ebd81f230df45)
 
 $ git stash list
 stash@{0}: On main: About page draft
@@ -665,7 +684,7 @@ Untracked files:
         about.html
 
 no changes added to commit (use "git add" and/or "git commit -a")
-Dropped refs/stash@{0} (86c7fe9f29df5a6fc323cae87e6004613833164e)`}</code>
+Dropped refs/stash@{0} (87a2d7dcee8c92c8f56d69cf48050ebab03ae1be)`}</code>
           </pre>
           <p>
             ដោយសារ branch ថ្មីចាប់ផ្ដើមពី commit ដែល stash ផ្អែកលើ
@@ -674,6 +693,21 @@ Dropped refs/stash@{0} (86c7fe9f29df5a6fc323cae87e6004613833164e)`}</code>
             មួយលែងដាក់ចូល branch បច្ចុប្បន្នរបស់អ្នកបាន។ Branch ត្រូវបានពន្យល់នៅក្នុង{' '}
             <Link to="/docs/git-branch">Branch ក្នុង Git</Link>។
           </p>
+          <p>
+            អ្នកអាចបញ្ចប់សេចក្ដីព្រាងនេះនៅថ្ងៃក្រោយ។ ឥឡូវនេះ សូម commit វានៅលើ branch
+            ថ្មីរបស់វា ហើយត្រឡប់ទៅ <code>main</code> វិញ អ្នកនឹង merge វានៅក្នុង{' '}
+            <Link to="/docs/git-merge">Merge ក្នុង Git</Link>៖
+          </p>
+          <pre>
+            <code>{`$ git add about.html index.html
+$ git commit -m "Add about page"
+[feature/about-page 8d7706c] Add about page
+ 2 files changed, 3 insertions(+)
+ create mode 100644 about.html
+
+$ git switch main
+Switched to branch 'main'`}</code>
+          </pre>
 
           <h2>សេចក្ដីសង្ខេប</h2>
           <div className="doc__table">
@@ -790,24 +824,24 @@ Dropped refs/stash@{0} (86c7fe9f29df5a6fc323cae87e6004613833164e)`}</code>
           </p>
           <pre>
             <code>{`$ git log
-commit f1536d18c50171d02bfaae2fe6742a1f441c98da (HEAD -> main)
+commit 3485f0cd65b8310a93e61d288862b2bb544a657d (HEAD -> main)
 Author: Your Name <you@example.com>
-Date:   Sun Oct 4 08:15:00 2026 +0700
+Date:   Sat Oct 3 10:00:00 2026 +0700
+
+    Add a navigation menu
+
+commit 2aad4781f1ec37b6d736597cf52f8a05e68141e6
+Author: Your Name <you@example.com>
+Date:   Sat Oct 3 09:00:00 2026 +0700
 
     Fix README wording
-
-commit bafcf82c48505474328eaecc26ba36aa696509c4
-Author: Your Name <you@example.com>
-Date:   Sat Oct 3 10:30:00 2026 +0700
-
-    Add a footer to the home page
 ...`}</code>
           </pre>
           <ul>
             <li>
               The long hexadecimal number is the <strong>commit hash</strong>,
               the commit&rsquo;s unique ID. You rarely need all 40 characters;
-              the first seven or so (<code>f1536d1</code>) are enough to name a
+              the first seven or so (<code>3485f0c</code>) are enough to name a
               commit. Your hashes will be different from the ones shown here.
             </li>
             <li>
@@ -841,12 +875,11 @@ Date:   Sat Oct 3 10:30:00 2026 +0700
           </p>
           <pre>
             <code>{`$ git log --oneline
-f1536d1 (HEAD -> main) Fix README wording
-bafcf82 Add a footer to the home page
-3767355 (tag: v1.0) Style the main heading
-4c1cd24 Add README
-17f617c Add stylesheet
-61a63d1 Add home page`}</code>
+3485f0c (HEAD -> main) Add a navigation menu
+2aad478 Fix README wording
+008c37c (tag: v1.0.0) Add changelog
+150ee1f Add intro paragraph and run instructions
+d13181e Add home page, stylesheet and README`}</code>
           </pre>
           <p>
             <code>--graph</code> draws the lines between commits,{' '}
@@ -856,16 +889,18 @@ bafcf82 Add a footer to the home page
           </p>
           <pre>
             <code>{`$ git log --oneline --graph --all --decorate
-* f1536d1 (HEAD -> main) Fix README wording
-* bafcf82 Add a footer to the home page
-* 3767355 (tag: v1.0) Style the main heading
-* 4c1cd24 Add README
-* 17f617c Add stylesheet
-* 61a63d1 Add home page`}</code>
+* 8d7706c (feature/about-page) Add about page
+| * 3485f0c (HEAD -> main) Add a navigation menu
+|/
+* 2aad478 Fix README wording
+* 008c37c (tag: v1.0.0) Add changelog
+* 150ee1f Add intro paragraph and run instructions
+* d13181e Add home page, stylesheet and README`}</code>
           </pre>
           <p>
-            This history is still a straight line. Once you have branches, the
-            graph shows where they split off and join again, as you will see in{' '}
+            The graph shows the <code>feature/about-page</code> branch from{' '}
+            <Link to="/docs/git-stash">Git Stash</Link> splitting off after
+            &ldquo;Fix README wording&rdquo;. Branches are explained in{' '}
             <Link to="/docs/git-branch">Git Branch</Link> and{' '}
             <Link to="/docs/git-merge">Git Merge</Link>. To see which files each
             commit touched, add <code>--stat</code>; to see the full changes,
@@ -873,41 +908,55 @@ bafcf82 Add a footer to the home page
           </p>
           <pre>
             <code>{`$ git log --stat -2
-commit f1536d18c50171d02bfaae2fe6742a1f441c98da (HEAD -> main)
+commit 3485f0cd65b8310a93e61d288862b2bb544a657d (HEAD -> main)
 Author: Your Name <you@example.com>
-Date:   Sun Oct 4 08:15:00 2026 +0700
+Date:   Sat Oct 3 10:00:00 2026 +0700
+
+    Add a navigation menu
+
+ index.html | 1 +
+ style.css  | 3 +++
+ 2 files changed, 4 insertions(+)
+
+commit 2aad4781f1ec37b6d736597cf52f8a05e68141e6
+Author: Your Name <you@example.com>
+Date:   Sat Oct 3 09:00:00 2026 +0700
 
     Fix README wording
 
  README.md | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-commit bafcf82c48505474328eaecc26ba36aa696509c4
-Author: Your Name <you@example.com>
-Date:   Sat Oct 3 10:30:00 2026 +0700
-
-    Add a footer to the home page
-
- index.html | 1 +
- style.css  | 1 +
- 2 files changed, 2 insertions(+)
-
 $ git log -p -1
-commit f1536d18c50171d02bfaae2fe6742a1f441c98da (HEAD -> main)
+commit 3485f0cd65b8310a93e61d288862b2bb544a657d (HEAD -> main)
 Author: Your Name <you@example.com>
-Date:   Sun Oct 4 08:15:00 2026 +0700
+Date:   Sat Oct 3 10:00:00 2026 +0700
 
-    Fix README wording
+    Add a navigation menu
 
-diff --git a/README.md b/README.md
-index 2ac9a95..e48112f 100644
---- a/README.md
-+++ b/README.md
-@@ -1,3 +1,3 @@
- # hello-git
-
--A tiny website for learning Git.
-+A tiny website for learning Git step by step.`}</code>
+diff --git a/index.html b/index.html
+index dfec758..3ed97b7 100644
+--- a/index.html
++++ b/index.html
+@@ -6,6 +6,7 @@
+     <link rel="stylesheet" href="style.css">
+   </head>
+   <body>
++    <nav><a href="index.html">Home</a></nav>
+     <h1>Hello, Git!</h1>
+     <p>This page is tracked by Git.</p>
+   </body>
+diff --git a/style.css b/style.css
+index c122d88..582a760 100644
+--- a/style.css
++++ b/style.css
+@@ -2,3 +2,6 @@ body {
+   font-family: sans-serif;
+   margin: 2rem;
+ }
++nav a {
++  margin-right: 1rem;
++}`}</code>
           </pre>
           <p>
             In a patch, lines starting with <code>-</code> were removed and
@@ -931,23 +980,23 @@ git log --since="2 weeks ago" --until="yesterday"
 git log --grep="README"
 
 # commits that added or removed a piece of text in the files
-git log -S "navy"
+git log -S "margin"
 
 # commits that changed a file or folder
 git log -- style.css`}</code>
           </pre>
           <pre>
             <code>{`$ git log --oneline --grep="README"
-f1536d1 Fix README wording
-4c1cd24 Add README
+2aad478 Fix README wording
+d13181e Add home page, stylesheet and README
 
-$ git log --oneline -S "navy"
-3767355 Style the main heading
+$ git log --oneline -S "margin"
+3485f0c Add a navigation menu
+d13181e Add home page, stylesheet and README
 
 $ git log --oneline -- style.css
-bafcf82 Add a footer to the home page
-3767355 Style the main heading
-17f617c Add stylesheet`}</code>
+3485f0c Add a navigation menu
+d13181e Add home page, stylesheet and README`}</code>
           </pre>
           <p>
             <code>-S</code> searches the changes, not the messages, so it finds
@@ -957,53 +1006,48 @@ bafcf82 Add a footer to the home page
             and a commit must match all of them:
           </p>
           <pre>
-            <code>{`$ git log --oneline --author="Your Name" --since="2026-10-03"
-f1536d1 Fix README wording
-bafcf82 Add a footer to the home page`}</code>
+            <code>{`$ git log --oneline --author="Your Name" -- README.md
+2aad478 Fix README wording
+150ee1f Add intro paragraph and run instructions
+d13181e Add home page, stylesheet and README`}</code>
           </pre>
 
           <h2>4. Look inside one commit with git show</h2>
           <pre>
-            <code>{`$ git show bafcf82
-commit bafcf82c48505474328eaecc26ba36aa696509c4
+            <code>{`$ git show 2aad478
+commit 2aad4781f1ec37b6d736597cf52f8a05e68141e6
 Author: Your Name <you@example.com>
-Date:   Sat Oct 3 10:30:00 2026 +0700
+Date:   Sat Oct 3 09:00:00 2026 +0700
 
-    Add a footer to the home page
+    Fix README wording
 
-diff --git a/index.html b/index.html
-index 78306b3..3cae404 100644
---- a/index.html
-+++ b/index.html
-@@ -6,5 +6,6 @@
- </head>
- <body>
-   <h1>Hello, Git!</h1>
-+  <footer>Made while learning Git</footer>
- </body>
- </html>
-diff --git a/style.css b/style.css
-index 433e28e..04580f2 100644
---- a/style.css
-+++ b/style.css
-@@ -1,2 +1,3 @@
- body { font-family: sans-serif; }
- h1 { color: navy; }
-+footer { color: gray; }`}</code>
+diff --git a/README.md b/README.md
+index c87a113..b95f4e4 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,5 @@
+ # hello-git
+
+-A tiny website for learning Git.
++A tiny website for learning Git step by step.
+
+ Open index.html in a browser to see the page.`}</code>
           </pre>
           <p>
             <code>git show</code> accepts any name for a commit:{' '}
             <code>HEAD</code> (the commit you are on), <code>HEAD~1</code> (the
             one before it), <code>HEAD~2</code>, a tag such as{' '}
-            <code>v1.0</code>, or a branch name. With no argument it shows{' '}
+            <code>v1.0.0</code>, or a branch name. With no argument it shows{' '}
             <code>HEAD</code>. Add <code>:path</code> to print a file exactly as
             it was in that commit:
           </p>
           <pre>
-            <code>{`$ git show HEAD~1:README.md
+            <code>{`$ git show HEAD~2:README.md
 # hello-git
 
-A tiny website for learning Git.`}</code>
+A tiny website for learning Git.
+
+Open index.html in a browser to see the page.`}</code>
           </pre>
 
           <h2>5. Compare two commits with git diff</h2>
@@ -1012,26 +1056,28 @@ A tiny website for learning Git.`}</code>
             into commit B. Swap the two and the plus and minus signs swap too:
           </p>
           <pre>
-            <code>{`$ git diff HEAD~1 HEAD
+            <code>{`$ git diff v1.0.0 HEAD --stat
+ README.md  | 2 +-
+ index.html | 1 +
+ style.css  | 3 +++
+ 3 files changed, 5 insertions(+), 1 deletion(-)
+
+$ git diff v1.0.0 HEAD -- README.md
 diff --git a/README.md b/README.md
-index 2ac9a95..e48112f 100644
+index c87a113..b95f4e4 100644
 --- a/README.md
 +++ b/README.md
-@@ -1,3 +1,3 @@
+@@ -1,5 +1,5 @@
  # hello-git
 
 -A tiny website for learning Git.
 +A tiny website for learning Git step by step.
 
-$ git diff v1.0 HEAD --stat
- README.md  | 2 +-
- index.html | 1 +
- style.css  | 1 +
- 3 files changed, 3 insertions(+), 1 deletion(-)`}</code>
+ Open index.html in a browser to see the page.`}</code>
           </pre>
           <p>
-            Add <code>-- &lt;path&gt;</code> to compare a single file, for example{' '}
-            <code>git diff v1.0 HEAD -- style.css</code>. Remember the two forms
+            As the second command shows, adding <code>-- &lt;path&gt;</code>{' '}
+            limits the comparison to a single file. Remember the two forms
             without commits: <code>git diff</code> compares your working tree
             with the staging area, and <code>git diff --staged</code> compares
             the staging area with the last commit.
@@ -1040,23 +1086,25 @@ $ git diff v1.0 HEAD --stat
           <h2>6. Find when a line changed with git blame</h2>
           <pre>
             <code>{`$ git blame index.html
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  1) <!DOCTYPE html>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  2) <html>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  3) <head>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  4)   <title>Hello Git</title>
-17f617cf (Your Name 2026-10-01 09:20:00 +0700  5)   <link rel="stylesheet" href="style.css">
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  6) </head>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  7) <body>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  8)   <h1>Hello, Git!</h1>
-bafcf82c (Your Name 2026-10-03 10:30:00 +0700  9)   <footer>Made while learning Git</footer>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700 10) </body>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700 11) </html>`}</code>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  1) <!DOCTYPE html>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  2) <html lang="en">
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  3)   <head>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  4)     <meta charset="utf-8">
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  5)     <title>Hello Git</title>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  6)     <link rel="stylesheet" href="style.css">
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  7)   </head>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  8)   <body>
+3485f0cd (Your Name 2026-10-03 10:00:00 +0700  9)     <nav><a href="index.html">Home</a></nav>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700 10)     <h1>Hello, Git!</h1>
+150ee1f5 (Your Name 2026-10-01 10:30:00 +0700 11)     <p>This page is tracked by Git.</p>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700 12)   </body>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700 13) </html>`}</code>
           </pre>
           <p>
             Each line shows the commit that last changed it, the author, the
             date, the line number and the content. A <code>^</code> in front of
             the hash marks lines that come from the very first commit. Use{' '}
-            <code>git blame -L 8,9 index.html</code> to look at only some lines,
+            <code>git blame -L 9,11 index.html</code> to look at only some lines,
             then <code>git show</code> the commit to read why it was made.
           </p>
           <div className="doc__note">
@@ -1215,24 +1263,24 @@ bafcf82c (Your Name 2026-10-03 10:30:00 +0700  9)   <footer>Made while learning 
           </p>
           <pre>
             <code>{`$ git log
-commit f1536d18c50171d02bfaae2fe6742a1f441c98da (HEAD -> main)
+commit 3485f0cd65b8310a93e61d288862b2bb544a657d (HEAD -> main)
 Author: Your Name <you@example.com>
-Date:   Sun Oct 4 08:15:00 2026 +0700
+Date:   Sat Oct 3 10:00:00 2026 +0700
+
+    Add a navigation menu
+
+commit 2aad4781f1ec37b6d736597cf52f8a05e68141e6
+Author: Your Name <you@example.com>
+Date:   Sat Oct 3 09:00:00 2026 +0700
 
     Fix README wording
-
-commit bafcf82c48505474328eaecc26ba36aa696509c4
-Author: Your Name <you@example.com>
-Date:   Sat Oct 3 10:30:00 2026 +0700
-
-    Add a footer to the home page
 ...`}</code>
           </pre>
           <ul>
             <li>
               លេខ hexadecimal វែងនោះគឺជា <strong>commit hash</strong> ដែលជា ID
               តែមួយគត់របស់ commit។ អ្នកកម្រត្រូវការតួអក្សរទាំង 40 ណាស់
-              តួអក្សរប្រហែលប្រាំពីរដំបូង (<code>f1536d1</code>)
+              តួអក្សរប្រហែលប្រាំពីរដំបូង (<code>3485f0c</code>)
               គឺគ្រប់គ្រាន់ដើម្បីសំដៅលើ commit មួយ។ Hashes របស់អ្នកនឹងខុសពីអ្វីដែលបង្ហាញនៅទីនេះ។
             </li>
             <li>
@@ -1266,12 +1314,11 @@ Date:   Sat Oct 3 10:30:00 2026 +0700
           </p>
           <pre>
             <code>{`$ git log --oneline
-f1536d1 (HEAD -> main) Fix README wording
-bafcf82 Add a footer to the home page
-3767355 (tag: v1.0) Style the main heading
-4c1cd24 Add README
-17f617c Add stylesheet
-61a63d1 Add home page`}</code>
+3485f0c (HEAD -> main) Add a navigation menu
+2aad478 Fix README wording
+008c37c (tag: v1.0.0) Add changelog
+150ee1f Add intro paragraph and run instructions
+d13181e Add home page, stylesheet and README`}</code>
           </pre>
           <p>
             <code>--graph</code> គូសបន្ទាត់ភ្ជាប់រវាង commits, <code>--all</code>{' '}
@@ -1281,16 +1328,18 @@ bafcf82 Add a footer to the home page
           </p>
           <pre>
             <code>{`$ git log --oneline --graph --all --decorate
-* f1536d1 (HEAD -> main) Fix README wording
-* bafcf82 Add a footer to the home page
-* 3767355 (tag: v1.0) Style the main heading
-* 4c1cd24 Add README
-* 17f617c Add stylesheet
-* 61a63d1 Add home page`}</code>
+* 8d7706c (feature/about-page) Add about page
+| * 3485f0c (HEAD -> main) Add a navigation menu
+|/
+* 2aad478 Fix README wording
+* 008c37c (tag: v1.0.0) Add changelog
+* 150ee1f Add intro paragraph and run instructions
+* d13181e Add home page, stylesheet and README`}</code>
           </pre>
           <p>
-            History នេះនៅតែជាបន្ទាត់ត្រង់មួយ។ ពេលអ្នកមាន branches ក្រាហ្វនឹងបង្ហាញកន្លែងដែល
-            branches បំបែកចេញ និងជួបគ្នាវិញ ដូចដែលអ្នកនឹងឃើញនៅក្នុង{' '}
+            ក្រាហ្វបង្ហាញ branch <code>feature/about-page</code> ពី{' '}
+            <Link to="/docs/git-stash">Stash ក្នុង Git</Link> ដែលបំបែកចេញនៅក្រោយ
+            &ldquo;Fix README wording&rdquo;។ Branches ត្រូវបានពន្យល់នៅក្នុង{' '}
             <Link to="/docs/git-branch">Branch ក្នុង Git</Link> និង{' '}
             <Link to="/docs/git-merge">Merge ក្នុង Git</Link>។ ដើម្បីមើលថា commit
             នីមួយៗបានប៉ះ files ណាខ្លះ សូមបន្ថែម <code>--stat</code>
@@ -1298,41 +1347,55 @@ bafcf82 Add a footer to the home page
           </p>
           <pre>
             <code>{`$ git log --stat -2
-commit f1536d18c50171d02bfaae2fe6742a1f441c98da (HEAD -> main)
+commit 3485f0cd65b8310a93e61d288862b2bb544a657d (HEAD -> main)
 Author: Your Name <you@example.com>
-Date:   Sun Oct 4 08:15:00 2026 +0700
+Date:   Sat Oct 3 10:00:00 2026 +0700
+
+    Add a navigation menu
+
+ index.html | 1 +
+ style.css  | 3 +++
+ 2 files changed, 4 insertions(+)
+
+commit 2aad4781f1ec37b6d736597cf52f8a05e68141e6
+Author: Your Name <you@example.com>
+Date:   Sat Oct 3 09:00:00 2026 +0700
 
     Fix README wording
 
  README.md | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-commit bafcf82c48505474328eaecc26ba36aa696509c4
-Author: Your Name <you@example.com>
-Date:   Sat Oct 3 10:30:00 2026 +0700
-
-    Add a footer to the home page
-
- index.html | 1 +
- style.css  | 1 +
- 2 files changed, 2 insertions(+)
-
 $ git log -p -1
-commit f1536d18c50171d02bfaae2fe6742a1f441c98da (HEAD -> main)
+commit 3485f0cd65b8310a93e61d288862b2bb544a657d (HEAD -> main)
 Author: Your Name <you@example.com>
-Date:   Sun Oct 4 08:15:00 2026 +0700
+Date:   Sat Oct 3 10:00:00 2026 +0700
 
-    Fix README wording
+    Add a navigation menu
 
-diff --git a/README.md b/README.md
-index 2ac9a95..e48112f 100644
---- a/README.md
-+++ b/README.md
-@@ -1,3 +1,3 @@
- # hello-git
-
--A tiny website for learning Git.
-+A tiny website for learning Git step by step.`}</code>
+diff --git a/index.html b/index.html
+index dfec758..3ed97b7 100644
+--- a/index.html
++++ b/index.html
+@@ -6,6 +6,7 @@
+     <link rel="stylesheet" href="style.css">
+   </head>
+   <body>
++    <nav><a href="index.html">Home</a></nav>
+     <h1>Hello, Git!</h1>
+     <p>This page is tracked by Git.</p>
+   </body>
+diff --git a/style.css b/style.css
+index c122d88..582a760 100644
+--- a/style.css
++++ b/style.css
+@@ -2,3 +2,6 @@ body {
+   font-family: sans-serif;
+   margin: 2rem;
+ }
++nav a {
++  margin-right: 1rem;
++}`}</code>
           </pre>
           <p>
             នៅក្នុង patch បន្ទាត់ដែលចាប់ផ្ដើមដោយ <code>-</code> ត្រូវបានលុបចេញ
@@ -1356,23 +1419,23 @@ git log --since="2 weeks ago" --until="yesterday"
 git log --grep="README"
 
 # commits that added or removed a piece of text in the files
-git log -S "navy"
+git log -S "margin"
 
 # commits that changed a file or folder
 git log -- style.css`}</code>
           </pre>
           <pre>
             <code>{`$ git log --oneline --grep="README"
-f1536d1 Fix README wording
-4c1cd24 Add README
+2aad478 Fix README wording
+d13181e Add home page, stylesheet and README
 
-$ git log --oneline -S "navy"
-3767355 Style the main heading
+$ git log --oneline -S "margin"
+3485f0c Add a navigation menu
+d13181e Add home page, stylesheet and README
 
 $ git log --oneline -- style.css
-bafcf82 Add a footer to the home page
-3767355 Style the main heading
-17f617c Add stylesheet`}</code>
+3485f0c Add a navigation menu
+d13181e Add home page, stylesheet and README`}</code>
           </pre>
           <p>
             <code>-S</code> ស្វែងរកក្នុងការផ្លាស់ប្ដូរ មិនមែនក្នុងសារទេ
@@ -1382,52 +1445,47 @@ bafcf82 Add a footer to the home page
             អ្នកអាចផ្សំ filters ជាមួយគ្នាបាន ហើយ commit មួយត្រូវតែត្រូវនឹង filters ទាំងអស់៖
           </p>
           <pre>
-            <code>{`$ git log --oneline --author="Your Name" --since="2026-10-03"
-f1536d1 Fix README wording
-bafcf82 Add a footer to the home page`}</code>
+            <code>{`$ git log --oneline --author="Your Name" -- README.md
+2aad478 Fix README wording
+150ee1f Add intro paragraph and run instructions
+d13181e Add home page, stylesheet and README`}</code>
           </pre>
 
           <h2>4. មើលខាងក្នុង commit មួយដោយ git show</h2>
           <pre>
-            <code>{`$ git show bafcf82
-commit bafcf82c48505474328eaecc26ba36aa696509c4
+            <code>{`$ git show 2aad478
+commit 2aad4781f1ec37b6d736597cf52f8a05e68141e6
 Author: Your Name <you@example.com>
-Date:   Sat Oct 3 10:30:00 2026 +0700
+Date:   Sat Oct 3 09:00:00 2026 +0700
 
-    Add a footer to the home page
+    Fix README wording
 
-diff --git a/index.html b/index.html
-index 78306b3..3cae404 100644
---- a/index.html
-+++ b/index.html
-@@ -6,5 +6,6 @@
- </head>
- <body>
-   <h1>Hello, Git!</h1>
-+  <footer>Made while learning Git</footer>
- </body>
- </html>
-diff --git a/style.css b/style.css
-index 433e28e..04580f2 100644
---- a/style.css
-+++ b/style.css
-@@ -1,2 +1,3 @@
- body { font-family: sans-serif; }
- h1 { color: navy; }
-+footer { color: gray; }`}</code>
+diff --git a/README.md b/README.md
+index c87a113..b95f4e4 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,5 @@
+ # hello-git
+
+-A tiny website for learning Git.
++A tiny website for learning Git step by step.
+
+ Open index.html in a browser to see the page.`}</code>
           </pre>
           <p>
             <code>git show</code> ទទួលយកឈ្មោះណាមួយរបស់ commit៖ <code>HEAD</code>{' '}
             (commit ដែលអ្នកកំពុងនៅ) <code>HEAD~1</code> (commit មុនវាមួយ){' '}
-            <code>HEAD~2</code> tag ដូចជា <code>v1.0</code> ឬឈ្មោះ branch។
+            <code>HEAD~2</code> tag ដូចជា <code>v1.0.0</code> ឬឈ្មោះ branch។
             បើគ្មាន argument វាបង្ហាញ <code>HEAD</code>។ បន្ថែម <code>:path</code>{' '}
             ដើម្បីបង្ហាញ file មួយដូចដែលវាមាននៅក្នុង commit នោះបេះបិទ៖
           </p>
           <pre>
-            <code>{`$ git show HEAD~1:README.md
+            <code>{`$ git show HEAD~2:README.md
 # hello-git
 
-A tiny website for learning Git.`}</code>
+A tiny website for learning Git.
+
+Open index.html in a browser to see the page.`}</code>
           </pre>
 
           <h2>5. ប្រៀបធៀប commits ពីរដោយ git diff</h2>
@@ -1436,26 +1494,28 @@ A tiny website for learning Git.`}</code>
             ទៅជា commit B។ បើប្ដូរលំដាប់ទាំងពីរ សញ្ញាបូក និងដកក៏ប្ដូរគ្នាដែរ៖
           </p>
           <pre>
-            <code>{`$ git diff HEAD~1 HEAD
+            <code>{`$ git diff v1.0.0 HEAD --stat
+ README.md  | 2 +-
+ index.html | 1 +
+ style.css  | 3 +++
+ 3 files changed, 5 insertions(+), 1 deletion(-)
+
+$ git diff v1.0.0 HEAD -- README.md
 diff --git a/README.md b/README.md
-index 2ac9a95..e48112f 100644
+index c87a113..b95f4e4 100644
 --- a/README.md
 +++ b/README.md
-@@ -1,3 +1,3 @@
+@@ -1,5 +1,5 @@
  # hello-git
 
 -A tiny website for learning Git.
 +A tiny website for learning Git step by step.
 
-$ git diff v1.0 HEAD --stat
- README.md  | 2 +-
- index.html | 1 +
- style.css  | 1 +
- 3 files changed, 3 insertions(+), 1 deletion(-)`}</code>
+ Open index.html in a browser to see the page.`}</code>
           </pre>
           <p>
-            បន្ថែម <code>-- &lt;path&gt;</code> ដើម្បីប្រៀបធៀបតែ file មួយ ឧទាហរណ៍{' '}
-            <code>git diff v1.0 HEAD -- style.css</code>។ សូមចងចាំទម្រង់ពីរដែលគ្មាន
+            ដូចដែល command ទីពីរបង្ហាញ ការបន្ថែម <code>-- &lt;path&gt;</code>{' '}
+            កំណត់ការប្រៀបធៀបឱ្យនៅតែ file មួយ។ សូមចងចាំទម្រង់ពីរដែលគ្មាន
             commits៖ <code>git diff</code> ប្រៀបធៀប working tree ជាមួយ staging area
             ហើយ <code>git diff --staged</code> ប្រៀបធៀប staging area ជាមួយ commit
             ចុងក្រោយ។
@@ -1464,23 +1524,25 @@ $ git diff v1.0 HEAD --stat
           <h2>6. រកមើលពេលដែលបន្ទាត់មួយត្រូវបានកែដោយ git blame</h2>
           <pre>
             <code>{`$ git blame index.html
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  1) <!DOCTYPE html>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  2) <html>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  3) <head>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  4)   <title>Hello Git</title>
-17f617cf (Your Name 2026-10-01 09:20:00 +0700  5)   <link rel="stylesheet" href="style.css">
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  6) </head>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  7) <body>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700  8)   <h1>Hello, Git!</h1>
-bafcf82c (Your Name 2026-10-03 10:30:00 +0700  9)   <footer>Made while learning Git</footer>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700 10) </body>
-^61a63d1 (Your Name 2026-10-01 09:00:00 +0700 11) </html>`}</code>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  1) <!DOCTYPE html>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  2) <html lang="en">
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  3)   <head>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  4)     <meta charset="utf-8">
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  5)     <title>Hello Git</title>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  6)     <link rel="stylesheet" href="style.css">
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  7)   </head>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700  8)   <body>
+3485f0cd (Your Name 2026-10-03 10:00:00 +0700  9)     <nav><a href="index.html">Home</a></nav>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700 10)     <h1>Hello, Git!</h1>
+150ee1f5 (Your Name 2026-10-01 10:30:00 +0700 11)     <p>This page is tracked by Git.</p>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700 12)   </body>
+^d13181e (Your Name 2026-10-01 09:00:00 +0700 13) </html>`}</code>
           </pre>
           <p>
             បន្ទាត់នីមួយៗបង្ហាញ commit ដែលបានកែវាចុងក្រោយ អ្នកនិពន្ធ កាលបរិច្ឆេទ
             លេខបន្ទាត់ និងខ្លឹមសារ។ សញ្ញា <code>^</code> នៅមុខ hash
             សម្គាល់បន្ទាត់ដែលមកពី commit ដំបូងបង្អស់។ ប្រើ{' '}
-            <code>git blame -L 8,9 index.html</code> ដើម្បីមើលតែបន្ទាត់មួយចំនួន
+            <code>git blame -L 9,11 index.html</code> ដើម្បីមើលតែបន្ទាត់មួយចំនួន
             រួចប្រើ <code>git show</code> លើ commit នោះ ដើម្បីអានមូលហេតុដែលវាត្រូវបានធ្វើ។
           </p>
           <div className="doc__note">
@@ -2350,18 +2412,18 @@ usage: git branch [<options>] [-r | -a] [--merged] [--no-merged]
             lesson:
           </p>
           <pre>
-            <code>{`# 1. Only main exists
-... --- bafcf82 --- f1536d1
+            <code>{`# 1. You are on main
+... --- 2aad478 --- 3485f0c
                        ^
                       main  <- HEAD
 
 # 2. After "git switch -c feature/contact-page": two names, same commit
-... --- bafcf82 --- f1536d1
+... --- 2aad478 --- 3485f0c
                        ^
                       main, feature/contact-page  <- HEAD
 
 # 3. After a commit on the new branch: only that name moves
-... --- bafcf82 --- f1536d1 --- 8c320ce
+... --- 2aad478 --- 3485f0c --- c1b2f33
                        ^           ^
                       main        feature/contact-page  <- HEAD`}</code>
           </pre>
@@ -2369,11 +2431,15 @@ usage: git branch [<options>] [-r | -a] [--merged] [--no-merged]
           <h2>2. List and create branches</h2>
           <pre>
             <code>{`$ git branch
+  feature/about-page
 * main`}</code>
           </pre>
           <p>
             <code>git branch</code> lists your local branches; the{' '}
-            <code>*</code> marks the current one. To create a branch and switch
+            <code>*</code> marks the current one, and{' '}
+            <code>feature/about-page</code> is the branch you created in{' '}
+            <Link to="/docs/git-stash">Git Stash</Link>. To create a branch and
+            switch
             to it in one step, use <code>git switch -c</code> (c for create):
           </p>
           <pre>
@@ -2381,6 +2447,7 @@ usage: git branch [<options>] [-r | -a] [--merged] [--no-merged]
 Switched to a new branch 'feature/contact-page'
 
 $ git branch
+  feature/about-page
 * feature/contact-page
   main`}</code>
           </pre>
@@ -2397,39 +2464,45 @@ $ git branch
           </p>
           <pre>
             <code>{`<!DOCTYPE html>
-<html>
-<head>
-  <title>Contact</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <h1>Contact</h1>
-  <p>Email: you@example.com</p>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Contact</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1>Contact</h1>
+    <p>Email: you@example.com</p>
+  </body>
 </html>`}</code>
           </pre>
           <p>
-            and add a link to it in <code>index.html</code>, just below the
-            heading: <code>{'<p><a href="contact.html">Contact</a></p>'}</code>.
+            and add a link to it in the menu of <code>index.html</code>, so that
+            the <code>nav</code> line reads:
+          </p>
+          <pre>
+            <code>{`    <nav><a href="index.html">Home</a> <a href="contact.html">Contact</a></nav>`}</code>
+          </pre>
+          <p>
             Then stage and commit as usual:
           </p>
           <pre>
             <code>{`$ git add contact.html index.html
 $ git commit -m "Add contact page"
-[feature/contact-page 8c320ce] Add contact page
- 2 files changed, 12 insertions(+)
+[feature/contact-page c1b2f33] Add contact page
+ 2 files changed, 13 insertions(+), 1 deletion(-)
  create mode 100644 contact.html
 
 $ git log --oneline -3
-8c320ce (HEAD -> feature/contact-page) Add contact page
-f1536d1 (main) Fix README wording
-bafcf82 Add a footer to the home page`}</code>
+c1b2f33 (HEAD -> feature/contact-page) Add contact page
+3485f0c (main) Add a navigation menu
+2aad478 Fix README wording`}</code>
           </pre>
           <p>
             The first line of the commit output names the branch the commit went
             to. The log shows the result: <code>feature/contact-page</code> has
             moved to the new commit, while <code>main</code> still points to{' '}
-            <code>f1536d1</code>. (Your hashes will be different.)
+            <code>3485f0c</code>. (Your hashes will be different.)
           </p>
 
           <h2>4. Switch between branches</h2>
@@ -2438,7 +2511,7 @@ bafcf82 Add a footer to the home page`}</code>
 Switched to branch 'main'
 
 $ ls
-README.md  index.html  style.css`}</code>
+CHANGELOG.md  README.md  index.html  style.css`}</code>
           </pre>
           <p>
             <code>contact.html</code> is gone, and the link has disappeared from{' '}
@@ -2451,7 +2524,7 @@ README.md  index.html  style.css`}</code>
 Switched to branch 'feature/contact-page'
 
 $ ls
-README.md  contact.html  index.html  style.css`}</code>
+CHANGELOG.md  README.md  contact.html  index.html  style.css`}</code>
           </pre>
           <p>
             <code>git branch -v</code> adds the latest commit of each branch,
@@ -2460,13 +2533,16 @@ README.md  contact.html  index.html  style.css`}</code>
           </p>
           <pre>
             <code>{`$ git branch -v
-* feature/contact-page 8c320ce Add contact page
-  main                 f1536d1 Fix README wording
+  feature/about-page   8d7706c Add about page
+* feature/contact-page c1b2f33 Add contact page
+  main                 3485f0c Add a navigation menu
 
 $ git log --oneline --graph --all
-* 8c320ce (HEAD -> feature/contact-page) Add contact page
-* f1536d1 (main) Fix README wording
-* bafcf82 Add a footer to the home page
+* c1b2f33 (HEAD -> feature/contact-page) Add contact page
+* 3485f0c (main) Add a navigation menu
+| * 8d7706c (feature/about-page) Add about page
+|/
+* 2aad478 Fix README wording
 ...`}</code>
           </pre>
           <div className="doc__note">
@@ -2497,7 +2573,7 @@ git branch -m new-name`}</code>
           </p>
           <pre>
             <code>{`$ git branch -d fix/readme-wording
-Deleted branch fix/readme-wording (was f1536d1).
+Deleted branch fix/readme-wording (was 3485f0c).
 
 $ git branch -d feature/contact-page
 error: the branch 'feature/contact-page' is not fully merged
@@ -2515,8 +2591,8 @@ hint: Disable this message with "git config set advice.forceDeleteBranch false"`
             <strong>Warning:</strong> <code>git branch -D</code> deletes a branch
             even when its work is not merged anywhere. Use it only when you
             really want to throw that work away. If you delete a branch by
-            mistake, the <code>(was 8c320ce)</code> part of the message tells you
-            where it pointed, and <code>git branch feature/contact-page 8c320ce</code>{' '}
+            mistake, the <code>(was c1b2f33)</code> part of the message tells you
+            where it pointed, and <code>git branch feature/contact-page c1b2f33</code>{' '}
             brings it back. If that message is gone,{' '}
             <Link to="/docs/git-reflog">git reflog</Link> can still find the
             commit.
@@ -2689,18 +2765,18 @@ hint: Disable this message with "git config set advice.forceDeleteBranch false"`
             <code>HEAD</code> ទៅ branch ផ្សេង។ នេះជាអ្វីដែលកើតឡើងក្នុងមេរៀននេះ៖
           </p>
           <pre>
-            <code>{`# 1. Only main exists
-... --- bafcf82 --- f1536d1
+            <code>{`# 1. You are on main
+... --- 2aad478 --- 3485f0c
                        ^
                       main  <- HEAD
 
 # 2. After "git switch -c feature/contact-page": two names, same commit
-... --- bafcf82 --- f1536d1
+... --- 2aad478 --- 3485f0c
                        ^
                       main, feature/contact-page  <- HEAD
 
 # 3. After a commit on the new branch: only that name moves
-... --- bafcf82 --- f1536d1 --- 8c320ce
+... --- 2aad478 --- 3485f0c --- c1b2f33
                        ^           ^
                       main        feature/contact-page  <- HEAD`}</code>
           </pre>
@@ -2708,11 +2784,14 @@ hint: Disable this message with "git config set advice.forceDeleteBranch false"`
           <h2>2. បង្ហាញបញ្ជី និងបង្កើត branches</h2>
           <pre>
             <code>{`$ git branch
+  feature/about-page
 * main`}</code>
           </pre>
           <p>
             <code>git branch</code> បង្ហាញបញ្ជី local branches របស់អ្នក ហើយសញ្ញា{' '}
-            <code>*</code> សម្គាល់ branch បច្ចុប្បន្ន។ ដើម្បីបង្កើត branch ហើយ switch
+            <code>*</code> សម្គាល់ branch បច្ចុប្បន្ន ហើយ <code>feature/about-page</code>{' '}
+            គឺជា branch ដែលអ្នកបានបង្កើតនៅក្នុង{' '}
+            <Link to="/docs/git-stash">Stash ក្នុង Git</Link>។ ដើម្បីបង្កើត branch ហើយ switch
             ទៅវាក្នុងជំហានតែមួយ សូមប្រើ <code>git switch -c</code> (c មកពី create)៖
           </p>
           <pre>
@@ -2720,6 +2799,7 @@ hint: Disable this message with "git config set advice.forceDeleteBranch false"`
 Switched to a new branch 'feature/contact-page'
 
 $ git branch
+  feature/about-page
 * feature/contact-page
   main`}</code>
           </pre>
@@ -2736,39 +2816,45 @@ $ git branch
           </p>
           <pre>
             <code>{`<!DOCTYPE html>
-<html>
-<head>
-  <title>Contact</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <h1>Contact</h1>
-  <p>Email: you@example.com</p>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Contact</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1>Contact</h1>
+    <p>Email: you@example.com</p>
+  </body>
 </html>`}</code>
           </pre>
           <p>
-            ហើយបន្ថែម link ទៅវានៅក្នុង <code>index.html</code> នៅខាងក្រោមចំណងជើង៖{' '}
-            <code>{'<p><a href="contact.html">Contact</a></p>'}</code>។ បន្ទាប់មក
-            stage និង commit ដូចធម្មតា៖
+            ហើយបន្ថែម link ទៅវានៅក្នុង menu នៃ <code>index.html</code>
+            ដើម្បីឱ្យបន្ទាត់ <code>nav</code> ក្លាយជា៖
+          </p>
+          <pre>
+            <code>{`    <nav><a href="index.html">Home</a> <a href="contact.html">Contact</a></nav>`}</code>
+          </pre>
+          <p>
+            បន្ទាប់មក stage និង commit ដូចធម្មតា៖
           </p>
           <pre>
             <code>{`$ git add contact.html index.html
 $ git commit -m "Add contact page"
-[feature/contact-page 8c320ce] Add contact page
- 2 files changed, 12 insertions(+)
+[feature/contact-page c1b2f33] Add contact page
+ 2 files changed, 13 insertions(+), 1 deletion(-)
  create mode 100644 contact.html
 
 $ git log --oneline -3
-8c320ce (HEAD -> feature/contact-page) Add contact page
-f1536d1 (main) Fix README wording
-bafcf82 Add a footer to the home page`}</code>
+c1b2f33 (HEAD -> feature/contact-page) Add contact page
+3485f0c (main) Add a navigation menu
+2aad478 Fix README wording`}</code>
           </pre>
           <p>
             បន្ទាត់ទីមួយនៃ output របស់ commit ប្រាប់ឈ្មោះ branch ដែល commit
             ត្រូវបានដាក់ចូល។ Log បង្ហាញលទ្ធផល៖ <code>feature/contact-page</code>{' '}
             បានរំកិលទៅ commit ថ្មី ចំណែក <code>main</code> នៅតែចង្អុលទៅ{' '}
-            <code>f1536d1</code>។ (Hashes របស់អ្នកនឹងខុសគ្នា។)
+            <code>3485f0c</code>។ (Hashes របស់អ្នកនឹងខុសគ្នា។)
           </p>
 
           <h2>4. Switch រវាង branches</h2>
@@ -2777,7 +2863,7 @@ bafcf82 Add a footer to the home page`}</code>
 Switched to branch 'main'
 
 $ ls
-README.md  index.html  style.css`}</code>
+CHANGELOG.md  README.md  index.html  style.css`}</code>
           </pre>
           <p>
             <code>contact.html</code> បាត់ ហើយ link ក៏បាត់ពី <code>index.html</code>{' '}
@@ -2790,7 +2876,7 @@ README.md  index.html  style.css`}</code>
 Switched to branch 'feature/contact-page'
 
 $ ls
-README.md  contact.html  index.html  style.css`}</code>
+CHANGELOG.md  README.md  contact.html  index.html  style.css`}</code>
           </pre>
           <p>
             <code>git branch -v</code> បន្ថែម commit ចុងក្រោយរបស់ branch នីមួយៗ
@@ -2799,13 +2885,16 @@ README.md  contact.html  index.html  style.css`}</code>
           </p>
           <pre>
             <code>{`$ git branch -v
-* feature/contact-page 8c320ce Add contact page
-  main                 f1536d1 Fix README wording
+  feature/about-page   8d7706c Add about page
+* feature/contact-page c1b2f33 Add contact page
+  main                 3485f0c Add a navigation menu
 
 $ git log --oneline --graph --all
-* 8c320ce (HEAD -> feature/contact-page) Add contact page
-* f1536d1 (main) Fix README wording
-* bafcf82 Add a footer to the home page
+* c1b2f33 (HEAD -> feature/contact-page) Add contact page
+* 3485f0c (main) Add a navigation menu
+| * 8d7706c (feature/about-page) Add about page
+|/
+* 2aad478 Fix README wording
 ...`}</code>
           </pre>
           <div className="doc__note">
@@ -2835,7 +2924,7 @@ git branch -m new-name`}</code>
           </p>
           <pre>
             <code>{`$ git branch -d fix/readme-wording
-Deleted branch fix/readme-wording (was f1536d1).
+Deleted branch fix/readme-wording (was 3485f0c).
 
 $ git branch -d feature/contact-page
 error: the branch 'feature/contact-page' is not fully merged
@@ -2853,8 +2942,8 @@ hint: Disable this message with "git config set advice.forceDeleteBranch false"`
             <strong>ការព្រមាន៖</strong> <code>git branch -D</code> លុប branch
             សូម្បីតែពេលការងាររបស់វាមិនទាន់បាន merge ទៅកន្លែងណាក៏ដោយ។
             ប្រើវាតែពេលអ្នកពិតជាចង់បោះចោលការងារនោះប៉ុណ្ណោះ។ បើអ្នកលុប branch ដោយច្រឡំ
-            ផ្នែក <code>(was 8c320ce)</code> នៃសារប្រាប់អ្នកពីកន្លែងដែលវាធ្លាប់ចង្អុល ហើយ{' '}
-            <code>git branch feature/contact-page 8c320ce</code> នាំវាមកវិញ។
+            ផ្នែក <code>(was c1b2f33)</code> នៃសារប្រាប់អ្នកពីកន្លែងដែលវាធ្លាប់ចង្អុល ហើយ{' '}
+            <code>git branch feature/contact-page c1b2f33</code> នាំវាមកវិញ។
             បើសារនោះបាត់ហើយ <Link to="/docs/git-reflog">git reflog</Link>{' '}
             នៅតែអាចរក commit នោះឃើញ។
           </div>
@@ -3054,75 +3143,83 @@ Aborting`}</code>
           </p>
           <pre>
             <code>{`$ git merge feature/contact-page
-Updating f1536d1..8c320ce
+Updating 3485f0c..c1b2f33
 Fast-forward
- contact.html | 11 +++++++++++
- index.html   |  1 +
- 2 files changed, 12 insertions(+)
+ contact.html | 12 ++++++++++++
+ index.html   |  2 +-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
  create mode 100644 contact.html
 
 $ git log --oneline --graph -3
-* 8c320ce (HEAD -> main, feature/contact-page) Add contact page
-* f1536d1 Fix README wording
-* bafcf82 Add a footer to the home page`}</code>
+* c1b2f33 (HEAD -> main, feature/contact-page) Add contact page
+* 3485f0c Add a navigation menu
+* 2aad478 Fix README wording`}</code>
           </pre>
           <p>
             No new commit was created. Both names now point to{' '}
-            <code>8c320ce</code>, and the history is still a straight line.
+            <code>c1b2f33</code>, and the history is still a straight line.
           </p>
 
           <h2>3. Three-way merge and the merge commit</h2>
           <p>
             A fast-forward is only possible when the receiving branch has not
-            moved. Often both sides have new work. Say you start an About page
-            on <code>feature/about-page</code> and commit it, and meanwhile
-            commit a README change on <code>main</code>:
+            moved. Often both sides have new work. Remember{' '}
+            <code>feature/about-page</code> from{' '}
+            <Link to="/docs/git-stash">Git Stash</Link>? It holds the About page
+            and starts from &ldquo;Fix README wording&rdquo;, while{' '}
+            <code>main</code> has since gained the menu and the contact page:
           </p>
           <pre>
-            <code>{`$ git log --oneline --graph --all -4
-* 8205fe2 (HEAD -> main) List the pages in README
-| * bfa4ab0 (feature/about-page) Add about page
+            <code>{`$ git log --oneline --graph --all -5
+* c1b2f33 (HEAD -> main, feature/contact-page) Add contact page
+* 3485f0c Add a navigation menu
+| * 8d7706c (feature/about-page) Add about page
 |/
-* 8c320ce Add contact page
-* f1536d1 Fix README wording`}</code>
+* 2aad478 Fix README wording
+* 008c37c (tag: v1.0.0) Add changelog`}</code>
           </pre>
           <p>
             Now Git performs a <strong>three-way merge</strong>. It compares
             three snapshots: the common ancestor of both branches (
-            <code>8c320ce</code>, called the merge base) and the two branch tips.
+            <code>2aad478</code>, called the merge base) and the two branch tips.
             It combines both sets of changes and records the result in a new{' '}
             <strong>merge commit</strong>, a commit with two parents:
           </p>
           <pre>
             <code>{`$ git merge feature/about-page
+Auto-merging index.html
 Merge made by the 'ort' strategy.
- about.html | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ about.html | 2 ++
+ index.html | 1 +
+ 2 files changed, 3 insertions(+)
  create mode 100644 about.html`}</code>
           </pre>
           <p>
             Before this output appears, Git opens your editor with a ready-made
             message, <code>Merge branch 'feature/about-page'</code>. Save and
             close it to finish, or add <code>--no-edit</code> to accept the
-            message without the editor. &ldquo;ort&rdquo; is simply the name of
-            Git&rsquo;s default merge strategy. The graph now shows the two
+            message without the editor. &ldquo;Auto-merging index.html&rdquo;
+            means both branches changed that file, in different places, so Git
+            combined the changes for you; &ldquo;ort&rdquo; is simply the name
+            of Git&rsquo;s default merge strategy. The graph now shows the two
             lines joining, and the <code>Merge:</code> line lists both parents:
           </p>
           <pre>
-            <code>{`$ git log --oneline --graph -5
-*   6d0c110 (HEAD -> main) Merge branch 'feature/about-page'
+            <code>{`$ git log --oneline --graph -6
+*   e3cce45 (HEAD -> main) Merge branch 'feature/about-page'
 |\\
-| * bfa4ab0 (feature/about-page) Add about page
-* | 8205fe2 List the pages in README
+| * 8d7706c (feature/about-page) Add about page
+* | c1b2f33 (feature/contact-page) Add contact page
+* | 3485f0c Add a navigation menu
 |/
-* 8c320ce Add contact page
-* f1536d1 Fix README wording
+* 2aad478 Fix README wording
+* 008c37c (tag: v1.0.0) Add changelog
 
 $ git log -1
-commit 6d0c11030cdfa7ecad756259a37fea67ca0af40a (HEAD -> main)
-Merge: 8205fe2 bfa4ab0
+commit e3cce45d5e8b7f58b71104ffb53539bc451761ad (HEAD -> main)
+Merge: c1b2f33 8d7706c
 Author: Your Name <you@example.com>
-Date:   Tue Oct 6 09:30:00 2026 +0700
+Date:   Tue Oct 6 09:00:00 2026 +0700
 
     Merge branch 'feature/about-page'`}</code>
           </pre>
@@ -3134,21 +3231,21 @@ Date:   Tue Oct 6 09:30:00 2026 +0700
             history shows which commits belonged together and a whole feature
             can be undone in one step. <code>--no-ff</code> (no fast-forward)
             creates a merge commit even when a fast-forward would be possible.
-            Here <code>fix/readme-pages</code> has one commit that adds the
-            About page to the README, and <code>main</code> has not moved:
+            Here <code>fix/readme-pages</code> has one commit that lists all
+            pages in the README, and <code>main</code> has not moved:
           </p>
           <pre>
             <code>{`$ git merge --no-ff fix/readme-pages
 Merge made by the 'ort' strategy.
- README.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
 $ git log --oneline --graph -3
-*   b1c4be4 (HEAD -> main) Merge branch 'fix/readme-pages'
+*   b27bc10 (HEAD -> main) Merge branch 'fix/readme-pages'
 |\\
-| * eeec933 (fix/readme-pages) Add the about page to the README list
+| * f59d33a (fix/readme-pages) List all pages in README
 |/
-*   6d0c110 Merge branch 'feature/about-page'
+*   e3cce45 Merge branch 'feature/about-page'
 |\\`}</code>
           </pre>
           <p>
@@ -3173,9 +3270,9 @@ $ git log --oneline --graph -3
 * main
 
 $ git branch -d feature/contact-page feature/about-page fix/readme-pages
-Deleted branch feature/contact-page (was 8c320ce).
-Deleted branch feature/about-page (was bfa4ab0).
-Deleted branch fix/readme-pages (was eeec933).`}</code>
+Deleted branch feature/contact-page (was c1b2f33).
+Deleted branch feature/about-page (was 8d7706c).
+Deleted branch fix/readme-pages (was f59d33a).`}</code>
           </pre>
 
           <h2>6. Your first merge conflict</h2>
@@ -3184,24 +3281,28 @@ Deleted branch fix/readme-pages (was eeec933).`}</code>
             lines. When both branches change the same line, Git cannot know
             which version you want, so it stops with a{' '}
             <strong>conflict</strong>. For example, on{' '}
-            <code>feature/new-colors</code> the heading became{' '}
-            <code>darkgreen</code>, while on <code>main</code> it became{' '}
-            <code>crimson</code>:
+            <code>feature/new-font</code> the font became{' '}
+            <code>system-ui, sans-serif</code>, while on <code>main</code> it
+            became <code>Georgia, serif</code>:
           </p>
           <pre>
-            <code>{`$ git merge feature/new-colors
+            <code>{`$ git merge feature/new-font
 Auto-merging style.css
 CONFLICT (content): Merge conflict in style.css
 Automatic merge failed; fix conflicts and then commit the result.
 
 $ cat style.css
-body { font-family: sans-serif; }
+body {
 <<<<<<< HEAD
-h1 { color: crimson; }
+  font-family: Georgia, serif;
 =======
-h1 { color: darkgreen; }
->>>>>>> feature/new-colors
-footer { color: gray; }`}</code>
+  font-family: system-ui, sans-serif;
+>>>>>>> feature/new-font
+  margin: 2rem;
+}
+nav a {
+  margin-right: 1rem;
+}`}</code>
           </pre>
           <p>
             Between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> and{' '}
@@ -3222,10 +3323,10 @@ footer { color: gray; }`}</code>
             </li>
           </ul>
           <pre>
-            <code>{`# keep the green heading and delete the marker lines, then:
+            <code>{`# keep the system font and delete the marker lines, then:
 $ git add style.css
 $ git commit
-[main cc007da] Merge branch 'feature/new-colors'`}</code>
+[main d75dfc0] Merge branch 'feature/new-font'`}</code>
           </pre>
           <div className="doc__note">
             While a merge is in progress, <code>git status</code> says so and
@@ -3357,75 +3458,82 @@ Aborting`}</code>
           </p>
           <pre>
             <code>{`$ git merge feature/contact-page
-Updating f1536d1..8c320ce
+Updating 3485f0c..c1b2f33
 Fast-forward
- contact.html | 11 +++++++++++
- index.html   |  1 +
- 2 files changed, 12 insertions(+)
+ contact.html | 12 ++++++++++++
+ index.html   |  2 +-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
  create mode 100644 contact.html
 
 $ git log --oneline --graph -3
-* 8c320ce (HEAD -> main, feature/contact-page) Add contact page
-* f1536d1 Fix README wording
-* bafcf82 Add a footer to the home page`}</code>
+* c1b2f33 (HEAD -> main, feature/contact-page) Add contact page
+* 3485f0c Add a navigation menu
+* 2aad478 Fix README wording`}</code>
           </pre>
           <p>
             គ្មាន commit ថ្មីត្រូវបានបង្កើតទេ។ ឈ្មោះទាំងពីរឥឡូវចង្អុលទៅ{' '}
-            <code>8c320ce</code> ហើយ history នៅតែជាបន្ទាត់ត្រង់។
+            <code>c1b2f33</code> ហើយ history នៅតែជាបន្ទាត់ត្រង់។
           </p>
 
           <h2>3. Three-way merge និង merge commit</h2>
           <p>
             Fast-forward អាចធ្វើបានតែពេល branch ដែលទទួលមិនបានផ្លាស់ទីប៉ុណ្ណោះ។
-            ជារឿយៗ ភាគីទាំងពីរមានការងារថ្មី។ ឧបមាថាអ្នកចាប់ផ្ដើមទំព័រ About នៅលើ{' '}
-            <code>feature/about-page</code> ហើយ commit វា ខណៈពេលជាមួយគ្នានោះ
-            អ្នក commit ការកែ README មួយនៅលើ <code>main</code>៖
+            ជារឿយៗ ភាគីទាំងពីរមានការងារថ្មី។ ចាំ <code>feature/about-page</code> ពី{' '}
+            <Link to="/docs/git-stash">Stash ក្នុង Git</Link> ទេ? វាផ្ទុកទំព័រ About
+            ហើយចាប់ផ្ដើមពី &ldquo;Fix README wording&rdquo; ខណៈដែល <code>main</code>{' '}
+            បានទទួល menu និងទំព័រ contact បន្ថែមតាំងពីពេលនោះមក៖
           </p>
           <pre>
-            <code>{`$ git log --oneline --graph --all -4
-* 8205fe2 (HEAD -> main) List the pages in README
-| * bfa4ab0 (feature/about-page) Add about page
+            <code>{`$ git log --oneline --graph --all -5
+* c1b2f33 (HEAD -> main, feature/contact-page) Add contact page
+* 3485f0c Add a navigation menu
+| * 8d7706c (feature/about-page) Add about page
 |/
-* 8c320ce Add contact page
-* f1536d1 Fix README wording`}</code>
+* 2aad478 Fix README wording
+* 008c37c (tag: v1.0.0) Add changelog`}</code>
           </pre>
           <p>
             ឥឡូវ Git ធ្វើ <strong>three-way merge</strong>។ វាប្រៀបធៀប snapshots
-            បី៖ ដូនតារួមនៃ branches ទាំងពីរ (<code>8c320ce</code> ហៅថា merge base)
+            បី៖ ដូនតារួមនៃ branches ទាំងពីរ (<code>2aad478</code> ហៅថា merge base)
             និងចុងរបស់ branch ទាំងពីរ។ វាផ្សំការផ្លាស់ប្ដូរទាំងសងខាង
             ហើយកត់ត្រាលទ្ធផលនៅក្នុង <strong>merge commit</strong> ថ្មីមួយ ដែលជា
             commit មាន parents ពីរ៖
           </p>
           <pre>
             <code>{`$ git merge feature/about-page
+Auto-merging index.html
 Merge made by the 'ort' strategy.
- about.html | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ about.html | 2 ++
+ index.html | 1 +
+ 2 files changed, 3 insertions(+)
  create mode 100644 about.html`}</code>
           </pre>
           <p>
             មុនពេល output នេះលេចឡើង Git បើក editor របស់អ្នកជាមួយសារដែលរៀបចំរួច{' '}
             <code>Merge branch 'feature/about-page'</code>។ Save ហើយបិទវាដើម្បីបញ្ចប់
             ឬបន្ថែម <code>--no-edit</code> ដើម្បីទទួលយកសារនោះដោយមិនបើក editor។
-            &ldquo;ort&rdquo; គ្រាន់តែជាឈ្មោះរបស់ merge strategy លំនាំដើមរបស់ Git។
+            &ldquo;Auto-merging index.html&rdquo; មានន័យថា branches
+            ទាំងពីរបានកែ file នោះនៅកន្លែងខុសៗគ្នា ដូច្នេះ Git បានផ្សំការផ្លាស់ប្ដូរឱ្យអ្នក
+            ហើយ &ldquo;ort&rdquo; គ្រាន់តែជាឈ្មោះរបស់ merge strategy លំនាំដើមរបស់ Git។
             ឥឡូវក្រាហ្វបង្ហាញបន្ទាត់ទាំងពីរជួបគ្នា ហើយបន្ទាត់ <code>Merge:</code>{' '}
             បង្ហាញ parents ទាំងពីរ៖
           </p>
           <pre>
-            <code>{`$ git log --oneline --graph -5
-*   6d0c110 (HEAD -> main) Merge branch 'feature/about-page'
+            <code>{`$ git log --oneline --graph -6
+*   e3cce45 (HEAD -> main) Merge branch 'feature/about-page'
 |\\
-| * bfa4ab0 (feature/about-page) Add about page
-* | 8205fe2 List the pages in README
+| * 8d7706c (feature/about-page) Add about page
+* | c1b2f33 (feature/contact-page) Add contact page
+* | 3485f0c Add a navigation menu
 |/
-* 8c320ce Add contact page
-* f1536d1 Fix README wording
+* 2aad478 Fix README wording
+* 008c37c (tag: v1.0.0) Add changelog
 
 $ git log -1
-commit 6d0c11030cdfa7ecad756259a37fea67ca0af40a (HEAD -> main)
-Merge: 8205fe2 bfa4ab0
+commit e3cce45d5e8b7f58b71104ffb53539bc451761ad (HEAD -> main)
+Merge: c1b2f33 8d7706c
 Author: Your Name <you@example.com>
-Date:   Tue Oct 6 09:30:00 2026 +0700
+Date:   Tue Oct 6 09:00:00 2026 +0700
 
     Merge branch 'feature/about-page'`}</code>
           </pre>
@@ -3437,21 +3545,21 @@ Date:   Tue Oct 6 09:30:00 2026 +0700
             ណាខ្លះជាក្រុមតែមួយ ហើយ feature ទាំងមូលអាចត្រូវបាន undo ក្នុងជំហានតែមួយ។{' '}
             <code>--no-ff</code> (no fast-forward) បង្កើត merge commit
             សូម្បីតែពេលដែល fast-forward អាចធ្វើបានក៏ដោយ។ នៅទីនេះ{' '}
-            <code>fix/readme-pages</code> មាន commit មួយដែលបន្ថែមទំព័រ About ទៅក្នុង
+            <code>fix/readme-pages</code> មាន commit មួយដែលរាយឈ្មោះទំព័រទាំងអស់នៅក្នុង
             README ហើយ <code>main</code> មិនបានផ្លាស់ទីទេ៖
           </p>
           <pre>
             <code>{`$ git merge --no-ff fix/readme-pages
 Merge made by the 'ort' strategy.
- README.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
 $ git log --oneline --graph -3
-*   b1c4be4 (HEAD -> main) Merge branch 'fix/readme-pages'
+*   b27bc10 (HEAD -> main) Merge branch 'fix/readme-pages'
 |\\
-| * eeec933 (fix/readme-pages) Add the about page to the README list
+| * f59d33a (fix/readme-pages) List all pages in README
 |/
-*   6d0c110 Merge branch 'feature/about-page'
+*   e3cce45 Merge branch 'feature/about-page'
 |\\`}</code>
           </pre>
           <p>
@@ -3474,9 +3582,9 @@ $ git log --oneline --graph -3
 * main
 
 $ git branch -d feature/contact-page feature/about-page fix/readme-pages
-Deleted branch feature/contact-page (was 8c320ce).
-Deleted branch feature/about-page (was bfa4ab0).
-Deleted branch fix/readme-pages (was eeec933).`}</code>
+Deleted branch feature/contact-page (was c1b2f33).
+Deleted branch feature/about-page (was 8d7706c).
+Deleted branch fix/readme-pages (was f59d33a).`}</code>
           </pre>
 
           <h2>6. Merge conflict ដំបូងរបស់អ្នក</h2>
@@ -3484,24 +3592,28 @@ Deleted branch fix/readme-pages (was eeec933).`}</code>
             Git ផ្សំការផ្លាស់ប្ដូរដោយស្វ័យប្រវត្តិ ដរាបណាវាប៉ះបន្ទាត់ខុសៗគ្នា។ ពេល
             branches ទាំងពីរកែបន្ទាត់ដដែល Git មិនអាចដឹងថាអ្នកចង់បាន version ណាទេ
             ដូច្នេះវាឈប់ដោយមាន <strong>conflict</strong>។ ឧទាហរណ៍ នៅលើ{' '}
-            <code>feature/new-colors</code> ចំណងជើងត្រូវបានប្ដូរទៅ{' '}
-            <code>darkgreen</code> ចំណែកនៅលើ <code>main</code> វាត្រូវបានប្ដូរទៅ{' '}
-            <code>crimson</code>៖
+            <code>feature/new-font</code> font ត្រូវបានប្ដូរទៅ{' '}
+            <code>system-ui, sans-serif</code> ចំណែកនៅលើ <code>main</code>{' '}
+            វាត្រូវបានប្ដូរទៅ <code>Georgia, serif</code>៖
           </p>
           <pre>
-            <code>{`$ git merge feature/new-colors
+            <code>{`$ git merge feature/new-font
 Auto-merging style.css
 CONFLICT (content): Merge conflict in style.css
 Automatic merge failed; fix conflicts and then commit the result.
 
 $ cat style.css
-body { font-family: sans-serif; }
+body {
 <<<<<<< HEAD
-h1 { color: crimson; }
+  font-family: Georgia, serif;
 =======
-h1 { color: darkgreen; }
->>>>>>> feature/new-colors
-footer { color: gray; }`}</code>
+  font-family: system-ui, sans-serif;
+>>>>>>> feature/new-font
+  margin: 2rem;
+}
+nav a {
+  margin-right: 1rem;
+}`}</code>
           </pre>
           <p>
             ចន្លោះ <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> និង{' '}
@@ -3521,10 +3633,10 @@ footer { color: gray; }`}</code>
             </li>
           </ul>
           <pre>
-            <code>{`# keep the green heading and delete the marker lines, then:
+            <code>{`# keep the system font and delete the marker lines, then:
 $ git add style.css
 $ git commit
-[main cc007da] Merge branch 'feature/new-colors'`}</code>
+[main d75dfc0] Merge branch 'feature/new-font'`}</code>
           </pre>
           <div className="doc__note">
             ខណៈពេល merge កំពុងដំណើរការ <code>git status</code> ប្រាប់អ្នកពីរឿងនេះ
@@ -4322,14 +4434,16 @@ git fetch --prune`}</code>
           <pre>
             <code>{`$ git diff --staged
 diff --git a/style.css b/style.css
-index e22f0a5..e30b0e6 100644
+index cb08e85..09fc4a4 100644
 --- a/style.css
 +++ b/style.css
-@@ -1,3 +1,4 @@
- body { font-family: sans-serif; }
- h1 { color: darkgreen; }
- footer { color: gray; }
-+nav a { margin-right: 1rem; }`}</code>
+@@ -5,3 +5,6 @@ body {
+ nav a {
+   margin-right: 1rem;
+ }
++footer {
++  color: gray;
++}`}</code>
           </pre>
           <p>
             This last look is where you catch leftover debug code, files you did
@@ -4512,7 +4626,7 @@ git push origin v1.1.0`}</code>
           </pre>
           <p>
             A tag gives a release a permanent name you can compare against (
-            <code>git diff v1.0 v1.1.0</code>), go back to, and build a GitHub
+            <code>git diff v1.0.0 v1.1.0</code>), go back to, and build a GitHub
             release from. Tags are covered in{' '}
             <Link to="/docs/git-tagging">Git Tagging</Link>.
           </p>
@@ -4646,14 +4760,16 @@ git push origin v1.1.0`}</code>
           <pre>
             <code>{`$ git diff --staged
 diff --git a/style.css b/style.css
-index e22f0a5..e30b0e6 100644
+index cb08e85..09fc4a4 100644
 --- a/style.css
 +++ b/style.css
-@@ -1,3 +1,4 @@
- body { font-family: sans-serif; }
- h1 { color: darkgreen; }
- footer { color: gray; }
-+nav a { margin-right: 1rem; }`}</code>
+@@ -5,3 +5,6 @@ body {
+ nav a {
+   margin-right: 1rem;
+ }
++footer {
++  color: gray;
++}`}</code>
           </pre>
           <p>
             ការមើលចុងក្រោយនេះជាកន្លែងដែលអ្នកចាប់បានកូដ debug ដែលនៅសល់ files
@@ -4836,7 +4952,7 @@ git push origin v1.1.0`}</code>
           </pre>
           <p>
             Tag ផ្ដល់ឱ្យ release មួយនូវឈ្មោះអចិន្ត្រៃយ៍ ដែលអ្នកអាចប្រៀបធៀបជាមួយ (
-            <code>git diff v1.0 v1.1.0</code>) ត្រឡប់ទៅវិញ និងបង្កើត GitHub release
+            <code>git diff v1.0.0 v1.1.0</code>) ត្រឡប់ទៅវិញ និងបង្កើត GitHub release
             ពីវាបាន។ Tags ត្រូវបានពន្យល់នៅក្នុង{' '}
             <Link to="/docs/git-tagging">Git Tagging</Link>។
           </p>
@@ -4938,6 +5054,888 @@ git push origin v1.1.0`}</code>
                   rel="noopener noreferrer"
                 >
                   GitHub Docs: Removing sensitive data from a repository
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+    },
+  },
+  {
+    id: 'git-tut-17',
+    slug: 'git-glossary',
+    title: { en: 'Git Glossary', km: 'វចនានុក្រមពាក្យ Git' },
+    categoryId: 'git-tutorial',
+    body: {
+      en: (
+        <>
+          <p className="doc__lede">
+            A quick reference for the words used throughout this tutorial,
+            grouped by topic. Where a lesson explains a term in depth, the term
+            links to it.
+          </p>
+          <div className="doc__note">
+            Git ships with its own glossary: run <code>git help glossary</code>,
+            or read it online at{' '}
+            <a
+              href="https://git-scm.com/docs/gitglossary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              git-scm.com/docs/gitglossary
+            </a>
+            .
+          </div>
+
+          <h2>1. Basics</h2>
+          <div className="doc__table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Term</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><Link to="/docs/git-intro">Repository (repo)</Link></td>
+                  <td>
+                    A project folder whose whole history Git tracks. The history
+                    lives in a hidden <code>.git</code> folder inside it.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-get-started">Working tree</Link></td>
+                  <td>
+                    The files you see and edit on disk: one checked-out version
+                    of the project.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-staging">Staging area (index)</Link></td>
+                  <td>
+                    The set of changes that will go into the next commit. You
+                    add to it with <code>git add</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-commit">Commit</Link></td>
+                  <td>
+                    A saved snapshot of the staged files, with an author, a
+                    date, a message and a link to the commit before it.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-history">Commit hash</Link></td>
+                  <td>
+                    The unique 40-character ID of a commit. The first seven
+                    characters, such as <code>3485f0c</code>, are usually
+                    enough.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-new-files">Tracked / untracked</Link></td>
+                  <td>
+                    A tracked file is one Git already knows about. An untracked
+                    file is new; Git leaves it out of commits until you{' '}
+                    <code>git add</code> it.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-gitignore">.gitignore</Link></td>
+                  <td>
+                    A file of patterns for files Git should never track, such as{' '}
+                    <code>.env</code> or <code>node_modules/</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-branch">HEAD</Link></td>
+                  <td>
+                    A pointer to the commit you have checked out, usually by way
+                    of the current branch.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-history">Diff</Link></td>
+                  <td>
+                    The line-by-line difference between two versions. Lines
+                    starting with <code>+</code> were added and lines starting
+                    with <code>-</code> were removed.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2. Branching and merging</h2>
+          <div className="doc__table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Term</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><Link to="/docs/git-branch">Branch</Link></td>
+                  <td>
+                    A movable name that points to a commit and moves forward with
+                    every new commit made on it.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-config">Default branch</Link></td>
+                  <td>
+                    The branch a new repository starts on, usually{' '}
+                    <code>main</code>. Git&rsquo;s built-in default is still{' '}
+                    <code>master</code>; change it with{' '}
+                    <code>init.defaultBranch</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-merge">Merge</Link></td>
+                  <td>Combining the work of one branch into another.</td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-merge">Fast-forward</Link></td>
+                  <td>
+                    A merge in which the current branch simply moves forward to
+                    the other branch&rsquo;s commit, because it has no new
+                    commits of its own.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-merge">Merge commit</Link></td>
+                  <td>
+                    A commit with two parents that records the result of a
+                    three-way merge.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-merge-conflicts">Merge conflict</Link></td>
+                  <td>
+                    What happens when two branches changed the same lines: Git
+                    stops and lets you decide the result.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Detached HEAD</td>
+                  <td>
+                    HEAD points straight at a commit instead of a branch, for
+                    example after checking out a tag. Create a branch before
+                    committing there, or the new commits are easy to lose.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3. Remotes and collaboration</h2>
+          <div className="doc__table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Term</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><Link to="/docs/github-set-remote">Remote</Link></td>
+                  <td>
+                    A named link to another copy of the repository, usually on
+                    GitHub.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/github-set-remote">origin</Link></td>
+                  <td>
+                    The usual name of the main remote: the one you cloned from,
+                    or the first one you added.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-clone-from-github">Clone</Link></td>
+                  <td>
+                    Copy a whole remote repository, with its full history, to
+                    your computer.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-pull-from-github">Fetch</Link></td>
+                  <td>
+                    Download new commits and branches from a remote without
+                    changing your own branches or files.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-pull-from-github">Pull</Link></td>
+                  <td>
+                    Fetch, then integrate the remote changes into your current
+                    branch by merging or rebasing.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-push-to-github">Push</Link></td>
+                  <td>Upload your local commits to a branch on a remote.</td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-push-branch-to-github">Upstream branch</Link></td>
+                  <td>
+                    The remote branch your local branch is linked to, set with{' '}
+                    <code>git push -u</code>. Plain <code>git push</code> and{' '}
+                    <code>git pull</code> use it.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <Link to="/docs/git-pull-branch-from-github">
+                      Remote-tracking branch
+                    </Link>
+                  </td>
+                  <td>
+                    Your local, read-only record of a branch on a remote, such as{' '}
+                    <code>origin/main</code>. Fetching updates it.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/github-fork">Fork</Link></td>
+                  <td>
+                    Your own copy of someone else&rsquo;s repository on GitHub,
+                    used to propose changes to it.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/github-send-pull-request">Pull request</Link></td>
+                  <td>
+                    A request on GitHub to merge one branch into another, with
+                    room for review, discussion and automated checks.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-what-is-ssh">SSH key</Link></td>
+                  <td>
+                    A key pair that lets Git prove who you are to GitHub without
+                    a password. You add the public half to your account.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>4. History and undo</h2>
+          <div className="doc__table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Term</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><Link to="/docs/git-history">Log</Link></td>
+                  <td>
+                    The list of commits, newest first, shown by{' '}
+                    <code>git log</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-tagging">Tag</Link></td>
+                  <td>
+                    A permanent name for one commit, usually a release such as{' '}
+                    <code>v1.0.0</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-stash">Stash</Link></td>
+                  <td>
+                    A saved set of uncommitted changes that you can put back
+                    later.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-history">Blame</Link></td>
+                  <td>
+                    Shows, for each line of a file, the last commit that changed
+                    it.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-revert">Revert</Link></td>
+                  <td>
+                    A new commit that undoes an earlier one without rewriting
+                    history, so it is safe on shared branches.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-reset">Reset</Link></td>
+                  <td>
+                    Moves the current branch to another commit and, depending on
+                    the mode, also changes the staging area and working tree.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-amend">Amend</Link></td>
+                  <td>
+                    Replace the most recent commit with a corrected one, for
+                    example to fix its message.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-rebase">Rebase</Link></td>
+                  <td>
+                    Replay commits on top of a different base commit. History
+                    becomes a straight line, and the replayed commits get new
+                    IDs.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-reflog">Reflog</Link></td>
+                  <td>
+                    A local record of where HEAD and your branches have pointed
+                    recently; the first place to look for lost commits.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>5. Advanced</h2>
+          <div className="doc__table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Term</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><Link to="/docs/git-cherry-pick-patch">Cherry-pick</Link></td>
+                  <td>
+                    Copy the changes of one commit onto the current branch as a
+                    new commit.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-hooks">Hook</Link></td>
+                  <td>
+                    A script that Git runs automatically at a certain moment,
+                    such as just before a commit is made.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-submodules">Submodule</Link></td>
+                  <td>
+                    A repository placed inside another repository and pinned to a
+                    specific commit.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-lfs">Git LFS</Link></td>
+                  <td>
+                    An extension that keeps large files, such as videos or
+                    design files, outside the normal history and stores small
+                    pointer files in the repository instead.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-gitattributes">.gitattributes</Link></td>
+                  <td>
+                    A file that sets options per path, such as line endings, how
+                    files are diffed, or which files Git LFS handles.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-signing">Signed commit</Link></td>
+                  <td>
+                    A commit carrying a cryptographic signature, made with a GPG
+                    or SSH key, that proves who created it.
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-ci-cd">CI/CD</Link></td>
+                  <td>
+                    Automation that builds and tests every push (continuous
+                    integration) and can release or deploy it (continuous
+                    delivery or deployment).
+                  </td>
+                </tr>
+                <tr>
+                  <td>Bare repository</td>
+                  <td>
+                    A repository with no working tree, only the Git data. Git
+                    servers store repositories this way.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Summary</h2>
+          <p>
+            If you are just starting, make sure you can explain these ten terms
+            in your own words: repository, working tree, staging area, commit,
+            branch, HEAD, merge, remote, push and pull. Everything else in Git
+            builds on them.
+          </p>
+
+          <div className="doc__refs">
+            <h2>Official references</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://git-scm.com/docs/gitglossary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  gitglossary: the official Git glossary
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://git-scm.com/book"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Pro Git book
+                </a>
+              </li>
+            </ul>
+          </div>
+        </>
+      ),
+      km: (
+        <>
+          <p className="doc__lede">
+            ឯកសារយោងរហ័សសម្រាប់ពាក្យដែលប្រើនៅទូទាំងមេរៀននេះ ដោយដាក់ជាក្រុមតាមប្រធានបទ។
+            ពាក្យណាដែលមានមេរៀនពន្យល់លម្អិត ពាក្យនោះមាន link ទៅមេរៀននោះ។
+          </p>
+          <div className="doc__note">
+            Git មានវចនានុក្រមផ្ទាល់ខ្លួនមកជាមួយស្រាប់៖ រត់ <code>git help glossary</code>{' '}
+            ឬអានវានៅលើអ៊ីនធឺណិតនៅ{' '}
+            <a
+              href="https://git-scm.com/docs/gitglossary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              git-scm.com/docs/gitglossary
+            </a>
+            ។
+          </div>
+
+          <h2>1. មូលដ្ឋានគ្រឹះ</h2>
+          <div className="doc__table">
+            <table>
+              <thead>
+                <tr>
+                  <th>ពាក្យ</th>
+                  <th>អត្ថន័យ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><Link to="/docs/git-intro">Repository (repo)</Link></td>
+                  <td>
+                    Folder របស់ project ដែល Git តាមដាន history ទាំងមូលរបស់វា។ History
+                    នោះស្ថិតនៅក្នុង folder លាក់ <code>.git</code> នៅខាងក្នុងវា។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-get-started">Working tree</Link></td>
+                  <td>
+                    Files ដែលអ្នកមើលឃើញ និងកែនៅលើ disk ពោលគឺ version មួយរបស់ project
+                    ដែលបាន checkout។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-staging">Staging area (index)</Link></td>
+                  <td>
+                    សំណុំការផ្លាស់ប្ដូរដែលនឹងចូលទៅក្នុង commit បន្ទាប់។
+                    អ្នកបន្ថែមទៅវាដោយ <code>git add</code>។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-commit">Commit</Link></td>
+                  <td>
+                    Snapshot ដែលបានរក្សាទុកនៃ files ដែលបាន stage ដោយមានអ្នកនិពន្ធ
+                    កាលបរិច្ឆេទ សារ និងតំណភ្ជាប់ទៅ commit មុនវា។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-history">Commit hash</Link></td>
+                  <td>
+                    ID តែមួយគត់ដែលមាន 40 តួអក្សររបស់ commit មួយ។ តួអក្សរប្រាំពីរដំបូង
+                    ដូចជា <code>3485f0c</code> ជាធម្មតាគ្រប់គ្រាន់ហើយ។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-new-files">Tracked / untracked</Link></td>
+                  <td>
+                    Tracked file គឺជា file ដែល Git ស្គាល់រួចហើយ។ Untracked file
+                    គឺជា file ថ្មី ដែល Git មិនដាក់ក្នុង commits ទេ រហូតដល់អ្នក{' '}
+                    <code>git add</code> វា។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-gitignore">.gitignore</Link></td>
+                  <td>
+                    File មួយដែលមាន patterns សម្រាប់ files ដែល Git មិនគួរ track
+                    ដូចជា <code>.env</code> ឬ <code>node_modules/</code>។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-branch">HEAD</Link></td>
+                  <td>
+                    Pointer ទៅកាន់ commit ដែលអ្នកបាន checkout ជាធម្មតាតាមរយៈ branch
+                    បច្ចុប្បន្ន។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-history">Diff</Link></td>
+                  <td>
+                    ភាពខុសគ្នាម្ដងមួយបន្ទាត់រវាង versions ពីរ។ បន្ទាត់ដែលចាប់ផ្ដើមដោយ{' '}
+                    <code>+</code> ត្រូវបានបន្ថែម ហើយបន្ទាត់ដែលចាប់ផ្ដើមដោយ{' '}
+                    <code>-</code> ត្រូវបានលុប។
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>2. Branching និង merging</h2>
+          <div className="doc__table">
+            <table>
+              <thead>
+                <tr>
+                  <th>ពាក្យ</th>
+                  <th>អត្ថន័យ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><Link to="/docs/git-branch">Branch</Link></td>
+                  <td>
+                    ឈ្មោះដែលអាចផ្លាស់ទីបាន ដែលចង្អុលទៅ commit មួយ
+                    ហើយរំកិលទៅមុខរាល់ពេលមាន commit ថ្មីលើវា។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-config">Default branch</Link></td>
+                  <td>
+                    Branch ដែល repository ថ្មីចាប់ផ្ដើម ជាធម្មតាគឺ <code>main</code>។
+                    លំនាំដើមដែលមានស្រាប់ក្នុង Git នៅតែជា <code>master</code>{' '}
+                    ហើយអ្នកអាចប្ដូរវាដោយ <code>init.defaultBranch</code>។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-merge">Merge</Link></td>
+                  <td>ការផ្សំការងាររបស់ branch មួយចូលទៅក្នុង branch មួយទៀត។</td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-merge">Fast-forward</Link></td>
+                  <td>
+                    Merge ដែល branch បច្ចុប្បន្នគ្រាន់តែរំកិលទៅមុខដល់ commit របស់
+                    branch ម្ខាងទៀត ព្រោះវាគ្មាន commits ថ្មីផ្ទាល់ខ្លួន។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-merge">Merge commit</Link></td>
+                  <td>
+                    Commit ដែលមាន parents ពីរ ដែលកត់ត្រាលទ្ធផលនៃ three-way merge។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-merge-conflicts">Merge conflict</Link></td>
+                  <td>
+                    អ្វីដែលកើតឡើងនៅពេល branches ពីរកែបន្ទាត់ដដែល៖ Git ឈប់
+                    ហើយឱ្យអ្នកសម្រេចលទ្ធផល។
+                  </td>
+                </tr>
+                <tr>
+                  <td>Detached HEAD</td>
+                  <td>
+                    HEAD ចង្អុលដោយផ្ទាល់ទៅ commit មួយ ជំនួសឱ្យ branch
+                    ឧទាហរណ៍ក្រោយពេល checkout tag មួយ។ សូមបង្កើត branch មុនពេល commit
+                    នៅទីនោះ បើមិនដូច្នោះទេ commits ថ្មីងាយនឹងបាត់។
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3. Remotes និងការសហការ</h2>
+          <div className="doc__table">
+            <table>
+              <thead>
+                <tr>
+                  <th>ពាក្យ</th>
+                  <th>អត្ថន័យ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><Link to="/docs/github-set-remote">Remote</Link></td>
+                  <td>
+                    តំណភ្ជាប់ដែលមានឈ្មោះទៅកាន់ច្បាប់ចម្លងមួយទៀតរបស់ repository
+                    ជាធម្មតានៅលើ GitHub។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/github-set-remote">origin</Link></td>
+                  <td>
+                    ឈ្មោះធម្មតារបស់ remote ចម្បង៖ remote ដែលអ្នកបាន clone មក
+                    ឬ remote ដំបូងដែលអ្នកបានបន្ថែម។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-clone-from-github">Clone</Link></td>
+                  <td>
+                    ចម្លង remote repository ទាំងមូល រួមទាំង history ពេញលេញរបស់វា
+                    មកកុំព្យូទ័ររបស់អ្នក។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-pull-from-github">Fetch</Link></td>
+                  <td>
+                    ទាញយក commits និង branches ថ្មីពី remote ដោយមិនផ្លាស់ប្ដូរ
+                    branches ឬ files របស់អ្នកផ្ទាល់។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-pull-from-github">Pull</Link></td>
+                  <td>
+                    Fetch រួចបញ្ចូលការផ្លាស់ប្ដូរពី remote ទៅក្នុង branch
+                    បច្ចុប្បន្នរបស់អ្នក ដោយ merge ឬ rebase។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-push-to-github">Push</Link></td>
+                  <td>បង្ហោះ local commits របស់អ្នកទៅ branch មួយនៅលើ remote។</td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-push-branch-to-github">Upstream branch</Link></td>
+                  <td>
+                    Remote branch ដែល local branch របស់អ្នកភ្ជាប់ទៅ ដែលកំណត់ដោយ{' '}
+                    <code>git push -u</code>។ <code>git push</code> និង{' '}
+                    <code>git pull</code> ធម្មតាប្រើវា។
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <Link to="/docs/git-pull-branch-from-github">
+                      Remote-tracking branch
+                    </Link>
+                  </td>
+                  <td>
+                    កំណត់ត្រាសម្រាប់តែអាន នៅលើម៉ាស៊ីនរបស់អ្នក នៃ branch មួយនៅលើ remote
+                    ដូចជា <code>origin/main</code>។ ការ fetch ធ្វើបច្ចុប្បន្នភាពវា។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/github-fork">Fork</Link></td>
+                  <td>
+                    ច្បាប់ចម្លងផ្ទាល់ខ្លួនរបស់អ្នកនៃ repository របស់អ្នកដទៃនៅលើ GitHub
+                    ដែលប្រើដើម្បីស្នើការផ្លាស់ប្ដូរទៅវា។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/github-send-pull-request">Pull request</Link></td>
+                  <td>
+                    សំណើនៅលើ GitHub ដើម្បី merge branch មួយចូល branch មួយទៀត
+                    ដោយមានកន្លែងសម្រាប់ review ការពិភាក្សា និងការត្រួតពិនិត្យស្វ័យប្រវត្តិ។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-what-is-ssh">SSH key</Link></td>
+                  <td>
+                    គូ key មួយដែលអនុញ្ញាតឱ្យ Git បញ្ជាក់អត្តសញ្ញាណរបស់អ្នកទៅ GitHub
+                    ដោយគ្មាន password។ អ្នកបន្ថែមពាក់កណ្ដាល public ទៅក្នុង account
+                    របស់អ្នក។
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>4. History និងការ undo</h2>
+          <div className="doc__table">
+            <table>
+              <thead>
+                <tr>
+                  <th>ពាក្យ</th>
+                  <th>អត្ថន័យ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><Link to="/docs/git-history">Log</Link></td>
+                  <td>
+                    បញ្ជី commits ដោយ commit ថ្មីបំផុតនៅខាងលើ ដែលបង្ហាញដោយ{' '}
+                    <code>git log</code>។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-tagging">Tag</Link></td>
+                  <td>
+                    ឈ្មោះអចិន្ត្រៃយ៍សម្រាប់ commit មួយ ជាធម្មតាជា release ដូចជា{' '}
+                    <code>v1.0.0</code>។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-stash">Stash</Link></td>
+                  <td>
+                    សំណុំការផ្លាស់ប្ដូរដែលមិនទាន់ commit ដែលបានរក្សាទុក
+                    ហើយអ្នកអាចដាក់វាមកវិញនៅពេលក្រោយ។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-history">Blame</Link></td>
+                  <td>បង្ហាញ commit ចុងក្រោយដែលបានកែបន្ទាត់នីមួយៗនៃ file មួយ។</td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-revert">Revert</Link></td>
+                  <td>
+                    Commit ថ្មីមួយដែល undo commit មុន ដោយមិនសរសេរ history ឡើងវិញ
+                    ដូច្នេះវាមានសុវត្ថិភាពលើ shared branches។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-reset">Reset</Link></td>
+                  <td>
+                    រំកិល branch បច្ចុប្បន្នទៅ commit ផ្សេង ហើយអាស្រ័យលើ mode
+                    វាក៏ផ្លាស់ប្ដូរ staging area និង working tree ផងដែរ។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-amend">Amend</Link></td>
+                  <td>
+                    ជំនួស commit ចុងក្រោយបំផុតដោយ commit ដែលបានកែតម្រូវ
+                    ឧទាហរណ៍ដើម្បីកែសាររបស់វា។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-rebase">Rebase</Link></td>
+                  <td>
+                    ដាក់ commits ឡើងវិញនៅលើ base commit ផ្សេង។ History
+                    ក្លាយជាបន្ទាត់ត្រង់ ហើយ commits ដែលត្រូវបានដាក់ឡើងវិញទទួលបាន IDs
+                    ថ្មី។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-reflog">Reflog</Link></td>
+                  <td>
+                    កំណត់ត្រានៅលើម៉ាស៊ីនរបស់អ្នក អំពីកន្លែងដែល HEAD និង branches
+                    របស់អ្នកបានចង្អុលថ្មីៗនេះ ដែលជាកន្លែងដំបូងត្រូវរកមើល commits
+                    ដែលបាត់។
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>5. ប្រធានបទកម្រិតខ្ពស់</h2>
+          <div className="doc__table">
+            <table>
+              <thead>
+                <tr>
+                  <th>ពាក្យ</th>
+                  <th>អត្ថន័យ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><Link to="/docs/git-cherry-pick-patch">Cherry-pick</Link></td>
+                  <td>
+                    ចម្លងការផ្លាស់ប្ដូររបស់ commit មួយមកដាក់លើ branch បច្ចុប្បន្ន
+                    ជា commit ថ្មី។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-hooks">Hook</Link></td>
+                  <td>
+                    Script ដែល Git ដំណើរការដោយស្វ័យប្រវត្តិនៅពេលជាក់លាក់មួយ
+                    ដូចជាមុនពេល commit ត្រូវបានបង្កើត។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-submodules">Submodule</Link></td>
+                  <td>
+                    Repository មួយដែលដាក់នៅខាងក្នុង repository មួយទៀត
+                    ហើយភ្ជាប់ទៅនឹង commit ជាក់លាក់មួយ។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-lfs">Git LFS</Link></td>
+                  <td>
+                    Extension ដែលរក្សាទុក files ធំៗ ដូចជាវីដេអូ ឬ design files
+                    នៅខាងក្រៅ history ធម្មតា ហើយទុកតែ pointer files តូចៗនៅក្នុង
+                    repository ជំនួសវិញ។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-gitattributes">.gitattributes</Link></td>
+                  <td>
+                    File ដែលកំណត់ options តាម path ដូចជា line endings របៀប diff
+                    files ឬ files ណាដែល Git LFS គ្រប់គ្រង។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-signing">Signed commit</Link></td>
+                  <td>
+                    Commit ដែលមានហត្ថលេខាគ្រីបតូ (cryptographic signature)
+                    បង្កើតដោយ GPG key ឬ SSH key ដែលបញ្ជាក់ថានរណាជាអ្នកបង្កើតវា។
+                  </td>
+                </tr>
+                <tr>
+                  <td><Link to="/docs/git-ci-cd">CI/CD</Link></td>
+                  <td>
+                    ស្វ័យប្រវត្តិកម្មដែល build និង test រាល់ការ push (continuous
+                    integration) ហើយអាចចេញផ្សាយ ឬ deploy វា (continuous delivery
+                    ឬ deployment)។
+                  </td>
+                </tr>
+                <tr>
+                  <td>Bare repository</td>
+                  <td>
+                    Repository ដែលគ្មាន working tree មានតែទិន្នន័យ Git ប៉ុណ្ណោះ។ Git
+                    servers រក្សាទុក repositories តាមរបៀបនេះ។
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>សេចក្ដីសង្ខេប</h2>
+          <p>
+            បើអ្នកទើបតែចាប់ផ្ដើម សូមប្រាកដថាអ្នកអាចពន្យល់ពាក្យទាំងដប់នេះ
+            ដោយពាក្យសម្ដីរបស់អ្នកផ្ទាល់៖ repository, working tree, staging area,
+            commit, branch, HEAD, merge, remote, push និង pull។ អ្វីៗផ្សេងទៀតនៅក្នុង
+            Git សុទ្ធតែសាងសង់លើពាក្យទាំងនេះ។
+          </p>
+
+          <div className="doc__refs">
+            <h2>ឯកសារយោងផ្លូវការ</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://git-scm.com/docs/gitglossary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  gitglossary៖ វចនានុក្រមផ្លូវការរបស់ Git
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://git-scm.com/book"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  សៀវភៅ Pro Git
                 </a>
               </li>
             </ul>

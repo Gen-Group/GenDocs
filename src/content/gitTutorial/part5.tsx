@@ -18,13 +18,13 @@ After:   A---B---C---D---D'   main
 
 D  = Change heading color to red
 D' = Revert "Change heading color to red"`,
-  latest: `git log --oneline
+  latest: `$ git log --oneline
 168f3e4 (HEAD -> main) Change heading color to red
 5045606 Add README
 f08ad13 Add stylesheet
 34c8d62 Add homepage
 
-git revert HEAD`,
+$ git revert HEAD`,
   message: `Revert "Change heading color to red"
 
 This reverts commit 168f3e4a61c603574a67ac92ca0dccdfae7f5e7a.`,
@@ -32,11 +32,11 @@ This reverts commit 168f3e4a61c603574a67ac92ca0dccdfae7f5e7a.`,
  Date: Tue Nov 3 10:00:00 2026 +0700
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-git log --oneline -3
+$ git log --oneline -3
 65a4a1b (HEAD -> main) Revert "Change heading color to red"
 168f3e4 Change heading color to red
 5045606 Add README`,
-  specific: `git log --oneline
+  specific: `$ git log --oneline
 2ae0403 (HEAD -> main) Add about page
 98468b2 Change heading color to red
 e266f71 Add contact page
@@ -44,12 +44,12 @@ e266f71 Add contact page
 f08ad13 Add stylesheet
 34c8d62 Add homepage
 
-git revert --no-edit e266f71
+$ git revert --no-edit e266f71
 [main 7f06453] Revert "Add contact page"
  Date: Tue Nov 3 10:00:00 2026 +0700
  1 file changed, 7 deletions(-)
  delete mode 100644 contact.html`,
-  range: `git revert --no-edit HEAD~2..HEAD
+  range: `$ git revert --no-edit HEAD~2..HEAD
 [main 8d365dd] Revert "Add about page"
  Date: Tue Nov 3 10:00:00 2026 +0700
  1 file changed, 1 deletion(-)
@@ -57,14 +57,14 @@ git revert --no-edit e266f71
 [main 598f7e9] Revert "Change heading color to red"
  Date: Tue Nov 3 10:00:00 2026 +0700
  1 file changed, 1 insertion(+), 1 deletion(-)`,
-  noCommit: `git revert --no-commit HEAD~3..HEAD
-git status --short
+  noCommit: `$ git revert --no-commit HEAD~3..HEAD
+$ git status --short
 D  about.html
 D  contact.html
 M  style.css
 
-git commit -m "Remove contact page, red headings and about page"`,
-  merge: `git log --oneline --graph -4
+$ git commit -m "Remove contact page, red headings and about page"`,
+  merge: `$ git log --oneline --graph -4
 *   3bb4223 (HEAD -> main) Merge branch 'feature/contact-form'
 |\\
 | * 420f393 (feature/contact-form) Add contact form
@@ -72,20 +72,20 @@ git commit -m "Remove contact page, red headings and about page"`,
 |/
 * 2ae0403 Add about page
 
-git revert --no-edit 3bb4223
+$ git revert --no-edit 3bb4223
 error: commit 3bb4223cf1e9f57e055a241afd01c290b4082eea is a merge but no -m option was given.
 fatal: revert failed
 
-git revert -m 1 --no-edit 3bb4223
+$ git revert -m 1 --no-edit 3bb4223
 [main a411783] Revert "Merge branch 'feature/contact-form'"
  Date: Tue Nov 3 10:00:00 2026 +0700
  1 file changed, 3 deletions(-)
  delete mode 100644 form.html`,
-  conflict: `git log --oneline -2
+  conflict: `$ git log --oneline -2
 3a22240 (HEAD -> main) Change heading color to green
 168f3e4 Change heading color to red
 
-git revert --no-edit HEAD~1
+$ git revert --no-edit HEAD~1
 Auto-merging style.css
 CONFLICT (content): Merge conflict in style.css
 error: could not revert 168f3e4... Change heading color to red
@@ -574,56 +574,56 @@ After:   A---B---C       main (HEAD) points to C
 
 git reset HEAD~1 moved the branch one commit back.
 D is no longer part of main.`,
-  start: `git log --oneline
+  start: `$ git log --oneline
 c54a014 (HEAD -> main) Add contact page
 5045606 Add README
 f08ad13 Add stylesheet
 34c8d62 Add homepage`,
-  soft: `git reset --soft HEAD~1
+  soft: `$ git reset --soft HEAD~1
 
-git log --oneline -1
+$ git log --oneline -1
 5045606 (HEAD -> main) Add README
 
-git status --short
+$ git status --short
 A  contact.html
 M  index.html`,
-  mixed: `git reset HEAD~1
+  mixed: `$ git reset HEAD~1
 Unstaged changes after reset:
 M	index.html
 
-git status --short
+$ git status --short
  M index.html
 ?? contact.html`,
-  hard: `git reset --hard HEAD~1
+  hard: `$ git reset --hard HEAD~1
 HEAD is now at 5045606 Add README
 
-git status --short
+$ git status --short
 # (no output: nothing to commit, working tree clean)
 
-ls
+$ ls
 README.md  index.html  style.css`,
-  unstage: `git add .
-git status --short
+  unstage: `$ git add .
+$ git status --short
 M  README.md
 M  style.css
 
-git reset style.css
+$ git reset style.css
 Unstaged changes after reset:
 M	style.css
 
-git restore --staged README.md
-git status --short
+$ git restore --staged README.md
+$ git status --short
  M README.md
  M style.css`,
   backup: `git status
 git stash push -u -m "before reset"   # keep uncommitted work safe
 git branch backup/main                # keep the current commits safe
 git reset --hard HEAD~1`,
-  reflog: `git reflog -2
+  reflog: `$ git reflog -2
 5045606 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~1
 c54a014 HEAD@{1}: commit: Add contact page
 
-git reset --hard HEAD@{1}
+$ git reset --hard HEAD@{1}
 HEAD is now at c54a014 Add contact page`,
 }
 
@@ -988,7 +988,7 @@ const resetLesson: Doc = {
           Tutorial ចាស់ៗសរសេរ <code>git reset HEAD &lt;file&gt;</code>
           ដែលមានន័យដូចគ្នា។ Path មិនអាចប្រើជាមួយ <code>--soft</code> ឬ{' '}
           <code>--hard</code> បានទេ៖ Git ឆ្លើយតបថា{' '}
-          <code>fatal: Cannot do hard reset with paths.</code>
+          <code>fatal: Cannot do hard reset with paths.</code>។
         </p>
 
         <h2>5. ប្រើ reset ដោយសុវត្ថិភាព</h2>
@@ -1095,32 +1095,32 @@ const resetLesson: Doc = {
 /* ------------------------------------------------------------------ */
 
 const amendCode = {
-  message: `git log --oneline -2
+  message: `$ git log --oneline -2
 7b887d6 (HEAD -> main) Add contcat page
 5045606 Add README
 
-git commit --amend -m "Add contact page"
+$ git commit --amend -m "Add contact page"
 [main c1d64ec] Add contact page
  Date: Tue Nov 3 10:00:00 2026 +0700
  1 file changed, 1 insertion(+)
  create mode 100644 contact.html`,
-  forgot: `echo '.contact { padding: 1rem; }' >> style.css
-git add style.css
-git commit --amend --no-edit
+  forgot: `$ echo '.contact { padding: 1rem; }' >> style.css
+$ git add style.css
+$ git commit --amend --no-edit
 [main 1a569a4] Add contact page
  Date: Tue Nov 3 10:00:00 2026 +0700
  2 files changed, 2 insertions(+)
  create mode 100644 contact.html`,
-  author: `git log -1 --format='%an <%ae>'
+  author: `$ git log -1 --format='%an <%ae>'
 Your Name <you@work.example>
 
-git config user.email "you@example.com"
-git commit --amend --reset-author --no-edit
+$ git config user.email "you@example.com"
+$ git commit --amend --reset-author --no-edit
 [main 2ea42c6] Add contact page
  2 files changed, 2 insertions(+)
  create mode 100644 contact.html
 
-git log -1 --format='%an <%ae>'
+$ git log -1 --format='%an <%ae>'
 Your Name <you@example.com>`,
   authorFlag: `git commit --amend --no-edit --author="Your Name <you@example.com>"`,
   diagram: `Before:  A---B---C    main
@@ -1128,14 +1128,14 @@ Your Name <you@example.com>`,
 After:   A---B---C'   main
               \\
                C      old commit, now only in the reflog`,
-  reflog: `git reflog -5
+  reflog: `$ git reflog -5
 2ea42c6 (HEAD -> main) HEAD@{0}: commit (amend): Add contact page
 f92dbcb HEAD@{1}: commit (amend): Add contact page
 1a569a4 HEAD@{2}: commit (amend): Add contact page
 c1d64ec HEAD@{3}: commit (amend): Add contact page
 7b887d6 HEAD@{4}: commit: Add contcat page`,
-  rejected: `git commit --amend -m "Add phone number"
-git push
+  rejected: `$ git commit --amend -m "Add phone number"
+$ git push
 To github.com:your-username/hello-git.git
  ! [rejected]        feature/contact-page -> feature/contact-page (non-fast-forward)
 error: failed to push some refs to 'github.com:your-username/hello-git.git'
@@ -1143,10 +1143,10 @@ hint: Updates were rejected because the tip of your current branch is behind
 hint: its remote counterpart. If you want to integrate the remote changes,
 hint: use 'git pull' before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.`,
-  lease: `git push --force-with-lease
+  lease: `$ git push --force-with-lease
 To github.com:your-username/hello-git.git
  + 24521e8...1084cd9 feature/contact-page -> feature/contact-page (forced update)`,
-  stale: `git push --force-with-lease
+  stale: `$ git push --force-with-lease
 To github.com:your-username/hello-git.git
  ! [rejected]        feature/contact-page -> feature/contact-page (stale info)
 error: failed to push some refs to 'github.com:your-username/hello-git.git'`,
@@ -1564,7 +1564,7 @@ Rebase: C and D are replayed on top of E as new commits C' and D'
     A---B---E---C'---D'  feature/contact-page
             |
            main`,
-  before: `git log --oneline --graph --all
+  before: `$ git log --oneline --graph --all
 * b0db016 (feature/contact-page) Link contact page from homepage
 * c1d64ec Add contact page
 | * 708ec14 (HEAD -> main) Explain how to open the site
@@ -1572,11 +1572,11 @@ Rebase: C and D are replayed on top of E as new commits C' and D'
 * 5045606 Add README
 * f08ad13 Add stylesheet
 * 34c8d62 Add homepage`,
-  rebase: `git switch feature/contact-page
-git rebase main
+  rebase: `$ git switch feature/contact-page
+$ git rebase main
 Successfully rebased and updated refs/heads/feature/contact-page.
 
-git log --oneline --graph --all
+$ git log --oneline --graph --all
 * 7ee0d47 (HEAD -> feature/contact-page) Link contact page from homepage
 * 727d824 Add contact page
 * 708ec14 (main) Explain how to open the site
@@ -1585,7 +1585,7 @@ git log --oneline --graph --all
 * 34c8d62 Add homepage`,
   remote: `git fetch origin
 git rebase origin/main`,
-  conflict: `git rebase main
+  conflict: `$ git rebase main
 Auto-merging style.css
 CONFLICT (content): Merge conflict in style.css
 error: could not apply 220bb76... Use teal headings
@@ -1594,7 +1594,7 @@ hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
 hint: You can instead skip this commit: run "git rebase --skip".
 hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
 
-git status
+$ git status
 interactive rebase in progress; onto 2258ecc
 Last commands done (2 commands done):
    pick c1d64ec # Add contact page
@@ -1618,7 +1618,7 @@ git rebase --skip
 
 # Stop and put the branch back exactly as it was before the rebase:
 git rebase --abort`,
-  todo: `git rebase -i HEAD~3
+  todo: `$ git rebase -i HEAD~3
 
 pick 7c6433b # Add contact page
 pick f916eeb # Add emial address
@@ -1647,39 +1647,39 @@ reword f916eeb # Add emial address
 fixup 968152e # Fix email typo`,
   editedResult: `Successfully rebased and updated refs/heads/feature/contact-page.
 
-git log --oneline main..
+$ git log --oneline main..
 bcb1be7 (HEAD -> feature/contact-page) Add email address
 7c6433b Add contact page`,
-  fixup: `git log --oneline main..
+  fixup: `$ git log --oneline main..
 34c4411 (HEAD -> feature/contact-page) Add phone number
 77efa33 Add email address
 5f182fc Add contact page
 
 # The "Add contact page" commit misspelled .contact in style.css
-git add style.css
-git commit --fixup 5f182fc
+$ git add style.css
+$ git commit --fixup 5f182fc
 [feature/contact-page e8f1b6b] fixup! Add contact page
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-git rebase -i --autosquash main`,
+$ git rebase -i --autosquash main`,
   fixupTodo: `pick 5f182fc # Add contact page
 fixup e8f1b6b # fixup! Add contact page
 pick 77efa33 # Add email address
 pick 34c4411 # Add phone number`,
-  fixupResult: `git log --oneline main..
+  fixupResult: `$ git log --oneline main..
 88457dd (HEAD -> feature/contact-page) Add phone number
 bcb1be7 Add email address
 7c6433b Add contact page`,
   autosquashConfig: `git config --global rebase.autoSquash true`,
-  push: `git branch backup/contact-page      # optional safety net before a big rebase
-git rebase main
+  push: `$ git branch backup/contact-page      # optional safety net before a big rebase
+$ git rebase main
 
-git status
+$ git status
 On branch feature/contact-page
 Your branch and 'origin/feature/contact-page' have diverged,
 and have 3 and 2 different commits each, respectively.
 
-git push --force-with-lease
+$ git push --force-with-lease
 To github.com:your-username/hello-git.git
  + b0db016...7ee0d47 feature/contact-page -> feature/contact-page (forced update)`,
 }
@@ -2272,7 +2272,7 @@ const rebaseLesson: Doc = {
 /* ------------------------------------------------------------------ */
 
 const reflogCode = {
-  reflog: `git reflog
+  reflog: `$ git reflog
 708ec14 (HEAD -> main) HEAD@{0}: commit: Explain how to open the site
 5045606 HEAD@{1}: checkout: moving from feature/contact-page to main
 c1d64ec (feature/contact-page) HEAD@{2}: commit: Add contact page
@@ -2280,47 +2280,47 @@ c1d64ec (feature/contact-page) HEAD@{2}: commit: Add contact page
 5045606 HEAD@{4}: commit: Add README
 f08ad13 HEAD@{5}: commit: Add stylesheet
 34c8d62 HEAD@{6}: commit (initial): Add homepage`,
-  names: `git show -s --oneline HEAD@{2}
+  names: `$ git show -s --oneline HEAD@{2}
 c1d64ec (feature/contact-page) Add contact page
 
-git reflog --date=iso -1
+$ git reflog --date=iso -1
 708ec14 (HEAD -> main) HEAD@{2026-11-03 10:00:00 +0700}: commit: Explain how to open the site`,
-  branch: `git reflog show main
+  branch: `$ git reflog show main
 708ec14 (HEAD -> main) main@{0}: commit: Explain how to open the site
 5045606 main@{1}: commit: Add README
 f08ad13 main@{2}: commit: Add stylesheet
 34c8d62 main@{3}: commit (initial): Add homepage
 
-git reflog show feature/contact-page
+$ git reflog show feature/contact-page
 c1d64ec (feature/contact-page) feature/contact-page@{0}: commit: Add contact page
 5045606 feature/contact-page@{1}: branch: Created from HEAD`,
-  badReset: `git reset --hard HEAD~2
+  badReset: `$ git reset --hard HEAD~2
 HEAD is now at f08ad13 Add stylesheet
 
-git reflog -3
+$ git reflog -3
 f08ad13 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~2
 708ec14 HEAD@{1}: commit: Explain how to open the site
 5045606 HEAD@{2}: checkout: moving from feature/contact-page to main
 
-git reset --hard HEAD@{1}
+$ git reset --hard HEAD@{1}
 HEAD is now at 708ec14 Explain how to open the site`,
-  badRebase: `git reflog -4
+  badRebase: `$ git reflog -4
 727d824 (HEAD -> feature/contact-page) HEAD@{0}: rebase (finish): returning to refs/heads/feature/contact-page
 727d824 (HEAD -> feature/contact-page) HEAD@{1}: rebase (pick): Add contact page
 708ec14 (main) HEAD@{2}: rebase (start): checkout main
 c1d64ec HEAD@{3}: checkout: moving from main to feature/contact-page
 
-git reflog show feature/contact-page
+$ git reflog show feature/contact-page
 727d824 (HEAD -> feature/contact-page) feature/contact-page@{0}: rebase (finish): refs/heads/feature/contact-page onto 708ec14afffd4377c9987d3f56eb935fd60064b4
 c1d64ec feature/contact-page@{1}: commit: Add contact page
 5045606 feature/contact-page@{2}: branch: Created from HEAD`,
   undoRebase: `# Option 1: look first, on a separate rescue branch
-git branch rescue/contact-page c1d64ec
-git log --oneline -1 rescue/contact-page
+$ git branch rescue/contact-page c1d64ec
+$ git log --oneline -1 rescue/contact-page
 c1d64ec (rescue/contact-page) Add contact page
 
 # Option 2: move the branch straight back
-git reset --hard feature/contact-page@{1}
+$ git reset --hard feature/contact-page@{1}
 HEAD is now at c1d64ec Add contact page`,
 }
 
@@ -2762,80 +2762,80 @@ git reflog -10
 
 # Before a risky operation (rebase, reset --hard, a big merge):
 git branch backup/before-rebase`,
-  deleted: `git branch -d feature/contact-page
+  deleted: `$ git branch -d feature/contact-page
 error: the branch 'feature/contact-page' is not fully merged
 hint: If you are sure you want to delete it, run 'git branch -D feature/contact-page'
 
-git branch -D feature/contact-page
+$ git branch -D feature/contact-page
 Deleted branch feature/contact-page (was c1d64ec).
 
 # Put the branch back on the commit from that message:
-git branch feature/contact-page c1d64ec`,
-  deletedReflog: `git reflog -3
+$ git branch feature/contact-page c1d64ec`,
+  deletedReflog: `$ git reflog -3
 5045606 (HEAD -> main) HEAD@{0}: checkout: moving from feature/contact-page to main
 c1d64ec HEAD@{1}: commit: Add contact page
 5045606 (HEAD -> main) HEAD@{2}: checkout: moving from main to feature/contact-page`,
-  afterReset: `git reflog -2
+  afterReset: `$ git reflog -2
 5045606 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~1
 cdf5259 HEAD@{1}: commit: Update README
 
-git branch rescue/readme HEAD@{1}
-git log --oneline -1 rescue/readme
+$ git branch rescue/readme HEAD@{1}
+$ git log --oneline -1 rescue/readme
 cdf5259 (rescue/readme) Update README`,
   changedFile: `# Bring back style.css as it was two commits ago
-git restore --source=HEAD~2 style.css
-git status --short
+$ git restore --source=HEAD~2 style.css
+$ git status --short
  M style.css
 
 # Older equivalent, which also stages the file:
-git checkout HEAD~2 -- style.css`,
-  deletedFile: `git log --oneline --diff-filter=D -- README.md
+$ git checkout HEAD~2 -- style.css`,
+  deletedFile: `$ git log --oneline --diff-filter=D -- README.md
 47dff29 (HEAD -> main) Remove README
 
 # Restore it from the parent of that commit (~1), then commit it again
-git restore --source=47dff29~1 README.md
-git status --short
+$ git restore --source=47dff29~1 README.md
+$ git status --short
 ?? README.md
 
-git add README.md
-git commit -m "Restore README"`,
-  staged: `git add about.html
-git reset --hard
+$ git add README.md
+$ git commit -m "Restore README"`,
+  staged: `$ git add about.html
+$ git reset --hard
 HEAD is now at 5045606 Add README
 
-git fsck --lost-found
+$ git fsck --lost-found
 dangling blob 59dcc87e59d2f9c5e2b5868191187903f0e9cc34
 
-grep -l "About hello-git" .git/lost-found/other/*
+$ grep -l "About hello-git" .git/lost-found/other/*
 .git/lost-found/other/59dcc87e59d2f9c5e2b5868191187903f0e9cc34
 
-cp .git/lost-found/other/59dcc87e59d2f9c5e2b5868191187903f0e9cc34 about.html`,
-  stashHash: `git stash drop
+$ cp .git/lost-found/other/59dcc87e59d2f9c5e2b5868191187903f0e9cc34 about.html`,
+  stashHash: `$ git stash drop
 Dropped refs/stash@{0} (70a5c5b8ba874e579a0266715b404cdadc38444e)
 
-git stash apply 70a5c5b`,
-  stashFsck: `git fsck --no-reflogs
+$ git stash apply 70a5c5b`,
+  stashFsck: `$ git fsck --no-reflogs
 dangling commit 70a5c5b8ba874e579a0266715b404cdadc38444e
 
 # With many results, list only stash-like commits (stashes are merge commits):
-git fsck --no-reflogs | awk '/dangling commit/ {print $3}' | xargs git log --merges --no-walk --oneline
+$ git fsck --no-reflogs | awk '/dangling commit/ {print $3}' | xargs git log --merges --no-walk --oneline
 70a5c5b On main: WIP footer style
 
-git stash apply 70a5c5b`,
-  abort: `git merge fix/heading-color
+$ git stash apply 70a5c5b`,
+  abort: `$ git merge fix/heading-color
 Auto-merging style.css
 CONFLICT (content): Merge conflict in style.css
 Automatic merge failed; fix conflicts and then commit the result.
 
-git status
+$ git status
 On branch main
 You have unmerged paths.
   (fix conflicts and run "git commit")
   (use "git merge --abort" to abort the merge)
 ...
 
-git merge --abort
-git status
+$ git merge --abort
+$ git status
 On branch main
 nothing to commit, working tree clean`,
   cleanDryRun: `git clean -n     # list what would be deleted, delete nothing`,
@@ -3448,12 +3448,12 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 *.swp`,
-  status: `git status --short
+  status: `$ git status --short
 ?? .env.example
 ?? .gitignore
 ?? .vscode/
 
-git status --short --ignored
+$ git status --short --ignored
 ?? .env.example
 ?? .gitignore
 ?? .vscode/
@@ -3481,29 +3481,29 @@ git config --global core.excludesFile ~/.gitignore_global
 
 # Only for this repository, never committed or shared
 echo "my-notes.txt" >> .git/info/exclude`,
-  tracked: `git ls-files .env          # Git still tracks it
+  tracked: `$ git ls-files .env          # Git still tracks it
 .env
 
-git rm --cached .env
+$ git rm --cached .env
 rm '.env'
 
-echo ".env" >> .gitignore
-git add .gitignore
-git status --short
+$ echo ".env" >> .gitignore
+$ git add .gitignore
+$ git status --short
 D  .env
 M  .gitignore
 
-git commit -m "Stop tracking .env"
+$ git commit -m "Stop tracking .env"
 
 # A whole folder:
-git rm -r --cached node_modules`,
-  check: `git check-ignore -v .env .env.local src/debug.log node_modules/lodash/index.js
+$ git rm -r --cached node_modules`,
+  check: `$ git check-ignore -v .env .env.local src/debug.log node_modules/lodash/index.js
 .gitignore:6:.env	.env
 .gitignore:7:.env.*	.env.local
 .gitignore:11:*.log	src/debug.log
 .gitignore:2:node_modules/	node_modules/lodash/index.js
 
-git check-ignore -v .env.example
+$ git check-ignore -v .env.example
 .gitignore:8:!.env.example	.env.example`,
 }
 
@@ -4144,6 +4144,1165 @@ const gitignoreLesson: Doc = {
   },
 }
 
+/* ------------------------------------------------------------------ */
+/* Lesson 41: Git .gitattributes                                       */
+/* ------------------------------------------------------------------ */
+
+const gitattributesCode = {
+  format: `# Each line: a pattern, then its attributes.
+# Comments must be on their own line.
+
+# "text" has the value "auto"
+*      text=auto
+
+# "text" is set, "eol" has the value "lf"
+*.sh   text eol=lf
+
+# "text" is unset
+*.png  -text`,
+  lineEndings: `# Let Git detect text files and store them with LF line endings
+* text=auto
+
+# Shell scripts must keep LF, Windows batch files need CRLF
+*.sh  text eol=lf
+*.bat text eol=crlf
+
+# Binary files: no line-ending conversion, no text diff or merge
+*.png binary
+*.jpg binary`,
+  before: `$ git ls-files --eol
+i/lf    w/lf    attr/                 	README.md
+i/crlf  w/crlf  attr/                 	build.bat
+i/crlf  w/crlf  attr/                 	deploy.sh
+i/-text w/-text attr/                 	images/logo.png
+i/lf    w/lf    attr/                 	index.html
+i/lf    w/lf    attr/                 	style.css`,
+  renormalize: `$ git add .gitattributes
+$ git add --renormalize .
+$ git status --short
+A  .gitattributes
+M  build.bat
+M  deploy.sh
+
+$ git commit -m "Normalize line endings"
+
+$ git ls-files --eol deploy.sh build.bat images/logo.png index.html
+i/lf    w/crlf  attr/text eol=crlf    	build.bat
+i/lf    w/crlf  attr/text eol=lf      	deploy.sh
+i/-text w/-text attr/-text            	images/logo.png
+i/lf    w/lf    attr/text=auto        	index.html`,
+  diff: `$ git diff style.css | grep @@
+@@ -9,5 +9,5 @@ body {
+
+# Add to .gitattributes:
+*.css  diff=css
+*.html diff=html
+
+$ git diff style.css | grep @@
+@@ -9,5 +9,5 @@ .contact {`,
+  exportIgnore: `# Leave these out of "git archive" downloads
+.gitattributes export-ignore
+.github/       export-ignore
+notes/         export-ignore`,
+  archive: `$ git archive --format=zip -o hello-git.zip HEAD
+$ unzip -Z1 hello-git.zip
+README.md
+build.bat
+deploy.sh
+dist/
+dist/app.min.js
+images/
+images/logo.png
+index.html
+style.css
+vendor/
+vendor/lib.js`,
+  linguist: `# GitHub only: language statistics and diff display
+dist/**   linguist-generated
+vendor/** linguist-vendored`,
+  lfs: `*.psd filter=lfs diff=lfs merge=lfs -text`,
+  checkAttr: `$ git check-attr -a deploy.sh images/logo.png dist/app.min.js
+deploy.sh: text: set
+deploy.sh: eol: lf
+images/logo.png: binary: set
+images/logo.png: diff: unset
+images/logo.png: merge: unset
+images/logo.png: text: unset
+dist/app.min.js: text: auto
+dist/app.min.js: linguist-generated: set
+
+$ git check-attr eol -- deploy.sh build.bat
+deploy.sh: eol: lf
+build.bat: eol: crlf`,
+}
+
+const gitattributesLesson: Doc = {
+  id: 'git-tut-41',
+  slug: 'git-gitattributes',
+  title: { en: 'Git .gitattributes', km: 'Git .gitattributes' },
+  categoryId: 'git-advanced',
+  body: {
+    en: (
+      <>
+        <p className="doc__lede">
+          A <code>.gitattributes</code> file tells Git how to treat particular
+          paths: which files are text and which line endings they get, which
+          are binary, how to diff them, what to leave out of archives and which
+          files Git LFS manages. Like <code>.gitignore</code>, it is committed,
+          so every clone behaves the same way.
+        </p>
+
+        <h2>1. What .gitattributes is</h2>
+        <p>
+          Each line is a pattern followed by one or more attributes. An
+          attribute can be <em>set</em> (<code>text</code>), <em>unset</em>{' '}
+          (<code>-text</code>) or given a value (<code>text=auto</code>):
+        </p>
+        <pre>
+          <code>{gitattributesCode.format}</code>
+        </pre>
+        <p>
+          Patterns work like those in{' '}
+          <Link to="/docs/git-gitignore">.gitignore</Link>, except that{' '}
+          <code>!</code> negation is not allowed. When several lines match a
+          path, the later line wins. Besides the committed{' '}
+          <code>.gitattributes</code> files, Git also reads{' '}
+          <code>.git/info/attributes</code> (private to one repository, highest
+          priority) and a global file set by <code>core.attributesFile</code>,
+          which defaults to <code>~/.config/git/attributes</code>.
+        </p>
+
+        <h2>2. Line endings</h2>
+        <p>
+          Windows tools usually end lines with CRLF, macOS and Linux with LF.
+          When a team mixes them, files show as completely changed although
+          only the endings differ, and a shell script saved with CRLF stops
+          working. Settle it for the whole project:
+        </p>
+        <pre>
+          <code>{gitattributesCode.lineEndings}</code>
+        </pre>
+        <ul>
+          <li>
+            <code>* text=auto</code>: Git decides which files are text and
+            stores them with LF in the repository. Your working tree still
+            follows your own <code>core.autocrlf</code> or{' '}
+            <code>core.eol</code> setting, so Windows users can get CRLF.
+          </li>
+          <li>
+            <code>eol=lf</code> / <code>eol=crlf</code>: always check these
+            files out with exactly these endings, on every computer.
+          </li>
+          <li>
+            <code>binary</code>: never convert, never show a text diff.
+          </li>
+        </ul>
+        <p>
+          In an existing repository, files committed before the rules existed
+          may still be stored with CRLF. <code>git ls-files --eol</code> shows
+          the endings in the index (<code>i/</code>) and in the working tree (
+          <code>w/</code>), plus the attributes that apply:
+        </p>
+        <pre>
+          <code>{gitattributesCode.before}</code>
+        </pre>
+        <p>
+          After adding the file, <code>git add --renormalize .</code> stages
+          every tracked file again under the new rules:
+        </p>
+        <pre>
+          <code>{gitattributesCode.renormalize}</code>
+        </pre>
+        <p>
+          The repository now stores LF everywhere. Your own working copy keeps
+          its old endings until those files are checked out again, for example
+          in a fresh clone, or after you delete a file and run{' '}
+          <code>git restore</code> on it.
+        </p>
+
+        <h2>3. Binary files and diff drivers</h2>
+        <p>
+          Git usually detects binary files on its own, but marking them is
+          safer. <code>binary</code> is shorthand for{' '}
+          <code>-text -diff -merge</code>: no line-ending conversion, diffs only
+          say that the files differ, and Git does not try to merge them line by
+          line.
+        </p>
+        <p>
+          The <code>diff</code> attribute chooses how text files are compared.
+          Git has built-in drivers for formats such as <code>html</code>,{' '}
+          <code>css</code>, <code>markdown</code>, <code>python</code> and{' '}
+          <code>java</code>. They mainly improve the hunk header, the context
+          after <code>@@</code>, so you can see which rule or function a change
+          is in:
+        </p>
+        <pre>
+          <code>{gitattributesCode.diff}</code>
+        </pre>
+        <p>
+          You can also define your own driver with a{' '}
+          <code>diff.&lt;name&gt;.textconv</code> program that turns a binary
+          file into text for diffing; see the gitattributes reference.
+        </p>
+
+        <h2>4. Leave files out of archives</h2>
+        <p>
+          <code>git archive</code> packs a commit into a zip or tar file, for
+          example to hand a release of the website to someone who does not use
+          Git. Paths marked <code>export-ignore</code> are left out:
+        </p>
+        <pre>
+          <code>{gitattributesCode.exportIgnore}</code>
+        </pre>
+        <pre>
+          <code>{gitattributesCode.archive}</code>
+        </pre>
+        <p>
+          The CI workflows, the private notes and the{' '}
+          <code>.gitattributes</code> file itself are not in the zip, although
+          they are still in the repository.
+        </p>
+
+        <h2>5. GitHub Linguist overrides</h2>
+        <p>
+          GitHub uses a library called Linguist to draw the language bar of a
+          repository and to decide how files are shown. Git itself ignores
+          these attributes; they only affect GitHub:
+        </p>
+        <pre>
+          <code>{gitattributesCode.linguist}</code>
+        </pre>
+        <ul>
+          <li>
+            <code>linguist-generated</code>: build output. It is left out of
+            the language statistics and collapsed in pull request diffs.
+          </li>
+          <li>
+            <code>linguist-vendored</code>: third-party code copied into the
+            repository. It is left out of the language statistics.
+          </li>
+        </ul>
+
+        <h2>6. Git LFS and git check-attr</h2>
+        <p>
+          <Link to="/docs/git-lfs">Git LFS</Link> also works through this file.
+          When you tell it to manage Photoshop files, it adds a line like this
+          to <code>.gitattributes</code>:
+        </p>
+        <pre>
+          <code>{gitattributesCode.lfs}</code>
+        </pre>
+        <p>
+          To find out which attributes apply to a path, and whether your
+          patterns match what you think they match, ask{' '}
+          <code>git check-attr</code>. Use <code>-a</code> for all attributes,
+          or name the ones you want followed by <code>--</code> and the paths:
+        </p>
+        <pre>
+          <code>{gitattributesCode.checkAttr}</code>
+        </pre>
+
+        <h2>7. Summary</h2>
+        <div className="doc__table">
+          <table>
+            <thead>
+              <tr>
+                <th>Line or command</th>
+                <th>Effect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>* text=auto</code>
+                </td>
+                <td>Detect text files, store them with LF</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>*.sh text eol=lf</code>
+                </td>
+                <td>Always LF in the working tree</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>*.bat text eol=crlf</code>
+                </td>
+                <td>Always CRLF in the working tree</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>*.png binary</code>
+                </td>
+                <td>No conversion, no text diff, no line merge</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>*.css diff=css</code>
+                </td>
+                <td>Use the built-in CSS diff driver</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>notes/ export-ignore</code>
+                </td>
+                <td>
+                  Leave the path out of <code>git archive</code>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>dist/** linguist-generated</code>
+                </td>
+                <td>GitHub only: treat as generated code</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git add --renormalize .</code>
+                </td>
+                <td>Re-apply line-ending rules to tracked files</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git ls-files --eol</code>
+                </td>
+                <td>Show line endings and attributes per file</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git check-attr -a &lt;path&gt;</code>
+                </td>
+                <td>Show the attributes that apply to a path</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="doc__refs">
+          <h2>Official references</h2>
+          <ul>
+            <li>
+              <a href="https://git-scm.com/docs/gitattributes" target="_blank" rel="noopener noreferrer">
+                gitattributes documentation
+              </a>
+            </li>
+            <li>
+              <a href="https://git-scm.com/docs/git-check-attr" target="_blank" rel="noopener noreferrer">
+                git-check-attr documentation
+              </a>
+            </li>
+            <li>
+              <a href="https://git-scm.com/docs/git-archive" target="_blank" rel="noopener noreferrer">
+                git-archive documentation
+              </a>
+            </li>
+            <li>
+              <a href="https://git-scm.com/book/en/v2/Customizing-Git-Git-Attributes" target="_blank" rel="noopener noreferrer">
+                Pro Git: Git Attributes
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/github-linguist/linguist" target="_blank" rel="noopener noreferrer">
+                GitHub Linguist
+              </a>
+            </li>
+          </ul>
+        </div>
+      </>
+    ),
+    km: (
+      <>
+        <p className="doc__lede">
+          File <code>.gitattributes</code> ប្រាប់ Git ពីរបៀបចាត់ចែង paths ជាក់លាក់៖
+          files ណាខ្លះជា text ហើយត្រូវមាន line endings ប្រភេទណា files ណាជា binary
+          ត្រូវ diff វាយ៉ាងដូចម្តេច អ្វីខ្លះត្រូវទុកចោលពី archives និង files ណាខ្លះដែល
+          Git LFS គ្រប់គ្រង។ ដូច <code>.gitignore</code> ដែរ វាត្រូវបាន commit
+          ដូច្នេះគ្រប់ clone ទាំងអស់ដំណើរការដូចគ្នា។
+        </p>
+
+        <h2>1. .gitattributes ជាអ្វី</h2>
+        <p>
+          បន្ទាត់នីមួយៗគឺជា pattern មួយ ដែលតាមពីក្រោយដោយ attribute មួយ ឬច្រើន។
+          Attribute អាចត្រូវបាន <em>set</em> (<code>text</code>), <em>unset</em>{' '}
+          (<code>-text</code>) ឬផ្តល់តម្លៃ (<code>text=auto</code>)៖
+        </p>
+        <pre>
+          <code>{gitattributesCode.format}</code>
+        </pre>
+        <p>
+          Patterns ដំណើរការដូចនៅក្នុង{' '}
+          <Link to="/docs/git-gitignore">.gitignore</Link>{' '}
+          លើកលែងតែមិនអនុញ្ញាតឱ្យប្រើ negation <code>!</code> ទេ។
+          នៅពេលបន្ទាត់ច្រើនត្រូវនឹង path មួយ បន្ទាត់ដែលនៅក្រោយជាអ្នកឈ្នះ។ ក្រៅពី
+          files <code>.gitattributes</code> ដែលបាន commit Git ក៏អាន{' '}
+          <code>.git/info/attributes</code> (ឯកជនសម្រាប់ repository មួយ
+          និងមានអាទិភាពខ្ពស់បំផុត) និង global file ដែលកំណត់ដោយ{' '}
+          <code>core.attributesFile</code> ដែលលំនាំដើមគឺ{' '}
+          <code>~/.config/git/attributes</code>។
+        </p>
+
+        <h2>2. Line endings</h2>
+        <p>
+          ឧបករណ៍នៅលើ Windows ជាធម្មតាបញ្ចប់បន្ទាត់ដោយ CRLF ចំណែក macOS និង Linux
+          ប្រើ LF។ នៅពេលក្រុមមួយប្រើលាយគ្នា files
+          បង្ហាញថាត្រូវបានផ្លាស់ប្តូរទាំងស្រុង ទាំងដែលមានតែ line endings
+          ប៉ុណ្ណោះដែលខុសគ្នា ហើយ shell script ដែលរក្សាទុកជាមួយ CRLF ឈប់ដំណើរការ។
+          សូមកំណត់វាសម្រាប់ project ទាំងមូល៖
+        </p>
+        <pre>
+          <code>{gitattributesCode.lineEndings}</code>
+        </pre>
+        <ul>
+          <li>
+            <code>* text=auto</code>៖ Git សម្រេចថា files ណាជា text
+            ហើយរក្សាទុកវាជាមួយ LF នៅក្នុង repository។ Working tree របស់អ្នក
+            នៅតែធ្វើតាមការកំណត់ <code>core.autocrlf</code> ឬ{' '}
+            <code>core.eol</code> ផ្ទាល់ខ្លួនរបស់អ្នក ដូច្នេះអ្នកប្រើ Windows
+            អាចទទួលបាន CRLF។
+          </li>
+          <li>
+            <code>eol=lf</code> / <code>eol=crlf</code>៖ checkout files ទាំងនេះ
+            ជាមួយ endings ទាំងនេះជានិច្ច នៅលើគ្រប់កុំព្យូទ័រ។
+          </li>
+          <li>
+            <code>binary</code>៖ មិនដែលបម្លែង ហើយមិនដែលបង្ហាញ text diff។
+          </li>
+        </ul>
+        <p>
+          នៅក្នុង repository ដែលមានស្រាប់ files ដែលបាន commit
+          មុនពេលមានច្បាប់ទាំងនេះ អាចនៅតែត្រូវបានរក្សាទុកជាមួយ CRLF។{' '}
+          <code>git ls-files --eol</code> បង្ហាញ endings នៅក្នុង index (
+          <code>i/</code>) និងនៅក្នុង working tree (<code>w/</code>) ព្រមទាំង
+          attributes ដែលអនុវត្ត៖
+        </p>
+        <pre>
+          <code>{gitattributesCode.before}</code>
+        </pre>
+        <p>
+          ក្រោយពេលបន្ថែម file នោះ <code>git add --renormalize .</code> stage
+          គ្រប់ tracked file ម្តងទៀតតាមច្បាប់ថ្មី៖
+        </p>
+        <pre>
+          <code>{gitattributesCode.renormalize}</code>
+        </pre>
+        <p>
+          ឥឡូវ repository រក្សាទុក LF នៅគ្រប់កន្លែង។ Working copy
+          ផ្ទាល់ខ្លួនរបស់អ្នករក្សា endings ចាស់ រហូតដល់ files ទាំងនោះត្រូវបាន
+          checkout ម្តងទៀត ឧទាហរណ៍នៅក្នុង clone ថ្មី ឬក្រោយពេលអ្នកលុប file មួយ
+          ហើយរត់ <code>git restore</code> លើវា។
+        </p>
+
+        <h2>3. Binary files និង diff drivers</h2>
+        <p>
+          ជាធម្មតា Git រកឃើញ binary files ដោយខ្លួនឯង
+          ប៉ុន្តែការសម្គាល់វាមានសុវត្ថិភាពជាង។ <code>binary</code>{' '}
+          គឺជាទម្រង់ខ្លីនៃ <code>-text -diff -merge</code>៖ គ្មានការបម្លែង line
+          endings ទេ diffs គ្រាន់តែប្រាប់ថា files ខុសគ្នា ហើយ Git មិនព្យាយាម merge
+          វាម្តងមួយបន្ទាត់ទេ។
+        </p>
+        <p>
+          Attribute <code>diff</code> ជ្រើសរើសរបៀបប្រៀបធៀប text files។ Git មាន
+          drivers ស្រាប់សម្រាប់ទម្រង់ដូចជា <code>html</code>, <code>css</code>,{' '}
+          <code>markdown</code>, <code>python</code> និង <code>java</code>។
+          វាធ្វើឱ្យ hunk header (បរិបទនៅក្រោយ <code>@@</code>) ប្រសើរឡើងជាចម្បង
+          ដូច្នេះអ្នកអាចមើលឃើញថាការផ្លាស់ប្តូរស្ថិតនៅក្នុង rule ឬ function ណា៖
+        </p>
+        <pre>
+          <code>{gitattributesCode.diff}</code>
+        </pre>
+        <p>
+          អ្នកក៏អាចកំណត់ driver ផ្ទាល់ខ្លួនជាមួយកម្មវិធី{' '}
+          <code>diff.&lt;name&gt;.textconv</code> ដែលបម្លែង binary file ទៅជា
+          text សម្រាប់ diff បានដែរ។ សូមមើលឯកសារយោង gitattributes។
+        </p>
+
+        <h2>4. ទុក files ចោលពី archives</h2>
+        <p>
+          <code>git archive</code> វេចខ្ចប់ commit មួយទៅជា file zip ឬ tar
+          ឧទាហរណ៍ដើម្បីប្រគល់ release នៃគេហទំព័រទៅអ្នកដែលមិនប្រើ Git។ Paths
+          ដែលសម្គាល់ដោយ <code>export-ignore</code> ត្រូវបានទុកចោល៖
+        </p>
+        <pre>
+          <code>{gitattributesCode.exportIgnore}</code>
+        </pre>
+        <pre>
+          <code>{gitattributesCode.archive}</code>
+        </pre>
+        <p>
+          CI workflows, កំណត់ត្រាឯកជន និង file <code>.gitattributes</code>{' '}
+          ខ្លួនឯង មិនមាននៅក្នុង zip ទេ ទោះបីវានៅតែមាននៅក្នុង repository
+          ក៏ដោយ។
+        </p>
+
+        <h2>5. ការកំណត់ជំនួសសម្រាប់ GitHub Linguist</h2>
+        <p>
+          GitHub ប្រើ library មួយឈ្មោះ Linguist ដើម្បីគូររបារភាសា (language bar)
+          របស់ repository និងដើម្បីសម្រេចពីរបៀបបង្ហាញ files។ Git
+          ខ្លួនឯងមិនខ្វល់ពី attributes ទាំងនេះទេ ពួកវាមានឥទ្ធិពលតែលើ GitHub
+          ប៉ុណ្ណោះ៖
+        </p>
+        <pre>
+          <code>{gitattributesCode.linguist}</code>
+        </pre>
+        <ul>
+          <li>
+            <code>linguist-generated</code>៖ លទ្ធផលនៃការ build។
+            វាត្រូវបានដកចេញពីស្ថិតិភាសា ហើយត្រូវបានបង្រួមនៅក្នុង pull request
+            diffs។
+          </li>
+          <li>
+            <code>linguist-vendored</code>៖ code របស់ភាគីទីបីដែលបានចម្លងចូលក្នុង
+            repository។ វាត្រូវបានដកចេញពីស្ថិតិភាសា។
+          </li>
+        </ul>
+
+        <h2>6. Git LFS និង git check-attr</h2>
+        <p>
+          <Link to="/docs/git-lfs">Git LFS</Link> ក៏ដំណើរការតាមរយៈ file នេះដែរ។
+          នៅពេលអ្នកប្រាប់វាឱ្យគ្រប់គ្រង files Photoshop
+          វាបន្ថែមបន្ទាត់មួយដូចនេះទៅក្នុង <code>.gitattributes</code>៖
+        </p>
+        <pre>
+          <code>{gitattributesCode.lfs}</code>
+        </pre>
+        <p>
+          ដើម្បីដឹងថា attributes ណាខ្លះអនុវត្តលើ path មួយ ហើយថាតើ patterns
+          របស់អ្នកត្រូវនឹងអ្វីដែលអ្នកគិតឬអត់ សូមសួរ <code>git check-attr</code>។
+          ប្រើ <code>-a</code> សម្រាប់ attributes ទាំងអស់ ឬដាក់ឈ្មោះ attributes
+          ដែលអ្នកចង់បាន ហើយតាមពីក្រោយដោយ <code>--</code> និង paths៖
+        </p>
+        <pre>
+          <code>{gitattributesCode.checkAttr}</code>
+        </pre>
+
+        <h2>7. សេចក្តីសង្ខេប</h2>
+        <div className="doc__table">
+          <table>
+            <thead>
+              <tr>
+                <th>បន្ទាត់ ឬ command</th>
+                <th>ឥទ្ធិពល</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>* text=auto</code>
+                </td>
+                <td>រកឃើញ text files ហើយរក្សាទុកវាជាមួយ LF</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>*.sh text eol=lf</code>
+                </td>
+                <td>LF ជានិច្ចនៅក្នុង working tree</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>*.bat text eol=crlf</code>
+                </td>
+                <td>CRLF ជានិច្ចនៅក្នុង working tree</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>*.png binary</code>
+                </td>
+                <td>គ្មានការបម្លែង គ្មាន text diff គ្មានការ merge តាមបន្ទាត់</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>*.css diff=css</code>
+                </td>
+                <td>ប្រើ CSS diff driver ដែលមានស្រាប់</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>notes/ export-ignore</code>
+                </td>
+                <td>
+                  ទុក path នោះចោលពី <code>git archive</code>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <code>dist/** linguist-generated</code>
+                </td>
+                <td>សម្រាប់តែ GitHub៖ ចាត់ទុកជា code ដែលបង្កើតដោយស្វ័យប្រវត្តិ</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git add --renormalize .</code>
+                </td>
+                <td>អនុវត្តច្បាប់ line endings ឡើងវិញលើ tracked files</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git ls-files --eol</code>
+                </td>
+                <td>បង្ហាញ line endings និង attributes របស់ file នីមួយៗ</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git check-attr -a &lt;path&gt;</code>
+                </td>
+                <td>បង្ហាញ attributes ដែលអនុវត្តលើ path មួយ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="doc__refs">
+          <h2>ឯកសារយោងផ្លូវការ</h2>
+          <ul>
+            <li>
+              <a href="https://git-scm.com/docs/gitattributes" target="_blank" rel="noopener noreferrer">
+                gitattributes documentation
+              </a>
+            </li>
+            <li>
+              <a href="https://git-scm.com/docs/git-check-attr" target="_blank" rel="noopener noreferrer">
+                git-check-attr documentation
+              </a>
+            </li>
+            <li>
+              <a href="https://git-scm.com/docs/git-archive" target="_blank" rel="noopener noreferrer">
+                git-archive documentation
+              </a>
+            </li>
+            <li>
+              <a href="https://git-scm.com/book/en/v2/Customizing-Git-Git-Attributes" target="_blank" rel="noopener noreferrer">
+                Pro Git: Git Attributes
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/github-linguist/linguist" target="_blank" rel="noopener noreferrer">
+                GitHub Linguist
+              </a>
+            </li>
+          </ul>
+        </div>
+      </>
+    ),
+  },
+}
+
+/* ------------------------------------------------------------------ */
+/* Lesson 42: Git Large File Storage (LFS)                             */
+/* ------------------------------------------------------------------ */
+
+const lfsCode = {
+  pointer: `version https://git-lfs.github.com/spec/v1
+oid sha256:30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58
+size 1048576`,
+  flow: `git add design/logo.psd
+  -> LFS stores the real file in .git/lfs/objects
+  -> Git stores only the small pointer file in the commit
+
+git push
+  -> Git pushes commits (with pointers) to the repository
+  -> LFS uploads the real file to the LFS server
+
+git clone / git pull / git switch
+  -> Git checks out the pointer
+  -> LFS downloads the real file and puts it in your working tree`,
+  install: `# macOS (Homebrew)
+brew install git-lfs
+
+# Debian / Ubuntu
+sudo apt install git-lfs
+
+# Fedora
+sudo dnf install git-lfs
+
+# Windows: Git LFS is included with Git for Windows
+
+# Then, once per user account:
+git lfs install
+
+# Check that it works:
+git lfs version`,
+  missing: `$ git lfs version
+git: 'lfs' is not a git command. See 'git --help'.`,
+  track: `$ git lfs track "*.psd"
+Tracking "*.psd"
+
+$ cat .gitattributes
+*.psd filter=lfs diff=lfs merge=lfs -text
+
+$ git add .gitattributes
+$ git commit -m "Track Photoshop files with Git LFS"
+
+$ git add design/logo.psd
+$ git commit -m "Add logo source file"
+
+$ git lfs ls-files
+30e14955eb * design/logo.psd
+
+$ git push`,
+  clone: `# Normal clone: LFS files are downloaded automatically
+git clone git@github.com:your-username/hello-git.git
+
+# Files show pointer text instead of content? Install LFS, then:
+git lfs install
+git lfs pull
+
+# Skip LFS downloads (for example on a build server), fetch some later
+GIT_LFS_SKIP_SMUDGE=1 git clone git@github.com:your-username/hello-git.git
+git lfs pull --include="design/*"`,
+  migrate: `git branch backup/before-lfs        # safety net
+
+# Which file types take the most space?
+git lfs migrate info --everything
+
+# Rewrite every branch so that *.psd files become LFS pointers
+git lfs migrate import --include="*.psd" --everything
+
+# Replace the branches on GitHub (coordinate with your team first)
+git push --force-with-lease --all origin`,
+}
+
+const lfsLesson: Doc = {
+  id: 'git-tut-42',
+  slug: 'git-lfs',
+  title: { en: 'Git Large File Storage (LFS)', km: 'Git LFS (ផ្ទុកឯកសារធំ)' },
+  categoryId: 'git-advanced',
+  body: {
+    en: (
+      <>
+        <p className="doc__lede">
+          Git Large File Storage (LFS) is an extension that keeps big binary
+          files, such as design sources, videos and audio, out of your normal
+          Git history. Git stores a tiny pointer file instead, and the real
+          content lives on an LFS server next to your repository.
+        </p>
+
+        <h2>1. Why large binaries bloat a repository</h2>
+        <p>
+          Git keeps every version of every file forever, and every clone
+          downloads the whole history. That is perfect for text, which
+          compresses well and changes a few lines at a time. Binary files
+          behave differently: a 50 MB Photoshop file saved twenty times can add
+          about a gigabyte, because each version is stored almost in full.
+        </p>
+        <ul>
+          <li>Cloning, fetching and even <code>git status</code> become slow.</li>
+          <li>
+            Deleting the file later does not help. Old versions stay in the
+            history until it is rewritten.
+          </li>
+          <li>
+            Hosting services limit how large a single file pushed with plain
+            Git may be.
+          </li>
+        </ul>
+        <p>
+          With LFS, clones download only the versions of the big files they
+          actually check out.
+        </p>
+
+        <h2>2. How LFS works: pointer files</h2>
+        <p>
+          When a file is tracked by LFS, the commit does not contain the file
+          itself but a small text <em>pointer</em> that names its content by
+          SHA-256 hash and size:
+        </p>
+        <pre>
+          <code>{lfsCode.pointer}</code>
+        </pre>
+        <p>
+          LFS plugs into Git through the <code>filter=lfs</code> attribute in{' '}
+          <Link to="/docs/git-gitattributes">.gitattributes</Link>. You keep
+          using normal Git commands; LFS swaps files and pointers behind the
+          scenes:
+        </p>
+        <pre>
+          <code>{lfsCode.flow}</code>
+        </pre>
+        <p>
+          GitHub and most other hosts run an LFS server for each repository, so
+          there is nothing extra to set up on the server side.
+        </p>
+
+        <h2>3. Install Git LFS</h2>
+        <p>
+          Git LFS is a separate program. Install it once per computer, then run{' '}
+          <code>git lfs install</code> once per user account. That command adds
+          the LFS filters to your global Git configuration, and when you run it
+          inside a repository it also installs the LFS hooks there:
+        </p>
+        <pre>
+          <code>{lfsCode.install}</code>
+        </pre>
+        <p>If Git LFS is missing, Git tells you:</p>
+        <pre>
+          <code>{lfsCode.missing}</code>
+        </pre>
+
+        <h2>4. Track files and commit</h2>
+        <p>
+          Tell LFS which files to manage <strong>before</strong> you add them.
+          Quote the pattern so that your shell does not expand it:
+        </p>
+        <pre>
+          <code>{lfsCode.track}</code>
+        </pre>
+        <ul>
+          <li>
+            Commit <code>.gitattributes</code>. It is what makes LFS work for
+            everyone who clones the repository.
+          </li>
+          <li>
+            <code>git lfs ls-files</code> lists the files LFS manages. The{' '}
+            <code>*</code> means the real content is on your computer; a{' '}
+            <code>-</code> would mean only the pointer is.
+          </li>
+          <li>
+            <code>git lfs track</code> without arguments lists the tracked
+            patterns, and <code>git lfs untrack "*.psd"</code> removes one.
+          </li>
+        </ul>
+        <p>
+          On <code>git push</code>, Git LFS uploads the large files first, then
+          Git pushes the commits.
+        </p>
+
+        <h2>5. Clone and pull</h2>
+        <p>
+          If Git LFS is installed, <code>git clone</code>, <code>git pull</code>{' '}
+          and <code>git switch</code> download the LFS files they need
+          automatically. A teammate who cloned before installing LFS sees
+          pointer text in place of the design file; installing LFS and running{' '}
+          <code>git lfs pull</code> fixes that:
+        </p>
+        <pre>
+          <code>{lfsCode.clone}</code>
+        </pre>
+
+        <h2>6. Move existing files into LFS</h2>
+        <p>
+          <code>git lfs track</code> only affects files you add from now on.
+          Files that are already in the history stay there. To convert them,{' '}
+          <code>git lfs migrate import</code> rewrites the history so that
+          every matching file in every commit becomes an LFS pointer, and it
+          adds the pattern to <code>.gitattributes</code>:
+        </p>
+        <pre>
+          <code>{lfsCode.migrate}</code>
+        </pre>
+        <div className="doc__note">
+          <strong>Warning: this rewrites history.</strong> Every commit that
+          contains a matching file, and every commit after it, gets a new hash,
+          just like with a rebase. Agree on a moment with your team, make a
+          backup branch, force-push with <code>--force-with-lease</code>, and
+          ask everyone to clone the repository again afterwards. Without{' '}
+          <code>--everything</code>, only the current branch is rewritten.
+        </div>
+        <p>
+          LFS storage and download bandwidth are metered by hosting services,
+          and the free allowance differs from host to host and plan to plan.
+          Check your host&rsquo;s current documentation before moving a lot of
+          data into LFS.
+        </p>
+
+        <h2>7. Summary</h2>
+        <div className="doc__table">
+          <table>
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>git lfs install</code>
+                </td>
+                <td>Set up LFS for your user account (once)</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git lfs version</code>
+                </td>
+                <td>Check that Git LFS is installed</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git lfs track "*.psd"</code>
+                </td>
+                <td>Manage matching files with LFS (writes .gitattributes)</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git lfs ls-files</code>
+                </td>
+                <td>List files stored in LFS</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git lfs pull</code>
+                </td>
+                <td>Download LFS content for the current checkout</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>GIT_LFS_SKIP_SMUDGE=1 git clone …</code>
+                </td>
+                <td>Clone without downloading LFS content</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git lfs migrate import --include="…" --everything</code>
+                </td>
+                <td>Move existing files into LFS (rewrites history)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="doc__refs">
+          <h2>Official references</h2>
+          <ul>
+            <li>
+              <a href="https://git-lfs.com" target="_blank" rel="noopener noreferrer">
+                Git LFS website
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/git-lfs/git-lfs" target="_blank" rel="noopener noreferrer">
+                git-lfs project and manual pages
+              </a>
+            </li>
+            <li>
+              <a href="https://git-scm.com/docs/gitattributes" target="_blank" rel="noopener noreferrer">
+                gitattributes documentation (filters)
+              </a>
+            </li>
+          </ul>
+        </div>
+      </>
+    ),
+    km: (
+      <>
+        <p className="doc__lede">
+          Git Large File Storage (LFS) គឺជា extension មួយដែលរក្សា binary files ធំៗ
+          ដូចជា files ប្រភពនៃការរចនា វីដេអូ និងសំឡេង ឱ្យនៅក្រៅប្រវត្តិ Git ធម្មតា
+          របស់អ្នក។ Git រក្សាទុក pointer file តូចមួយជំនួសវិញ ហើយ content ពិតប្រាកដ
+          ស្ថិតនៅលើ LFS server មួយនៅជាប់នឹង repository របស់អ្នក។
+        </p>
+
+        <h2>1. ហេតុអ្វី binary files ធំៗធ្វើឱ្យ repository ហើម</h2>
+        <p>
+          Git រក្សាទុកគ្រប់កំណែនៃគ្រប់ file ជារៀងរហូត ហើយគ្រប់ clone ទាញយកប្រវត្តិ
+          ទាំងមូល។ នេះល្អឥតខ្ចោះសម្រាប់ text ដែលបង្ហាប់បានល្អ
+          ហើយផ្លាស់ប្តូរតែពីរបីបន្ទាត់ម្តងៗ។ Binary files មានលក្ខណៈខុសពីនេះ៖ file
+          Photoshop ទំហំ 50 MB ដែលរក្សាទុកម្ភៃដង អាចបន្ថែមប្រហែលមួយ gigabyte
+          ព្រោះកំណែនីមួយៗត្រូវបានរក្សាទុកស្ទើរតែពេញលេញ។
+        </p>
+        <ul>
+          <li>ការ clone, fetch និងសូម្បីតែ <code>git status</code> ក្លាយជាយឺត។</li>
+          <li>
+            ការលុប file នោះនៅពេលក្រោយមិនជួយអ្វីទេ។ កំណែចាស់ៗនៅតែមាននៅក្នុងប្រវត្តិ
+            រហូតដល់ប្រវត្តិនោះត្រូវបានសរសេរឡើងវិញ។
+          </li>
+          <li>
+            សេវា hosting កំណត់ទំហំអតិបរមារបស់ file តែមួយ ដែលអាច push ដោយ Git
+            ធម្មតាបាន។
+          </li>
+        </ul>
+        <p>
+          ជាមួយ LFS ការ clone ទាញយកតែកំណែនៃ files ធំៗ ដែលវាពិតជា checkout
+          ប៉ុណ្ណោះ។
+        </p>
+
+        <h2>2. LFS ដំណើរការយ៉ាងដូចម្តេច៖ pointer files</h2>
+        <p>
+          នៅពេល file មួយត្រូវបាន track ដោយ LFS commit មិនមាន file នោះផ្ទាល់ទេ
+          ប៉ុន្តែមាន <em>pointer</em> ជា text តូចមួយ ដែលហៅ content របស់វាតាម hash
+          SHA-256 និងទំហំ៖
+        </p>
+        <pre>
+          <code>{lfsCode.pointer}</code>
+        </pre>
+        <p>
+          LFS ភ្ជាប់ខ្លួនទៅ Git តាមរយៈ attribute <code>filter=lfs</code> នៅក្នុង{' '}
+          <Link to="/docs/git-gitattributes">.gitattributes</Link>។
+          អ្នកបន្តប្រើ commands Git ធម្មតា ហើយ LFS ប្តូរ files និង pointers
+          នៅពីក្រោយឆាក៖
+        </p>
+        <pre>
+          <code>{lfsCode.flow}</code>
+        </pre>
+        <p>
+          GitHub និង hosts ផ្សេងទៀតភាគច្រើនដំណើរការ LFS server សម្រាប់ repository
+          នីមួយៗ ដូច្នេះមិនចាំបាច់រៀបចំអ្វីបន្ថែមនៅខាង server ទេ។
+        </p>
+
+        <h2>3. ដំឡើង Git LFS</h2>
+        <p>
+          Git LFS គឺជាកម្មវិធីដាច់ដោយឡែកមួយ។ ដំឡើងវាម្តងក្នុងមួយកុំព្យូទ័រ
+          រួចរត់ <code>git lfs install</code> ម្តងក្នុងមួយ user account។ Command
+          នោះបន្ថែម LFS filters ទៅក្នុង global Git configuration របស់អ្នក
+          ហើយនៅពេលអ្នករត់វានៅក្នុង repository មួយ វាក៏ដំឡើង LFS hooks
+          នៅទីនោះដែរ៖
+        </p>
+        <pre>
+          <code>{lfsCode.install}</code>
+        </pre>
+        <p>ប្រសិនបើគ្មាន Git LFS ទេ Git នឹងប្រាប់អ្នក៖</p>
+        <pre>
+          <code>{lfsCode.missing}</code>
+        </pre>
+
+        <h2>4. Track files ហើយ commit</h2>
+        <p>
+          ប្រាប់ LFS ថាត្រូវគ្រប់គ្រង files ណាខ្លះ <strong>មុនពេល</strong>អ្នក add
+          វា។ ដាក់ pattern ក្នុងសញ្ញាសម្រង់ ដើម្បីកុំឱ្យ shell របស់អ្នកពង្រីកវា៖
+        </p>
+        <pre>
+          <code>{lfsCode.track}</code>
+        </pre>
+        <ul>
+          <li>
+            Commit <code>.gitattributes</code>។
+            វាជាអ្វីដែលធ្វើឱ្យ LFS ដំណើរការសម្រាប់អ្នកទាំងអស់ដែល clone repository
+            នេះ។
+          </li>
+          <li>
+            <code>git lfs ls-files</code> រាយ files ដែល LFS គ្រប់គ្រង។ សញ្ញា{' '}
+            <code>*</code> មានន័យថា content ពិតប្រាកដមាននៅលើកុំព្យូទ័ររបស់អ្នក
+            ចំណែកសញ្ញា <code>-</code> មានន័យថាមានតែ pointer ប៉ុណ្ណោះ។
+          </li>
+          <li>
+            <code>git lfs track</code> ដោយគ្មាន arguments រាយ patterns ដែលកំពុង
+            track ហើយ <code>git lfs untrack "*.psd"</code> ដក pattern មួយចេញ។
+          </li>
+        </ul>
+        <p>
+          នៅពេល <code>git push</code> Git LFS upload files ធំៗជាមុនសិន
+          បន្ទាប់មក Git ទើប push commits។
+        </p>
+
+        <h2>5. Clone និង pull</h2>
+        <p>
+          ប្រសិនបើ Git LFS ត្រូវបានដំឡើង <code>git clone</code>,{' '}
+          <code>git pull</code> និង <code>git switch</code> ទាញយក LFS files
+          ដែលវាត្រូវការដោយស្វ័យប្រវត្តិ។ មិត្តរួមក្រុមដែលបាន clone
+          មុនពេលដំឡើង LFS នឹងឃើញ text របស់ pointer ជំនួសឱ្យ file រចនា
+          ហើយការដំឡើង LFS រួចរត់ <code>git lfs pull</code> ដោះស្រាយបញ្ហានោះ៖
+        </p>
+        <pre>
+          <code>{lfsCode.clone}</code>
+        </pre>
+
+        <h2>6. ផ្លាស់ files ដែលមានស្រាប់ទៅក្នុង LFS</h2>
+        <p>
+          <code>git lfs track</code> មានឥទ្ធិពលតែលើ files ដែលអ្នក add
+          ចាប់ពីពេលនេះតទៅប៉ុណ្ណោះ។ Files ដែលមាននៅក្នុងប្រវត្តិរួចហើយ នៅតែនៅទីនោះ។
+          ដើម្បីបម្លែងវា <code>git lfs migrate import</code> សរសេរប្រវត្តិឡើងវិញ
+          ដើម្បីឱ្យគ្រប់ file ដែលត្រូវគ្នានៅក្នុងគ្រប់ commit ក្លាយជា LFS pointer
+          ហើយវាបន្ថែម pattern ទៅក្នុង <code>.gitattributes</code>៖
+        </p>
+        <pre>
+          <code>{lfsCode.migrate}</code>
+        </pre>
+        <div className="doc__note">
+          <strong>ប្រយ័ត្ន៖ នេះសរសេរប្រវត្តិឡើងវិញ។</strong> គ្រប់ commit
+          ដែលមាន file ត្រូវគ្នា និងគ្រប់ commit ដែលនៅក្រោយវា ទទួលបាន hash ថ្មី
+          ដូចជាការ rebase ដែរ។ សូមព្រមព្រៀងពេលវេលាមួយជាមួយក្រុមរបស់អ្នក
+          បង្កើត backup branch, force-push ដោយប្រើ <code>--force-with-lease</code>{' '}
+          ហើយស្នើឱ្យអ្នកទាំងអស់គ្នា clone repository ម្តងទៀតបន្ទាប់ពីនោះ។ បើគ្មាន{' '}
+          <code>--everything</code> ទេ មានតែ branch បច្ចុប្បន្នប៉ុណ្ណោះដែលត្រូវបាន
+          សរសេរឡើងវិញ។
+        </div>
+        <p>
+          សេវា hosting វាស់ទំហំផ្ទុក LFS និង bandwidth សម្រាប់ទាញយក
+          ហើយកម្រិតឥតគិតថ្លៃខុសគ្នាពី host មួយទៅ host មួយ និងពីគម្រោងមួយទៅគម្រោងមួយ។
+          សូមពិនិត្យឯកសារបច្ចុប្បន្នរបស់ host អ្នក មុនពេលផ្លាស់ទិន្នន័យច្រើនទៅក្នុង
+          LFS។
+        </p>
+
+        <h2>7. សេចក្តីសង្ខេប</h2>
+        <div className="doc__table">
+          <table>
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>អ្វីដែលវាធ្វើ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <code>git lfs install</code>
+                </td>
+                <td>រៀបចំ LFS សម្រាប់ user account របស់អ្នក (ម្តង)</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git lfs version</code>
+                </td>
+                <td>ពិនិត្យថា Git LFS ត្រូវបានដំឡើង</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git lfs track "*.psd"</code>
+                </td>
+                <td>គ្រប់គ្រង files ដែលត្រូវគ្នាដោយ LFS (សរសេរ .gitattributes)</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git lfs ls-files</code>
+                </td>
+                <td>រាយ files ដែលរក្សាទុកនៅក្នុង LFS</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git lfs pull</code>
+                </td>
+                <td>ទាញយក LFS content សម្រាប់ checkout បច្ចុប្បន្ន</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>GIT_LFS_SKIP_SMUDGE=1 git clone …</code>
+                </td>
+                <td>Clone ដោយមិនទាញយក LFS content</td>
+              </tr>
+              <tr>
+                <td>
+                  <code>git lfs migrate import --include="…" --everything</code>
+                </td>
+                <td>ផ្លាស់ files ដែលមានស្រាប់ទៅក្នុង LFS (សរសេរប្រវត្តិឡើងវិញ)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="doc__refs">
+          <h2>ឯកសារយោងផ្លូវការ</h2>
+          <ul>
+            <li>
+              <a href="https://git-lfs.com" target="_blank" rel="noopener noreferrer">
+                Git LFS website
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/git-lfs/git-lfs" target="_blank" rel="noopener noreferrer">
+                git-lfs project and manual pages
+              </a>
+            </li>
+            <li>
+              <a href="https://git-scm.com/docs/gitattributes" target="_blank" rel="noopener noreferrer">
+                gitattributes documentation (filters)
+              </a>
+            </li>
+          </ul>
+        </div>
+      </>
+    ),
+  },
+}
+
 export const gitTutorialPart5: Doc[] = [
   revertLesson,
   resetLesson,
@@ -4152,4 +5311,6 @@ export const gitTutorialPart5: Doc[] = [
   reflogLesson,
   recoveryLesson,
   gitignoreLesson,
+  gitattributesLesson,
+  lfsLesson,
 ]

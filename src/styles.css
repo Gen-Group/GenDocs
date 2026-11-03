@@ -964,6 +964,17 @@ main:focus {
   padding: 0.12em 0.38em;
   color: var(--text);
 }
+.doc__body kbd {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0.08em 0.42em;
+  color: var(--text);
+  white-space: nowrap;
+}
 .doc__body pre {
   position: relative;
   background: var(--surface);

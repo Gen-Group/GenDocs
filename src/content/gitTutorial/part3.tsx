@@ -1596,7 +1596,7 @@ Identity added: /home/you/.ssh/id_ed25519 (you@example.com)`}</code>
           </p>
           <p>On every system, list the keys the agent holds:</p>
           <pre>
-            <code>{`ssh-add -l
+            <code>{`$ ssh-add -l
 256 SHA256:ea+svnbf36rGutpOWATDW9EhvaPehJkaiyiWym75RDA you@example.com (ED25519)`}</code>
           </pre>
 
@@ -1965,7 +1965,7 @@ Identity added: /home/you/.ssh/id_ed25519 (you@example.com)`}</code>
           </p>
           <p>នៅលើគ្រប់ប្រព័ន្ធ សូមបង្ហាញបញ្ជី key ដែល agent កំពុងកាន់៖</p>
           <pre>
-            <code>{`ssh-add -l
+            <code>{`$ ssh-add -l
 256 SHA256:ea+svnbf36rGutpOWATDW9EhvaPehJkaiyiWym75RDA you@example.com (ED25519)`}</code>
           </pre>
 
@@ -2274,7 +2274,7 @@ origin	git@github.com:your-username/hello-git.git (push)`}</code>
           </div>
           <p>If a remote with that name already exists, Git refuses:</p>
           <pre>
-            <code>{`git remote add origin https://github.com/your-username/hello-git.git
+            <code>{`$ git remote add origin https://github.com/your-username/hello-git.git
 error: remote origin already exists.`}</code>
           </pre>
           <p>Change the existing one with <code>set-url</code> instead (next section).</p>
@@ -2318,14 +2318,14 @@ error: remote origin already exists.`}</code>
           </p>
           <pre>
             <code>{`# Switch origin to HTTPS
-git remote set-url origin https://github.com/your-username/hello-git.git
-git remote -v
+$ git remote set-url origin https://github.com/your-username/hello-git.git
+$ git remote -v
 origin	https://github.com/your-username/hello-git.git (fetch)
 origin	https://github.com/your-username/hello-git.git (push)
 
 # Switch back to SSH
-git remote set-url origin git@github.com:your-username/hello-git.git
-git remote get-url origin
+$ git remote set-url origin git@github.com:your-username/hello-git.git
+$ git remote get-url origin
 git@github.com:your-username/hello-git.git`}</code>
           </pre>
           <p>
@@ -2337,14 +2337,14 @@ git@github.com:your-username/hello-git.git`}</code>
           <h2>4. Rename or remove a remote</h2>
           <pre>
             <code>{`# Rename origin to github
-git remote rename origin github
-git remote -v
+$ git remote rename origin github
+$ git remote -v
 github	git@github.com:your-username/hello-git.git (fetch)
 github	git@github.com:your-username/hello-git.git (push)
 
 # Remove it again
-git remote remove github
-git remote -v`}</code>
+$ git remote remove github
+$ git remote -v`}</code>
           </pre>
           <p>
             Renaming also renames the remote-tracking branches (
@@ -2388,7 +2388,7 @@ branch 'main' set up to track 'origin/main'.`}</code>
             can see it with <code>git branch -vv</code>:
           </p>
           <pre>
-            <code>{`git branch -vv
+            <code>{`$ git branch -vv
 * main 5dc2fab [origin/main] Add first version of the website`}</code>
           </pre>
           <p>
@@ -2398,7 +2398,7 @@ branch 'main' set up to track 'origin/main'.`}</code>
             <code>git status</code> compares your branch with GitHub&apos;s:
           </p>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch main
 Your branch is up to date with 'origin/main'.
 
@@ -2584,7 +2584,7 @@ origin	git@github.com:your-username/hello-git.git (push)`}</code>
           </div>
           <p>ប្រសិនបើ remote ដែលមានឈ្មោះនោះមានរួចហើយ Git បដិសេធ៖</p>
           <pre>
-            <code>{`git remote add origin https://github.com/your-username/hello-git.git
+            <code>{`$ git remote add origin https://github.com/your-username/hello-git.git
 error: remote origin already exists.`}</code>
           </pre>
           <p>សូមប្តូរ remote ដែលមានស្រាប់ដោយ <code>set-url</code> ជំនួសវិញ (ផ្នែកបន្ទាប់)។</p>
@@ -2628,14 +2628,14 @@ error: remote origin already exists.`}</code>
           </p>
           <pre>
             <code>{`# Switch origin to HTTPS
-git remote set-url origin https://github.com/your-username/hello-git.git
-git remote -v
+$ git remote set-url origin https://github.com/your-username/hello-git.git
+$ git remote -v
 origin	https://github.com/your-username/hello-git.git (fetch)
 origin	https://github.com/your-username/hello-git.git (push)
 
 # Switch back to SSH
-git remote set-url origin git@github.com:your-username/hello-git.git
-git remote get-url origin
+$ git remote set-url origin git@github.com:your-username/hello-git.git
+$ git remote get-url origin
 git@github.com:your-username/hello-git.git`}</code>
           </pre>
           <p>
@@ -2647,14 +2647,14 @@ git@github.com:your-username/hello-git.git`}</code>
           <h2>4. ប្តូរឈ្មោះ ឬលុប remote</h2>
           <pre>
             <code>{`# Rename origin to github
-git remote rename origin github
-git remote -v
+$ git remote rename origin github
+$ git remote -v
 github	git@github.com:your-username/hello-git.git (fetch)
 github	git@github.com:your-username/hello-git.git (push)
 
 # Remove it again
-git remote remove github
-git remote -v`}</code>
+$ git remote remove github
+$ git remote -v`}</code>
           </pre>
           <p>
             ការប្តូរឈ្មោះក៏ប្តូរឈ្មោះ remote-tracking branch ដែរ (<code>origin/main</code>{' '}
@@ -2695,7 +2695,7 @@ branch 'main' set up to track 'origin/main'.`}</code>
             <code>git branch -vv</code>៖
           </p>
           <pre>
-            <code>{`git branch -vv
+            <code>{`$ git branch -vv
 * main 5dc2fab [origin/main] Add first version of the website`}</code>
           </pre>
           <p>
@@ -2704,7 +2704,7 @@ branch 'main' set up to track 'origin/main'.`}</code>
             <code>git status</code> ប្រៀបធៀប branch របស់អ្នកជាមួយ branch របស់ GitHub៖
           </p>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch main
 Your branch is up to date with 'origin/main'.
 
@@ -2993,7 +2993,7 @@ Open index.html in your browser.`}</code>
             so at first your laptop does not notice:
           </p>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch main
 Your branch is up to date with 'origin/main'.
 
@@ -3005,8 +3005,8 @@ nothing to commit, working tree clean`}</code>
             Download the latest information and ask again:
           </p>
           <pre>
-            <code>{`git fetch
-git status
+            <code>{`$ git fetch
+$ git status
 On branch main
 Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
   (use "git pull" to update your local branch)
@@ -3243,7 +3243,7 @@ Open index.html in your browser.`}</code>
             Git មិនដែលពិនិត្យ network ដោយខ្លួនឯងទេ ដូច្នេះដំបូង laptop របស់អ្នកមិនដឹងទេ៖
           </p>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch main
 Your branch is up to date with 'origin/main'.
 
@@ -3255,8 +3255,8 @@ nothing to commit, working tree clean`}</code>
             ហើយសួរម្តងទៀត៖
           </p>
           <pre>
-            <code>{`git fetch
-git status
+            <code>{`$ git fetch
+$ git status
 On branch main
 Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
   (use "git pull" to update your local branch)
@@ -3409,7 +3409,7 @@ nothing to commit, working tree clean`}</code>
             <code>README.md</code> on GitHub. Fetch them:
           </p>
           <pre>
-            <code>{`git fetch origin
+            <code>{`$ git fetch origin
 From github.com:your-username/hello-git
    370b5d8..3e5bce3  main       -> origin/main`}</code>
           </pre>
@@ -3420,7 +3420,7 @@ From github.com:your-username/hello-git
             new. Now <code>git status</code> knows you are behind:
           </p>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch main
 Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
   (use "git pull" to update your local branch)
@@ -3430,11 +3430,11 @@ nothing to commit, working tree clean`}</code>
           <p>Look at the incoming commits and the exact line changes:</p>
           <pre>
             <code>{`# Commits on GitHub that you do not have yet
-git log --oneline main..origin/main
+$ git log --oneline main..origin/main
 3e5bce3 Add viewing instructions to README
 
 # The changes those commits would bring
-git diff main origin/main
+$ git diff main origin/main
 diff --git a/README.md b/README.md
 index 6c69f94..d83539f 100644
 --- a/README.md
@@ -3460,7 +3460,7 @@ index 6c69f94..d83539f 100644
             yourself:
           </p>
           <pre>
-            <code>{`git merge origin/main
+            <code>{`$ git merge origin/main
 Updating 370b5d8..3e5bce3
 Fast-forward
  README.md | 4 ++++
@@ -3475,7 +3475,7 @@ Fast-forward
             meantime:
           </p>
           <pre>
-            <code>{`git pull
+            <code>{`$ git pull
 From github.com:your-username/hello-git
    3e5bce3..7a16840  main       -> origin/main
 Updating 3e5bce3..7a16840
@@ -3512,8 +3512,8 @@ Aborting`}</code>
             GitHub. Each side has a commit the other lacks:
           </p>
           <pre>
-            <code>{`git fetch
-git status
+            <code>{`$ git fetch
+$ git status
 On branch main
 Your branch and 'origin/main' have diverged,
 and have 1 and 1 different commits each, respectively.
@@ -3525,7 +3525,7 @@ and have 1 and 1 different commits each, respectively.
             asks:
           </p>
           <pre>
-            <code>{`git pull
+            <code>{`$ git pull
 hint: You have divergent branches and need to specify how to reconcile them.
 hint: You can do so by running one of the following commands sometime before
 hint: your next pull:
@@ -3601,12 +3601,12 @@ fatal: Need to specify how to reconcile divergent branches.`}</code>
             editor with a ready-made message; save and close it to accept:
           </p>
           <pre>
-            <code>{`git pull --no-rebase
+            <code>{`$ git pull --no-rebase
 Merge made by the 'ort' strategy.
  README.md | 4 ++++
  1 file changed, 4 insertions(+)
 
-git log --oneline --graph
+$ git log --oneline --graph
 *   986362d Merge branch 'main' of github.com:your-username/hello-git
 |\\
 | * ad4ab47 Add license section to README
@@ -3618,10 +3618,10 @@ git log --oneline --graph
           </pre>
           <p>The same situation resolved with rebase instead:</p>
           <pre>
-            <code>{`git pull --rebase
+            <code>{`$ git pull --rebase
 Successfully rebased and updated refs/heads/main.
 
-git log --oneline --graph
+$ git log --oneline --graph
 * a18602d Add welcome paragraph
 * ad4ab47 Add license section to README
 * 7a16840 Color the main heading
@@ -3804,7 +3804,7 @@ git log --oneline --graph
             នៅលើ GitHub។ សូម fetch វា៖
           </p>
           <pre>
-            <code>{`git fetch origin
+            <code>{`$ git fetch origin
 From github.com:your-username/hello-git
    370b5d8..3e5bce3  main       -> origin/main`}</code>
           </pre>
@@ -3815,7 +3815,7 @@ From github.com:your-username/hello-git
             ដឹងថាអ្នកនៅពីក្រោយ៖
           </p>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch main
 Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
   (use "git pull" to update your local branch)
@@ -3825,11 +3825,11 @@ nothing to commit, working tree clean`}</code>
           <p>មើល commit ដែលកំពុងមកដល់ និងការផ្លាស់ប្តូរបន្ទាត់ពិតប្រាកដ៖</p>
           <pre>
             <code>{`# Commits on GitHub that you do not have yet
-git log --oneline main..origin/main
+$ git log --oneline main..origin/main
 3e5bce3 Add viewing instructions to README
 
 # The changes those commits would bring
-git diff main origin/main
+$ git diff main origin/main
 diff --git a/README.md b/README.md
 index 6c69f94..d83539f 100644
 --- a/README.md
@@ -3852,7 +3852,7 @@ index 6c69f94..d83539f 100644
           <h2>3. នាំការផ្លាស់ប្តូរចូល</h2>
           <p>អ្នកបាន fetch រួចហើយ ដូច្នេះអ្នកអាចបញ្ចូល <code>origin/main</code> ដោយខ្លួនឯង៖</p>
           <pre>
-            <code>{`git merge origin/main
+            <code>{`$ git merge origin/main
 Updating 370b5d8..3e5bce3
 Fast-forward
  README.md | 4 ++++
@@ -3866,7 +3866,7 @@ Fast-forward
             GitHub ក្នុងពេលនេះ៖
           </p>
           <pre>
-            <code>{`git pull
+            <code>{`$ git pull
 From github.com:your-username/hello-git
    3e5bce3..7a16840  main       -> origin/main
 Updating 3e5bce3..7a16840
@@ -3899,8 +3899,8 @@ Aborting`}</code>
             ដែលភាគីម្ខាងទៀតគ្មាន៖
           </p>
           <pre>
-            <code>{`git fetch
-git status
+            <code>{`$ git fetch
+$ git status
 On branch main
 Your branch and 'origin/main' have diverged,
 and have 1 and 1 different commits each, respectively.
@@ -3911,7 +3911,7 @@ and have 1 and 1 different commits each, respectively.
             ទាំងពីរខ្សែទេ <code>git pull</code> នឹងឈប់ ហើយសួរ៖
           </p>
           <pre>
-            <code>{`git pull
+            <code>{`$ git pull
 hint: You have divergent branches and need to specify how to reconcile them.
 hint: You can do so by running one of the following commands sometime before
 hint: your next pull:
@@ -3986,12 +3986,12 @@ fatal: Need to specify how to reconcile divergent branches.`}</code>
             ជាមួយសារដែលបានរៀបចំរួច។ រក្សាទុក ហើយបិទវាដើម្បីទទួលយក៖
           </p>
           <pre>
-            <code>{`git pull --no-rebase
+            <code>{`$ git pull --no-rebase
 Merge made by the 'ort' strategy.
  README.md | 4 ++++
  1 file changed, 4 insertions(+)
 
-git log --oneline --graph
+$ git log --oneline --graph
 *   986362d Merge branch 'main' of github.com:your-username/hello-git
 |\\
 | * ad4ab47 Add license section to README
@@ -4003,10 +4003,10 @@ git log --oneline --graph
           </pre>
           <p>ស្ថានភាពដដែល ដែលដោះស្រាយដោយ rebase ជំនួសវិញ៖</p>
           <pre>
-            <code>{`git pull --rebase
+            <code>{`$ git pull --rebase
 Successfully rebased and updated refs/heads/main.
 
-git log --oneline --graph
+$ git log --oneline --graph
 * a18602d Add welcome paragraph
 * ad4ab47 Add license section to README
 * 7a16840 Color the main heading
@@ -4156,25 +4156,25 @@ git log --oneline --graph
             tells you that your branch now has a commit GitHub does not:
           </p>
           <pre>
-            <code>{`git add about.html
-git commit -m "Add about page"
+            <code>{`$ git add about.html
+$ git commit -m "Add about page"
 [main 4fcadb3] Add about page
  1 file changed, 2 insertions(+)
  create mode 100644 about.html
 
-git status
+$ git status
 On branch main
 Your branch is ahead of 'origin/main' by 1 commit.
   (use "git push" to publish your local commits)
 
 nothing to commit, working tree clean
 
-git log --oneline origin/main..main
+$ git log --oneline origin/main..main
 4fcadb3 Add about page`}</code>
           </pre>
           <p>Upload it:</p>
           <pre>
-            <code>{`git push
+            <code>{`$ git push
 Enumerating objects: 4, done.
 Counting objects: 100% (4/4), done.
 Delta compression using up to 8 threads
@@ -4208,7 +4208,7 @@ To github.com:your-username/hello-git.git
             remember them:
           </p>
           <pre>
-            <code>{`git push -u origin main
+            <code>{`$ git push -u origin main
 To github.com:your-username/hello-git.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.`}</code>
@@ -4236,7 +4236,7 @@ branch 'main' set up to track 'origin/main'.`}</code>
             the push is rejected:
           </p>
           <pre>
-            <code>{`git push
+            <code>{`$ git push
 To github.com:your-username/hello-git.git
  ! [rejected]        main -> main (fetch first)
 error: failed to push some refs to 'github.com:your-username/hello-git.git'
@@ -4258,8 +4258,8 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.`}</co
             The fix is to pull first, then push:
           </p>
           <pre>
-            <code>{`git pull --no-rebase    # or: git pull --rebase
-git push
+            <code>{`$ git pull --no-rebase    # or: git pull --rebase
+$ git push
 To github.com:your-username/hello-git.git
    1d3439e..8d9d17e  main -> main`}</code>
           </pre>
@@ -4294,8 +4294,8 @@ To github.com:your-username/hello-git.git
             only if it is still where your last fetch saw it:
           </p>
           <pre>
-            <code>{`git commit --amend -m "Add contact page with heading"
-git push --force-with-lease
+            <code>{`$ git commit --amend -m "Add contact page with heading"
+$ git push --force-with-lease
 To github.com:your-username/hello-git.git
  + f4e1383...1e35c97 feature/contact-page -> feature/contact-page (forced update)`}</code>
           </pre>
@@ -4304,7 +4304,7 @@ To github.com:your-username/hello-git.git
             lease fails and their work is safe:
           </p>
           <pre>
-            <code>{`git push --force-with-lease
+            <code>{`$ git push --force-with-lease
 To github.com:your-username/hello-git.git
  ! [rejected]        feature/contact-page -> feature/contact-page (stale info)
 error: failed to push some refs to 'github.com:your-username/hello-git.git'`}</code>
@@ -4327,8 +4327,8 @@ error: failed to push some refs to 'github.com:your-username/hello-git.git'`}</c
             single tag by name:
           </p>
           <pre>
-            <code>{`git tag -a v1.0.0 -m "First public version"
-git push origin v1.0.0
+            <code>{`$ git tag -a v1.0.0 -m "First public version"
+$ git push origin v1.0.0
 To github.com:your-username/hello-git.git
  * [new tag]         v1.0.0 -> v1.0.0`}</code>
           </pre>
@@ -4350,13 +4350,13 @@ git push --tags`}</code>
           <h2>6. Check the result on GitHub</h2>
           <p>On your computer, Git should now agree with GitHub:</p>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch main
 Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
 
-git log --oneline -1
+$ git log --oneline -1
 4fcadb3 (HEAD -> main, origin/main, origin/HEAD) Add about page`}</code>
           </pre>
           <p>Then refresh the repository page on GitHub:</p>
@@ -4493,25 +4493,25 @@ git log --oneline -1
             របស់អ្នកឥឡូវមាន commit មួយដែល GitHub មិនមាន៖
           </p>
           <pre>
-            <code>{`git add about.html
-git commit -m "Add about page"
+            <code>{`$ git add about.html
+$ git commit -m "Add about page"
 [main 4fcadb3] Add about page
  1 file changed, 2 insertions(+)
  create mode 100644 about.html
 
-git status
+$ git status
 On branch main
 Your branch is ahead of 'origin/main' by 1 commit.
   (use "git push" to publish your local commits)
 
 nothing to commit, working tree clean
 
-git log --oneline origin/main..main
+$ git log --oneline origin/main..main
 4fcadb3 Add about page`}</code>
           </pre>
           <p>Upload វា៖</p>
           <pre>
-            <code>{`git push
+            <code>{`$ git push
 Enumerating objects: 4, done.
 Counting objects: 100% (4/4), done.
 Delta compression using up to 8 threads
@@ -4542,7 +4542,7 @@ To github.com:your-username/hello-git.git
             (<code>--set-upstream</code>) ដើម្បីចងចាំវា៖
           </p>
           <pre>
-            <code>{`git push -u origin main
+            <code>{`$ git push -u origin main
 To github.com:your-username/hello-git.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.`}</code>
@@ -4567,7 +4567,7 @@ branch 'main' set up to track 'origin/main'.`}</code>
             ឬនៅលើកុំព្យូទ័រផ្សេង) បាន push ក្នុងពេលនេះ ការ push នឹងត្រូវបានបដិសេធ៖
           </p>
           <pre>
-            <code>{`git push
+            <code>{`$ git push
 To github.com:your-username/hello-git.git
  ! [rejected]        main -> main (fetch first)
 error: failed to push some refs to 'github.com:your-username/hello-git.git'
@@ -4589,8 +4589,8 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.`}</co
             ដំណោះស្រាយគឺ pull ជាមុនសិន រួចទើប push៖
           </p>
           <pre>
-            <code>{`git pull --no-rebase    # or: git pull --rebase
-git push
+            <code>{`$ git pull --no-rebase    # or: git pull --rebase
+$ git push
 To github.com:your-username/hello-git.git
    1d3439e..8d9d17e  main -> main`}</code>
           </pre>
@@ -4622,8 +4622,8 @@ To github.com:your-username/hello-git.git
             វាសរសេរជាន់ remote branch លុះត្រាតែវានៅតែស្ថិតនៅកន្លែងដែល fetch ចុងក្រោយរបស់អ្នកបានឃើញ៖
           </p>
           <pre>
-            <code>{`git commit --amend -m "Add contact page with heading"
-git push --force-with-lease
+            <code>{`$ git commit --amend -m "Add contact page with heading"
+$ git push --force-with-lease
 To github.com:your-username/hello-git.git
  + f4e1383...1e35c97 feature/contact-page -> feature/contact-page (forced update)`}</code>
           </pre>
@@ -4632,7 +4632,7 @@ To github.com:your-username/hello-git.git
             នឹងបរាជ័យ ហើយការងាររបស់ពួកគេមានសុវត្ថិភាព៖
           </p>
           <pre>
-            <code>{`git push --force-with-lease
+            <code>{`$ git push --force-with-lease
 To github.com:your-username/hello-git.git
  ! [rejected]        feature/contact-page -> feature/contact-page (stale info)
 error: failed to push some refs to 'github.com:your-username/hello-git.git'`}</code>
@@ -4653,8 +4653,8 @@ error: failed to push some refs to 'github.com:your-username/hello-git.git'`}</c
             <code>git push</code> មិនផ្ញើ tag ទេ លុះត្រាតែអ្នកស្នើ។ Push tag មួយតាមឈ្មោះ៖
           </p>
           <pre>
-            <code>{`git tag -a v1.0.0 -m "First public version"
-git push origin v1.0.0
+            <code>{`$ git tag -a v1.0.0 -m "First public version"
+$ git push origin v1.0.0
 To github.com:your-username/hello-git.git
  * [new tag]         v1.0.0 -> v1.0.0`}</code>
           </pre>
@@ -4675,13 +4675,13 @@ git push --tags`}</code>
           <h2>6. ពិនិត្យលទ្ធផលនៅលើ GitHub</h2>
           <p>នៅលើកុំព្យូទ័ររបស់អ្នក Git ឥឡូវគួរតែយល់ស្របជាមួយ GitHub៖</p>
           <pre>
-            <code>{`git status
+            <code>{`$ git status
 On branch main
 Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
 
-git log --oneline -1
+$ git log --oneline -1
 4fcadb3 (HEAD -> main, origin/main, origin/HEAD) Add about page`}</code>
           </pre>
           <p>បន្ទាប់មក refresh ទំព័រ repository នៅលើ GitHub៖</p>
