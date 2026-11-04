@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigationType } from 'react-router-dom'
 import Header from './Header'
 import Sidebar from './Sidebar'
 import { ui, useLang } from '../i18n'
@@ -9,7 +9,15 @@ const NAV_ID = 'primary-nav'
 export default function Layout({ children }: { children: ReactNode }) {
   const [navOpen, setNavOpen] = useState(false)
   const location = useLocation()
+  const navigationType = useNavigationType()
   const { lang } = useLang()
+
+  // Start new pages at the top; back and forward keep the browser's position.
+  useEffect(() => {
+    if (navigationType !== 'POP') {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }, [location.pathname, navigationType])
 
   // Close the mobile drawer whenever the route changes.
   useEffect(() => {

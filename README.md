@@ -31,11 +31,11 @@ npm run preview  # preview the production build
 ```
 src/
   main.tsx              # app entry, router + LanguageProvider
-  App.tsx               # routes: / , /docs/:slug , *
+  App.tsx               # routes: / , /docs , /docs/:slug , /about , *
   i18n.tsx              # language context, useLang, pick(), UI string table
   styles.css            # design system + layout
-  components/           # Header, Sidebar, Layout, ThemeToggle, LanguageToggle
-  pages/                # HomePage, DocPage, NotFoundPage
+  components/           # Header, Sidebar, Layout, Catalog, ThemeToggle, LanguageToggle
+  pages/                # HomePage, DocsPage, DocPage, AboutPage, NotFoundPage
   content/              # typed catalog: categories, docs, links + helpers
 ```
 
@@ -43,12 +43,32 @@ src/
 
 All content lives in `src/content/`:
 
-- `categories.ts` - document categories
+- `categories.ts` - purposes and the document categories under them
 - `docs.tsx` - documents (title, slug, category, JSX body)
 - `links.ts` - external links (title, URL)
 
+A new top-level route also needs a rewrite in `vercel.json`, or loading it
+directly returns a 404 on Vercel. Links in the header live in
+`src/components/primaryNav.ts`.
+
 Adding a doc or link is a single typed entry; references are validated at build
 time.
+
+### Where new material goes
+
+The catalog is organised by what a reader uses the material for, not by
+technology. Pick the purpose first, then a category inside it:
+
+| Purpose | Use it for | Categories |
+| --- | --- | --- |
+| Setup & Tools | Installing, configuring and looking things up | GenNal, System Utilities, Development Tools |
+| Design Assets | Icons, animation, UI kits and design guidance used in an interface | Icons, Animation & Motion, UI Components & Effects, Design Tools & Guidance |
+| App Development | Task guides for building a feature into an app | Flutter Development |
+| Lessons | Courses read in order | Foundations, Git Tutorial, Git and GitHub, Git Contribute, Git Undo, Git Advanced, Spring Boot |
+
+To add a category, add its id to `CategoryId` in `types.ts` and an entry to
+`categories.ts`. Slugs do not depend on the category, so moving a doc between
+categories does not change its URL.
 
 ## Languages (English + Khmer)
 

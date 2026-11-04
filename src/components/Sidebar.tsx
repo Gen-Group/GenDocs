@@ -5,7 +5,8 @@ import {
   ArrowUpRight01Icon,
   Search01Icon,
 } from '@hugeicons/core-free-icons'
-import { docsByCategory, links } from '../content'
+import { docsByPurpose, links } from '../content'
+import { primaryNav } from './primaryNav'
 import { pick, ui, useLang } from '../i18n'
 
 interface SidebarProps {
@@ -14,20 +15,27 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ open, id }: SidebarProps) {
-  const groups = docsByCategory()
+  const groups = docsByPurpose()
   const { lang } = useLang()
   const [query, setQuery] = useState('')
   const normalizedQuery = query.trim().toLocaleLowerCase()
   const filteredGroups = useMemo(
     () =>
       groups
-        .map((group) => ({
-          ...group,
-          docs: group.docs.filter((doc) =>
-            pick(doc.title, lang).toLocaleLowerCase().includes(normalizedQuery),
-          ),
+        .map(({ purpose, categories }) => ({
+          purpose,
+          categories: categories
+            .map((group) => ({
+              ...group,
+              docs: group.docs.filter((doc) =>
+                pick(doc.title, lang)
+                  .toLocaleLowerCase()
+                  .includes(normalizedQuery),
+              ),
+            }))
+            .filter((group) => group.docs.length > 0),
         }))
-        .filter((group) => group.docs.length > 0),
+        .filter((group) => group.categories.length > 0),
     [groups, lang, normalizedQuery],
   )
   const t = ui[lang]
@@ -38,6 +46,24 @@ export default function Sidebar({ open, id }: SidebarProps) {
       className={open ? 'sidebar sidebar--open' : 'sidebar'}
       aria-label={ui[lang].navAriaLabel}
     >
+      <ul className="sidebar__list sidebar__primary">
+        {primaryNav.map((item) => (
+          <li key={item.to}>
+            <NavLink
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                isActive
+                  ? 'sidebar__link sidebar__link--active'
+                  : 'sidebar__link'
+              }
+            >
+              {t[item.labelKey]}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+
       <label className="sidebar__search">
         <HugeiconsIcon
           icon={Search01Icon}
@@ -54,25 +80,30 @@ export default function Sidebar({ open, id }: SidebarProps) {
         />
       </label>
 
-      {filteredGroups.map(({ category, docs }) => (
-        <section key={category.id} className="sidebar__group">
-          <h2 className="sidebar__heading">{pick(category.title, lang)}</h2>
-          <ul className="sidebar__list">
-            {docs.map((doc) => (
-              <li key={doc.id}>
-                <NavLink
-                  to={`/docs/${doc.slug}`}
-                  className={({ isActive }) =>
-                    isActive
-                      ? 'sidebar__link sidebar__link--active'
-                      : 'sidebar__link'
-                  }
-                >
-                  {pick(doc.title, lang)}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
+      {filteredGroups.map(({ purpose, categories }) => (
+        <section key={purpose.id} className="sidebar__purpose">
+          <h2 className="sidebar__purpose-title">{pick(purpose.title, lang)}</h2>
+          {categories.map(({ category, docs }) => (
+            <section key={category.id} className="sidebar__group">
+              <h3 className="sidebar__heading">{pick(category.title, lang)}</h3>
+              <ul className="sidebar__list">
+                {docs.map((doc) => (
+                  <li key={doc.id}>
+                    <NavLink
+                      to={`/docs/${doc.slug}`}
+                      className={({ isActive }) =>
+                        isActive
+                          ? 'sidebar__link sidebar__link--active'
+                          : 'sidebar__link'
+                      }
+                    >
+                      {pick(doc.title, lang)}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </section>
       ))}
 

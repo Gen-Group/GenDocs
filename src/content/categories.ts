@@ -1,65 +1,139 @@
-import type { Category } from './types'
+import type { Category, Purpose } from './types'
 
-/** Document categories. Add more categories here as the catalog grows. */
+/**
+ * The top level of the catalog: what a reader uses the material for.
+ * To place new material, ask what the reader is trying to do with it, not which
+ * technology it covers.
+ */
+export const purposes: Purpose[] = [
+  {
+    id: 'setup-tools',
+    title: { en: 'Setup & Tools', km: 'ការដំឡើង និងឧបករណ៍' },
+    description: {
+      en: 'Install, configure and look things up while you work.',
+      km: 'ដំឡើង កំណត់ និងរកមើលព័ត៌មានពេលអ្នកកំពុងធ្វើការ។',
+    },
+    order: 0,
+  },
+  {
+    id: 'design-assets',
+    title: { en: 'Design Assets', km: 'ធនធានរចនា' },
+    description: {
+      en: 'Icons, animation, UI kits and design guidance to use in an interface.',
+      km: 'Icons, animation, UI kits និងការណែនាំផ្នែករចនា សម្រាប់ប្រើក្នុង interface។',
+    },
+    order: 1,
+  },
+  {
+    id: 'app-development',
+    title: { en: 'App Development', km: 'ការអភិវឌ្ឍកម្មវិធី' },
+    description: {
+      en: 'Task guides for building a feature into an app.',
+      km: 'មគ្គុទ្ទេសក៍តាមកិច្ចការ សម្រាប់បង្កើតមុខងារក្នុងកម្មវិធី។',
+    },
+    order: 2,
+  },
+  {
+    id: 'lessons',
+    title: { en: 'Lessons', km: 'មេរៀន' },
+    description: {
+      en: 'Courses to read in order, from the first step to advanced topics.',
+      km: 'វគ្គសិក្សាដែលអានតាមលំដាប់ ពីជំហានដំបូងរហូតដល់ប្រធានបទកម្រិតខ្ពស់។',
+    },
+    order: 3,
+  },
+]
+
+/** Document categories, each belonging to one purpose. */
 export const categories: Category[] = [
   {
     id: 'gennal',
+    purposeId: 'setup-tools',
     title: { en: 'GenNal', km: 'GenNal' },
     order: 0,
   },
   {
-    id: 'flutter-icons',
-    title: { en: 'Flutter Animated Icons', km: 'រូបតំណាងចលនា Flutter' },
+    id: 'system-utilities',
+    purposeId: 'setup-tools',
+    title: { en: 'System Utilities', km: 'ឧបករណ៍ប្រព័ន្ធ' },
     order: 1,
   },
   {
-    id: 'flutter-development',
-    title: { en: 'Flutter Development', km: 'ការអភិវឌ្ឍ Flutter' },
+    id: 'development-tools',
+    purposeId: 'setup-tools',
+    title: { en: 'Development Tools', km: 'ឧបករណ៍អភិវឌ្ឍន៍' },
     order: 2,
   },
   {
-    id: 'react-design',
-    title: { en: 'React & Design Tools', km: 'ឧបករណ៍ React និងរចនា' },
+    id: 'icons',
+    purposeId: 'design-assets',
+    title: { en: 'Icons', km: 'រូបតំណាង' },
     order: 3,
   },
   {
-    id: 'development-tools',
-    title: { en: 'Development Tools', km: 'ឧបករណ៍អភិវឌ្ឍន៍' },
+    id: 'animation',
+    purposeId: 'design-assets',
+    title: { en: 'Animation & Motion', km: 'Animation និងចលនា' },
     order: 4,
   },
   {
-    id: 'system-utilities',
-    title: { en: 'System Utilities', km: 'ឧបករណ៍ប្រព័ន្ធ' },
+    id: 'ui-components',
+    purposeId: 'design-assets',
+    title: { en: 'UI Components & Effects', km: 'UI Components និង Effects' },
     order: 5,
   },
   {
-    id: 'git-tutorial',
-    title: { en: 'Git Tutorial', km: 'មេរៀន Git' },
+    id: 'design-guidance',
+    purposeId: 'design-assets',
+    title: { en: 'Design Tools & Guidance', km: 'ឧបករណ៍រចនា និងការណែនាំ' },
     order: 6,
   },
   {
-    id: 'git-github',
-    title: { en: 'Git and GitHub', km: 'Git និង GitHub' },
+    id: 'flutter-development',
+    purposeId: 'app-development',
+    title: { en: 'Flutter Development', km: 'ការអភិវឌ្ឍ Flutter' },
     order: 7,
   },
   {
-    id: 'git-contribute',
-    title: { en: 'Git Contribute', km: 'ចូលរួមចំណែកជាមួយ Git' },
+    id: 'foundations',
+    purposeId: 'lessons',
+    title: { en: 'Foundations', km: 'មូលដ្ឋានគ្រឹះ' },
     order: 8,
   },
   {
-    id: 'git-undo',
-    title: { en: 'Git Undo', km: 'ការត្រឡប់វិញក្នុង Git' },
+    id: 'git-tutorial',
+    purposeId: 'lessons',
+    title: { en: 'Git Tutorial', km: 'មេរៀន Git' },
     order: 9,
   },
   {
-    id: 'git-advanced',
-    title: { en: 'Git Advanced', km: 'Git កម្រិតខ្ពស់' },
+    id: 'git-github',
+    purposeId: 'lessons',
+    title: { en: 'Git and GitHub', km: 'Git និង GitHub' },
     order: 10,
   },
   {
-    id: 'spring-boot',
-    title: { en: 'Spring Boot', km: 'Spring Boot' },
+    id: 'git-contribute',
+    purposeId: 'lessons',
+    title: { en: 'Git Contribute', km: 'ចូលរួមចំណែកជាមួយ Git' },
     order: 11,
+  },
+  {
+    id: 'git-undo',
+    purposeId: 'lessons',
+    title: { en: 'Git Undo', km: 'ការត្រឡប់វិញក្នុង Git' },
+    order: 12,
+  },
+  {
+    id: 'git-advanced',
+    purposeId: 'lessons',
+    title: { en: 'Git Advanced', km: 'Git កម្រិតខ្ពស់' },
+    order: 13,
+  },
+  {
+    id: 'spring-boot',
+    purposeId: 'lessons',
+    title: { en: 'Spring Boot', km: 'Spring Boot' },
+    order: 14,
   },
 ]

@@ -97,6 +97,11 @@ interface UIStrings {
   notFoundTitle: string
   notFoundBody: string
   backHome: string
+  navMain: string
+  navHome: string
+  navDocs: string
+  navAbout: string
+  docsPageLede: string
 }
 
 /** Interface strings that are not part of the content catalog. */
@@ -137,6 +142,11 @@ export const ui: Localized<UIStrings> = {
     notFoundBody:
       'The document you are looking for does not exist or has moved.',
     backHome: 'Back to home',
+    navMain: 'Main',
+    navHome: 'Home',
+    navDocs: 'Docs',
+    navAbout: 'About',
+    docsPageLede: 'Every guide and lesson, organised by what you use it for.',
   },
   km: {
     skipToContent: 'រំលងទៅមាតិកា',
@@ -173,5 +183,10 @@ export const ui: Localized<UIStrings> = {
     notFoundTitle: 'រកមិនឃើញទំព័រ',
     notFoundBody: 'ឯកសារដែលអ្នកកំពុងស្វែងរកមិនមាន ឬត្រូវបានផ្លាស់ទីហើយ។',
     backHome: 'ត្រឡប់ទៅទំព័រដើម',
+    navMain: 'ម៉ឺនុយមេ',
+    navHome: 'ទំព័រដើម',
+    navDocs: 'ឯកសារ',
+    navAbout: 'អំពី',
+    docsPageLede: 'មគ្គុទេសក៍ និងមេរៀនទាំងអស់ រៀបចំតាមគោលបំណងនៃការប្រើប្រាស់។',
   },
 }

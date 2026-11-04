@@ -1,10 +1,47 @@
 import type { ReactNode } from 'react'
 import type { Localized } from '../i18n'
 
+export type PurposeId =
+  | 'setup-tools'
+  | 'design-assets'
+  | 'app-development'
+  | 'lessons'
+
+export type CategoryId =
+  | 'gennal'
+  | 'system-utilities'
+  | 'development-tools'
+  | 'icons'
+  | 'animation'
+  | 'ui-components'
+  | 'design-guidance'
+  | 'flutter-development'
+  | 'foundations'
+  | 'git-tutorial'
+  | 'git-github'
+  | 'git-contribute'
+  | 'git-undo'
+  | 'git-advanced'
+  | 'spring-boot'
+
+/** What a reader uses material for; the top level of the catalog. */
+export interface Purpose {
+  /** Stable unique identifier, referenced by `Category.purposeId`. */
+  id: PurposeId
+  /** Heading shown in navigation, per language. */
+  title: Localized<string>
+  /** One sentence shown under the heading on the home page, per language. */
+  description: Localized<string>
+  /** Optional sort order; lower numbers appear first. */
+  order?: number
+}
+
 /** A grouping for documents, shown as a heading in the sidebar. */
 export interface Category {
   /** Stable unique identifier, referenced by `Doc.categoryId`. */
-  id: string
+  id: CategoryId
+  /** The purpose this category belongs to. */
+  purposeId: PurposeId
   /** Human-readable heading shown in navigation, per language. */
   title: Localized<string>
   /** Optional sort order; lower numbers appear first. */

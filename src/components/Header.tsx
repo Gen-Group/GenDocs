@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   ArrowUpRight01Icon,
@@ -7,6 +7,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import ThemeToggle from './ThemeToggle'
 import LanguageToggle from './LanguageToggle'
+import { primaryNav } from './primaryNav'
 import { ui, useLang } from '../i18n'
 
 interface HeaderProps {
@@ -39,6 +40,23 @@ export default function Header({ navOpen, onToggleNav, navId }: HeaderProps) {
       <Link to="/" className="header__brand">
         GenDocs
       </Link>
+
+      <nav className="header__nav" aria-label={t.navMain}>
+        {primaryNav.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.end}
+            className={({ isActive }) =>
+              isActive
+                ? 'header__nav-link header__nav-link--active'
+                : 'header__nav-link'
+            }
+          >
+            {t[item.labelKey]}
+          </NavLink>
+        ))}
+      </nav>
 
       <div className="header__spacer" />
 
