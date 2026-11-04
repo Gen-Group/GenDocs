@@ -1,6 +1,7 @@
 import type { Doc } from './types'
 import { githubCommandsDoc } from './githubCommands'
 import { gitTutorialDocs } from './gitTutorial'
+import { springBootDocs } from './springBoot'
 
 function StaticDoc({ html }: { html: string }) {
   return <div dangerouslySetInnerHTML={{ __html: html }} />
@@ -8505,4 +8506,5 @@ git show :3:app.js              # theirs: the branch being merged</code></pre>
   },
   githubCommandsDoc,
   ...gitTutorialDocs,
+  ...springBootDocs,
 ]

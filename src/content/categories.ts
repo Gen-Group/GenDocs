@@ -57,4 +57,9 @@ export const categories: Category[] = [
     title: { en: 'Git Advanced', km: 'Git កម្រិតខ្ពស់' },
     order: 10,
   },
+  {
+    id: 'spring-boot',
+    title: { en: 'Spring Boot', km: 'Spring Boot' },
+    order: 11,
+  },
 ]

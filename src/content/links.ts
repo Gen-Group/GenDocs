@@ -44,4 +44,8 @@ export const links: ExternalLink[] = [
     title: 'Git Reference',
     url: 'https://git-scm.com/docs/git',
   },
+  {
+    title: 'Spring Boot Docs',
+    url: 'https://docs.spring.io/spring-boot/',
+  },
 ]
