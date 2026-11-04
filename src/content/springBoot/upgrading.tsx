@@ -214,10 +214,12 @@ export const upgradingDoc: Doc = {
         </div>
 
         <p>
-          Every error message on this page comes from running the series&rsquo;{' '}
-          <code>bookstore</code> application on Spring Boot{' '}
-          {SPRING_BOOT_VERSION} and Java 25, with paths shortened. Text can
-          change slightly between versions.
+          The error output in the code blocks, and the table in section 13, come
+          from running the series&rsquo; <code>bookstore</code> application on
+          Spring Boot {SPRING_BOOT_VERSION} and Java 25, with paths and class
+          names shortened. The Java version and missing-class errors in section
+          12 are described from general experience and were not reproduced. Text
+          can change slightly between versions.
         </p>
 
         <h2>1. Upgrade path</h2>
@@ -1175,8 +1177,10 @@ export const upgradingDoc: Doc = {
         </div>
 
         <p>
-          គ្រប់សារកំហុសនៅលើទំព័រនេះមកពីការដំណើរការ application <code>bookstore</code> របស់ស៊េរីនេះ
-          នៅលើ Spring Boot {SPRING_BOOT_VERSION} និង Java 25 ដោយកាត់ paths ឱ្យខ្លី។
+          លទ្ធផលកំហុសក្នុងប្លុកកូដ និងតារាងក្នុងផ្នែកទី 13 មកពីការដំណើរការ application{' '}
+          <code>bookstore</code> របស់ស៊េរីនេះ នៅលើ Spring Boot {SPRING_BOOT_VERSION} និង Java 25
+          ដោយកាត់ paths និងឈ្មោះ classes ឱ្យខ្លី។ កំហុសអំពី version របស់ Java និង class
+          ដែលបាត់ក្នុងផ្នែកទី 12 ត្រូវបានពិពណ៌នាពីបទពិសោធន៍ទូទៅ ហើយមិនត្រូវបានបង្កើតឡើងវិញទេ។
           អក្សរអាចប្រែប្រួលបន្តិចរវាង versions។
         </p>
 
