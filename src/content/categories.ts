@@ -136,4 +136,25 @@ export const categories: Category[] = [
     title: { en: 'Spring Boot', km: 'Spring Boot' },
     order: 14,
   },
+  {
+    id: 'ddos-defense',
+    purposeId: 'lessons',
+    title: { en: 'Cybersecurity: DDoS', km: 'សន្តិសុខអ៊ីនធឺណិត៖ DDoS' },
+    order: 15,
+  },
+  {
+    id: 'security-essentials',
+    purposeId: 'lessons',
+    title: { en: 'Cybersecurity: Essentials', km: 'សន្តិសុខអ៊ីនធឺណិត៖ មូលដ្ឋាន' },
+    order: 16,
+  },
+  {
+    id: 'security-advanced',
+    purposeId: 'lessons',
+    title: {
+      en: 'Cybersecurity: Beyond the Basics',
+      km: 'សន្តិសុខអ៊ីនធឺណិត៖ លើសពីមូលដ្ឋាន',
+    },
+    order: 17,
+  },
 ]
