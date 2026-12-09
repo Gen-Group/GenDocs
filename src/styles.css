@@ -21,7 +21,7 @@
   --accent-hover: #9f3b17;
   --accent-tint: rgba(198, 79, 34, 0.1);
   --accent-strong-tint: rgba(198, 79, 34, 0.17);
-  --on-accent: #fffaf7;
+  --on-accent: #ffffff;
 
   /* liquid-glass material */
   --glass-fill: rgba(252, 253, 251, 0.54);
@@ -141,8 +141,8 @@ a:hover {
 }
 
 :where(a, button, input):focus-visible {
-  outline: 3px solid var(--accent-strong-tint);
-  outline-offset: 3px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 main:focus {
@@ -215,10 +215,19 @@ main:focus {
   z-index: var(--z-header);
 }
 
+.header__mark {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
 .header__brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.45rem;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.55rem;
   font-weight: 720;
   font-size: 1.05rem;
   letter-spacing: -0.035em;
@@ -244,17 +253,20 @@ main:focus {
 }
 
 .header__nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 0.35rem 0.7rem;
+  height: 36px;
+  padding: 0 0.75rem;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
   font-size: 0.87rem;
   font-weight: 560;
+  white-space: nowrap;
   transition:
     color 0.15s ease,
-    background-color 0.15s ease;
+    background-color 0.15s ease,
+    transform 0.15s var(--ease);
 }
 
 .header__nav-link:hover {
@@ -262,10 +274,23 @@ main:focus {
   background: var(--surface-raised);
 }
 
+.header__nav-link:active {
+  transform: translateY(1px);
+}
+
 .header__nav-link--active {
   color: var(--text);
-  background: var(--surface-raised);
-  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.header__nav-link--active::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc((36px - var(--header-h)) / 2);
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--accent);
 }
 
 .header__spacer {
@@ -300,6 +325,10 @@ main:focus {
 .header__download:hover {
   background: var(--accent-hover);
   color: var(--on-accent);
+}
+
+.header__download-compact {
+  display: none;
 }
 
 .header__download:active {
@@ -1341,15 +1370,6 @@ main:focus {
   .header__menu {
     display: inline-grid;
   }
-  .header__nav {
-    display: none;
-  }
-  .sidebar__primary {
-    display: flex;
-    margin-bottom: 1.25rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border);
-  }
   .layout__main {
     padding: 2.5rem clamp(1.25rem, 5vw, 3rem) 5rem;
   }
@@ -1361,11 +1381,18 @@ main:focus {
     width: min(88vw, 320px);
     background: var(--bg);
     transform: translateX(-100%);
-    transition: transform 0.28s var(--ease);
+    visibility: hidden;
+    transition:
+      transform 0.28s var(--ease),
+      visibility 0s linear 0.28s;
     box-shadow: 24px 0 70px -35px rgba(8, 17, 18, 0.55);
   }
   .sidebar--open {
     transform: translateX(0);
+    visibility: visible;
+    transition:
+      transform 0.28s var(--ease),
+      visibility 0s;
   }
   .scrim--show {
     display: block;
@@ -1424,6 +1451,18 @@ main:focus {
   }
 }
 
+@media (max-width: 680px) {
+  .header__nav {
+    display: none;
+  }
+  .sidebar__primary {
+    display: flex;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
 @media (max-width: 540px) {
   .layout__main {
     padding: 2rem 1rem 4.5rem;
@@ -1444,15 +1483,6 @@ main:focus {
   .icon-btn {
     width: 36px;
     height: 36px;
-  }
-
-  .lang-toggle {
-    min-width: 40px;
-    padding: 0 7px;
-  }
-
-  .lang-toggle__next {
-    display: none;
   }
 
   .hero__title {
@@ -1551,12 +1581,56 @@ main:focus {
 }
 
 .lang-toggle__next {
-  color: var(--text-faint);
+  color: var(--text-muted);
+  font-size: 13px;
   font-weight: 500;
 }
 
 .lang-toggle__next::before {
   content: "/";
-  margin-right: 4px;
-  color: var(--border-strong);
+  margin: 0 5px;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+/* One slot on phones: show the language a tap switches to. */
+@media (max-width: 540px) {
+  .lang-toggle {
+    padding: 0 7px;
+  }
+
+  .lang-toggle__current {
+    display: none;
+  }
+
+  .lang-toggle__next {
+    color: var(--text);
+  }
+
+  .lang-toggle__next::before {
+    content: none;
+  }
+}
+
+/* Narrowest phones: Download becomes an icon so nothing overflows. */
+@media (max-width: 420px) {
+  .header {
+    gap: 0.5rem;
+  }
+
+  .header__download {
+    flex-shrink: 0;
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .header__download-label,
+  .header__download-external {
+    display: none;
+  }
+
+  .header__download-compact {
+    display: block;
+  }
 }

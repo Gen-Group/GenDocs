@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
 import Header from './Header'
 import Sidebar from './Sidebar'
@@ -8,6 +8,7 @@ const NAV_ID = 'primary-nav'
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [navOpen, setNavOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
   const location = useLocation()
   const navigationType = useNavigationType()
   const { lang } = useLang()
@@ -31,7 +32,10 @@ export default function Layout({ children }: { children: ReactNode }) {
     document.body.style.overflow = 'hidden'
 
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setNavOpen(false)
+      if (event.key === 'Escape') {
+        setNavOpen(false)
+        menuButtonRef.current?.focus()
+      }
     }
 
     document.addEventListener('keydown', closeOnEscape)
@@ -50,6 +54,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         navOpen={navOpen}
         onToggleNav={() => setNavOpen((v) => !v)}
         navId={NAV_ID}
+        menuButtonRef={menuButtonRef}
       />
       <div className="layout__body">
         <Sidebar open={navOpen} id={NAV_ID} />

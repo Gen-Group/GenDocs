@@ -48,4 +48,8 @@ export const links: ExternalLink[] = [
     title: 'Spring Boot Docs',
     url: 'https://docs.spring.io/spring-boot/',
   },
+  {
+    title: 'OWASP: Denial of Service Cheat Sheet',
+    url: 'https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html',
+  },
 ]
