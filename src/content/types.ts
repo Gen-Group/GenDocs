@@ -26,6 +26,10 @@ export type CategoryId =
   | 'ddos-defense'
   | 'security-essentials'
   | 'security-advanced'
+  | 'security-foundations'
+  | 'network-security'
+  | 'security-operations'
+  | 'security-everyone'
 
 /** What a reader uses material for; the top level of the catalog. */
 export interface Purpose {

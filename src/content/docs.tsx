@@ -5,6 +5,10 @@ import { springBootDocs } from './springBoot'
 import { ddosDocs } from './ddos'
 import { securityDocs } from './security'
 import { securityAdvancedDocs } from './securityAdvanced'
+import { securityFoundationsDocs } from './securityFoundations'
+import { networkSecurityDocs } from './networkSecurity'
+import { securityOperationsDocs } from './securityOperations'
+import { securityEveryoneDocs } from './securityEveryone'
 
 function StaticDoc({ html }: { html: string }) {
   return <div dangerouslySetInnerHTML={{ __html: html }} />
@@ -8513,4 +8517,8 @@ git show :3:app.js              # theirs: the branch being merged</code></pre>
   ...ddosDocs,
   ...securityDocs,
   ...securityAdvancedDocs,
+  ...securityFoundationsDocs,
+  ...networkSecurityDocs,
+  ...securityOperationsDocs,
+  ...securityEveryoneDocs,
 ]

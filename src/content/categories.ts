@@ -140,13 +140,13 @@ export const categories: Category[] = [
     id: 'ddos-defense',
     purposeId: 'lessons',
     title: { en: 'Cybersecurity: DDoS', km: 'សន្តិសុខអ៊ីនធឺណិត៖ DDoS' },
-    order: 15,
+    order: 17,
   },
   {
     id: 'security-essentials',
     purposeId: 'lessons',
     title: { en: 'Cybersecurity: Essentials', km: 'សន្តិសុខអ៊ីនធឺណិត៖ មូលដ្ឋាន' },
-    order: 16,
+    order: 18,
   },
   {
     id: 'security-advanced',
@@ -155,6 +155,30 @@ export const categories: Category[] = [
       en: 'Cybersecurity: Beyond the Basics',
       km: 'សន្តិសុខអ៊ីនធឺណិត៖ លើសពីមូលដ្ឋាន',
     },
-    order: 17,
+    order: 19,
+  },
+  {
+    id: 'security-foundations',
+    purposeId: 'lessons',
+    title: { en: 'Cybersecurity: Foundations', km: 'សន្តិសុខអ៊ីនធឺណិត៖ គោលគំនិតគ្រឹះ' },
+    order: 15,
+  },
+  {
+    id: 'network-security',
+    purposeId: 'lessons',
+    title: { en: 'Network Security', km: 'សុវត្ថិភាពបណ្តាញ' },
+    order: 16,
+  },
+  {
+    id: 'security-operations',
+    purposeId: 'lessons',
+    title: { en: 'Security Operations', km: 'ប្រតិបត្តិការសុវត្ថិភាព' },
+    order: 20,
+  },
+  {
+    id: 'security-everyone',
+    purposeId: 'lessons',
+    title: { en: 'Security for Everyone', km: 'សុវត្ថិភាពសម្រាប់គ្រប់គ្នា' },
+    order: 21,
   },
 ]

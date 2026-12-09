@@ -1,7 +1,9 @@
+import type { Ref } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   ArrowUpRight01Icon,
+  Download01Icon,
   Menu01Icon,
   Cancel01Icon,
 } from '@hugeicons/core-free-icons'
@@ -14,15 +16,22 @@ interface HeaderProps {
   navOpen: boolean
   onToggleNav: () => void
   navId: string
+  menuButtonRef: Ref<HTMLButtonElement>
 }
 
-export default function Header({ navOpen, onToggleNav, navId }: HeaderProps) {
+export default function Header({
+  navOpen,
+  onToggleNav,
+  navId,
+  menuButtonRef,
+}: HeaderProps) {
   const { lang } = useLang()
   const t = ui[lang]
 
   return (
     <header className="header">
       <button
+        ref={menuButtonRef}
         type="button"
         className="icon-btn header__menu"
         aria-label={navOpen ? t.closeNav : t.openNav}
@@ -38,6 +47,7 @@ export default function Header({ navOpen, onToggleNav, navId }: HeaderProps) {
       </button>
 
       <Link to="/" className="header__brand">
+        <img className="header__mark" src="/favicon.svg" alt="" />
         GenDocs
       </Link>
 
@@ -65,11 +75,20 @@ export default function Header({ navOpen, onToggleNav, navId }: HeaderProps) {
         href="https://gen-nal.onrender.com/#download"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={t.download}
       >
-        {t.download}
+        <span className="header__download-label">{t.download}</span>
         <HugeiconsIcon
+          className="header__download-external"
           icon={ArrowUpRight01Icon}
           size={14}
+          strokeWidth={2}
+          aria-hidden="true"
+        />
+        <HugeiconsIcon
+          className="header__download-compact"
+          icon={Download01Icon}
+          size={18}
           strokeWidth={2}
           aria-hidden="true"
         />
