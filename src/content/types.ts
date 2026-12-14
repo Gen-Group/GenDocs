@@ -23,6 +23,7 @@ export type CategoryId =
   | 'git-undo'
   | 'git-advanced'
   | 'spring-boot'
+  | 'nodejs'
   | 'ddos-defense'
   | 'security-essentials'
   | 'security-advanced'

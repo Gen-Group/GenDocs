@@ -181,4 +181,10 @@ export const categories: Category[] = [
     title: { en: 'Security for Everyone', km: 'សុវត្ថិភាពសម្រាប់គ្រប់គ្នា' },
     order: 21,
   },
+  {
+    id: 'nodejs',
+    purposeId: 'lessons',
+    title: { en: 'Node.js', km: 'Node.js' },
+    order: 14.5,
+  },
 ]

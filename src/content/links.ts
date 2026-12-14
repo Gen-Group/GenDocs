@@ -52,4 +52,8 @@ export const links: ExternalLink[] = [
     title: 'OWASP: Denial of Service Cheat Sheet',
     url: 'https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html',
   },
+  {
+    title: 'Node.js Docs',
+    url: 'https://nodejs.org/docs/latest-v26.x/api/',
+  },
 ]
